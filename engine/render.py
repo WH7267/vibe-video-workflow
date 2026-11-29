@@ -142,7 +142,7 @@ def has_nvenc():
     if _NVENC_AVAILABLE is None:
         try:
             r = subprocess.run(
-                ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=128x128:d=0.04",
+                ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.04",
                  "-c:v", "h264_nvenc", "-f", "null", "-"],
                 capture_output=True, timeout=8,
             )
