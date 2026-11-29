@@ -16,7 +16,6 @@
 | `engine/` | `vk.js`、`vk-kit.js`、`vk-styles.js`、`styles.json`、`render.py`、`audio.py`、`synth_bgm.py`、`tts.py`、`qa.py` | ✅ 固化 |
 | `assets/music/vibe_doc_112_9_aggro.m4a` | **默认背景音**（112.9 BPM 纪录片强推动力原创无版权音轨） | ✅ 默认 |
 | `assets/music/vibe_doc_112_9.m4a` | 标准版 112.9 BPM 纪录片原创背景音 | ✅ 备用 |
-| `assets/music/war_finance_v6.m4a` | **战争/金融深沉电影感爆发风**（106 BPM 全新重构：低通暖模拟铜管 + Reese 超低音 + 电影鼓，彻底告别刺耳哨音） | ✅ 固化 |
 | `examples/entropy_demo/` | 《为什么房间总会变乱？》60 秒标杆示例工程（含事实表、分镜、脚本） | ✅ 已验证 |
 | `projects/survivorship_bias/` | 《幸存者偏差》中/英独立双版 145 秒完整工程（大字卡 + `lorab` 英文加粗字幕 + 真实论文档案） | ✅ 已通过质检 |
 | `.github/workflows/render.yml` | GitHub 云端渲染工作流（Ubuntu + Chromium + FFmpeg + 自动打包 MP4） | ✅ 云端就绪 |
@@ -37,25 +36,22 @@ python engine/render.py projects/my_topic --lang zh --stills 35.0 98.0 114.0
 python engine/render.py projects/my_topic --lang en --stills 35.0 98.0 114.0
 python engine/render.py projects/my_topic --det
 
-# 4. 多进程全片渲染（本地自动启用 RTX NVENC + JPEG 流 + 8 并发）+ 混音 + 自动质检
+# 4. 多进程全片渲染（JPEG 流 + 8 并发；本机驱动升级至 610+ 后自动启用 RTX NVENC）+ 混音 + 自动质检
 python engine/render.py projects/my_topic --lang zh
 python engine/render.py projects/my_topic --lang zh --events
 python engine/audio.py projects/my_topic --lang zh
 python engine/qa.py projects/my_topic/renders/final_zh.mp4
-
-# 如需切换战争/金融电影配乐：
-python engine/audio.py projects/my_topic --lang zh --bgm assets/music/war_finance_v6.m4a
 ```
 
 ---
 
-## 三、 脱离笔记本电脑：手机 / 云端渲染方案
+## 三、 脱离笔记本电脑：手机 / 平板 / 云端渲染方案
 
 1. **GitHub Actions 云端一键渲染（无需开电脑）**
-   - 推送或更新仓库脚本后，在手机浏览器或 GitHub Mobile App 打开仓库 **Actions → `Cloud Render Vibe Video` → `Run workflow`**。
-   - 选择项目目录（如 `projects/survivorship_bias`）、语言（`both` / `zh` / `en`）及 BGM 预设（`aggro` / `standard` / `war_finance`）。
+   - 推送或更新仓库脚本后，在手机/平板浏览器或 GitHub Mobile App 打开仓库 **Actions → `Cloud Render Vibe Video` → `Run workflow`**。
+   - 选择项目目录（如 `projects/survivorship_bias`）、语言（`both` / `zh` / `en`）及 BGM 预设（`aggro` / `standard`）。
    - 云端 Linux Runner 会自动安装 FFmpeg、Chromium、OFL 字体，完成渲染与 `qa.py` 质检后在页面底部生成可下载的 `rendered-videos`（`final_zh.mp4` / `final_en.mp4`）。
 2. **音乐资产再合成**
    ```bash
-   python engine/synth_bgm.py assets/music/war_finance_v5.m4a --bars 64 --preset war_finance --preview
+   python engine/synth_bgm.py assets/music/vibe_doc_112_9_aggro.m4a --bars 72 --preset aggro
    ```

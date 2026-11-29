@@ -1,0 +1,11 @@
+# Vibe Video Workflow (`vibe-knowledge-studio`)
+
+当你在本工作区创作新的「Vibe 知识大赏」科普/历史/财经短片时，必须遵循以下已验证定稿规范：
+
+1. **阅读主流程**：先读 [SKILL.md](SKILL.md)、[references/visualization-design.md](references/visualization-design.md) 与 [references/engine-api.md](references/engine-api.md)。
+2. **双语独立成片**：每次创作必须同时输出 **中文独立版（`--lang zh`）** 与 **英文独立版（`--lang en`）**（非仅加字幕），保持真实论文/文献考据，英文主字幕使用 `lorab` 加粗，时长推荐 2–5 分钟把逻辑讲透，画面节奏保持稳重清晰。
+3. **字卡与字幕定稿参数**：中间主舞台字卡/图表/时间轴严格按 `references/visualization-design.md` 第五节大字号规范执行（标题 `30–34px`、行标签 `28–32px`、大数字 `50–122px`、正文 `24–28px`、注释不低于 `18–20px`），并同步加宽框体防裁切。
+4. **默认配乐**：`engine/audio.py` 默认使用 `assets/music/vibe_doc_112_9_aggro.m4a`（112.9 BPM 原创无版权曲）；必要时按 `references/google-flow-hybrid.md` 融入 1–2 个 Google Flow 电影镜头。
+5. **渲染与云端导出**：
+   - 本地：`python engine/render.py projects/<topic> --lang zh`（已默认开启 `JPEG 96` 流 + 8 并发；本机驱动升级至 610+ 后自动启用 `h264_nvenc`）。
+   - 云端：推送 GitHub 后触发 `.github/workflows/render.yml`（`Cloud Render Vibe Video`）。
