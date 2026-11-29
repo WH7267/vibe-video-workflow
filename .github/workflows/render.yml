@@ -1,6 +1,12 @@
 name: Cloud Render Vibe Video
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "projects/*/film.js"
+      - "projects/*/narration.json"
   workflow_dispatch:
     inputs:
       project:
@@ -29,11 +35,44 @@ on:
 
 jobs:
   render:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip render]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Resolve render target
+        id: cfg
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PROJ="${{ inputs.project }}"
+            LANG="${{ inputs.lang }}"
+            BGM_PRESET="${{ inputs.bgm_preset }}"
+          else
+            PROJ=$(git diff --name-only HEAD~1 HEAD | grep -E '^projects/[^/]+/(film\.js|narration\.json)$' | head -n1 | cut -d/ -f1,2)
+            if [ -z "$PROJ" ] || [ ! -f "$PROJ/film.js" ]; then
+              echo "No changed project detected under projects/*."
+              exit 1
+            fi
+            if grep -qE "LANG|lang=" "$PROJ/film.js"; then
+              LANG="both"
+            else
+              LANG="single"
+            fi
+            BGM_PRESET="aggro"
+          fi
+          case "$BGM_PRESET" in
+            aggro)    BGM_ARG="--bgm assets/music/vibe_doc_112_9_aggro.m4a" ;;
+            standard) BGM_ARG="--bgm assets/music/vibe_doc_112_9.m4a" ;;
+            no-bgm)   BGM_ARG="--no-bgm" ;;
+          esac
+          echo "project=$PROJ" >> "$GITHUB_OUTPUT"
+          echo "lang=$LANG" >> "$GITHUB_OUTPUT"
+          echo "bgm_arg=$BGM_ARG" >> "$GITHUB_OUTPUT"
+          echo "Resolved: project=$PROJ lang=$LANG bgm=$BGM_ARG"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -47,35 +86,37 @@ jobs:
           pip install --upgrade pip numpy pillow aiohttp edge-tts
           python engine/get_fonts.py
 
-      - name: Select BGM argument
-        id: bgm
-        run: |
-          case "${{ inputs.bgm_preset }}" in
-            aggro)       echo "arg=--bgm assets/music/vibe_doc_112_9_aggro.m4a" >> "$GITHUB_OUTPUT" ;;
-            standard)    echo "arg=--bgm assets/music/vibe_doc_112_9.m4a" >> "$GITHUB_OUTPUT" ;;
-            no-bgm)      echo "arg=--no-bgm" >> "$GITHUB_OUTPUT" ;;
-          esac
-
       - name: Determinism check
-        run: python engine/render.py "${{ inputs.project }}" --det
+        run: python engine/render.py "${{ steps.cfg.outputs.project }}" --det
+
+      - name: Optional Edge-TTS voice generation
+        run: |
+          PROJ="${{ steps.cfg.outputs.project }}"
+          if [ -f "$PROJ/narration.json" ]; then
+            python engine/tts.py "$PROJ"
+          fi
 
       - name: Render & mix final videos
         run: |
-          PROJ="${{ inputs.project }}"
-          LANG="${{ inputs.lang }}"
-          BGM_ARG="${{ steps.bgm.outputs.arg }}"
+          PROJ="${{ steps.cfg.outputs.project }}"
+          LANG="${{ steps.cfg.outputs.lang }}"
+          BGM_ARG="${{ steps.cfg.outputs.bgm_arg }}"
+          TTS_ARG=""
+          if [ -f "$PROJ/audio/voice.wav" ]; then
+            TTS_ARG="--tts $PROJ/audio/voice.wav"
+          fi
 
           render_one() {
             local suffix="$1"
             if [ -n "$suffix" ]; then
               python engine/render.py "$PROJ" --lang "$suffix" --jobs 4
               python engine/render.py "$PROJ" --lang "$suffix" --events
-              python engine/audio.py "$PROJ" --lang "$suffix" $BGM_ARG
+              python engine/audio.py "$PROJ" --lang "$suffix" $BGM_ARG $TTS_ARG
               python engine/qa.py "$PROJ/renders/final_${suffix}.mp4"
             else
               python engine/render.py "$PROJ" --jobs 4
               python engine/render.py "$PROJ" --events
-              python engine/audio.py "$PROJ" $BGM_ARG
+              python engine/audio.py "$PROJ" $BGM_ARG $TTS_ARG
               python engine/qa.py "$PROJ/renders/final.mp4"
             fi
           }
@@ -93,5 +134,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rendered-videos
-          path: ${{ inputs.project }}/renders/final*.mp4
+          path: ${{ steps.cfg.outputs.project }}/renders/final*.mp4
           retention-days: 14
