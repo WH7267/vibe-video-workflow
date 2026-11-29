@@ -287,8 +287,15 @@ class CDPPage:
                 self._proc.wait(timeout=4)
             except subprocess.TimeoutExpired:
                 self._proc.kill()
+                try:
+                    self._proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    pass
         if self._tmpdir:
-            self._tmpdir.cleanup()
+            try:
+                self._tmpdir.cleanup()
+            except OSError:
+                shutil.rmtree(self._tmpdir.name, ignore_errors=True)
         self._loop.close()
 
 
