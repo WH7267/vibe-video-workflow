@@ -1,0 +1,164 @@
+{
+  "styles": [
+    {
+      "id": "night",
+      "name": "夜曲",
+      "en_name": "Night Cinema",
+      "world": "C",
+      "font": "serifr",
+      "palette": {
+        "bg": "#03040A",
+        "ink": "#F8F9F8",
+        "accent": "#64E3F6",
+        "secondary": "#F8D893",
+        "muted": "#879399"
+      },
+      "look": { "bloom": 1.0, "grain": 0.04 },
+      "motion": { "duration": 2.4, "fps": 30, "easing": "io3" },
+      "signature": ["深空暗场星点", "冷冰蓝与暖金对比", "粒子聚字片名卡", "极简章节标"],
+      "use_cases": ["信息论", "物理机制", "数学概率", "宏观科普"],
+      "recipe": ["单一物理隐喻贯穿全片", "粒子/辉光只服务重点", "1/5 句子留白不配新图"],
+      "avoid": ["用无意义星点连线充当配图", "同时移动两个主体"]
+    },
+    {
+      "id": "gilt",
+      "name": "鎏金暗场",
+      "en_name": "Gilt Archive",
+      "world": "A",
+      "font": "serif",
+      "palette": {
+        "bg": "#070401",
+        "ink": "#E8E3D9",
+        "accent": "#DDBD74",
+        "secondary": "#D9583C",
+        "muted": "#94908B"
+      },
+      "look": { "bloom": 0.36, "grain": 0.045 },
+      "motion": { "duration": 2.2, "fps": 30, "easing": "out3" },
+      "signature": ["左上年份里程表", "右上文献出处与朱红印章", "暖棕至冷蓝时代光池渐变", "逐字去模糊显影字幕"],
+      "use_cases": ["科学史", "哲学溯源", "历史文献", "经济学经典"],
+      "recipe": ["古代暖场 / 近代冷场", "真文献斜体原文对照", "朱红印章标记转折"],
+      "avoid": ["年代出错", "高饱和赛博荧光色"]
+    },
+    {
+      "id": "flat",
+      "name": "寓言扁平",
+      "en_name": "Fable Flat",
+      "world": "B",
+      "font": "sans",
+      "palette": {
+        "bg": "#0C0705",
+        "ink": "#FFFAEB",
+        "accent": "#EEC672",
+        "secondary": "#FC593F",
+        "muted": "#A89F90"
+      },
+      "look": { "bloom": 0.14, "grain": 0.03 },
+      "motion": { "duration": 1.8, "fps": 30, "easing": "outBack" },
+      "signature": ["三层视差扁平场景", "左上常驻读数仪表", "单一动物或日常角色", "反常识生活落点"],
+      "use_cases": ["心理学", "行为经济学", "演化机制", "日常习惯解析"],
+      "recipe": ["先展示自然/生活案例", "常驻仪表量化本能", "结尾回扣开场场景"],
+      "avoid": ["全程只有文字卡片", "忽略对比尺度"]
+    },
+    {
+      "id": "hud",
+      "name": "赛博仪表",
+      "en_name": "Cyber HUD",
+      "world": "C",
+      "font": "mono",
+      "palette": {
+        "bg": "#040812",
+        "ink": "#ECFEFF",
+        "accent": "#22D3EE",
+        "secondary": "#FB923C",
+        "muted": "#64748B"
+      },
+      "look": { "bloom": 0.85, "grain": 0.03 },
+      "motion": { "duration": 1.6, "fps": 30, "easing": "outExpo" },
+      "signature": ["精密网格底纹", "准星与环形扫描刻度", "等宽实时读数", "青橙对比警告"],
+      "use_cases": ["算法原理", "传感器", "AI架构", "工程系统"],
+      "recipe": ["所有读数须真实计算或明确标示意", "主画面与边角读数分工明确"],
+      "avoid": ["随机闪烁装饰抢走主视线"]
+    },
+    {
+      "id": "isometric",
+      "name": "等轴 2.5D",
+      "en_name": "Isometric 2.5D",
+      "world": "C",
+      "font": "sansm",
+      "palette": {
+        "bg": "#0B1120",
+        "ink": "#F8FAFC",
+        "accent": "#38BDF8",
+        "secondary": "#F59E0B",
+        "muted": "#64748B"
+      },
+      "look": { "bloom": 0.28, "grain": 0.025 },
+      "motion": { "duration": 2.0, "fps": 30, "easing": "out3" },
+      "signature": ["无灭点等轴投影", "清晰顶面与明暗侧面", "深度排序堆叠", "平行视差"],
+      "use_cases": ["系统架构", "供应链", "城市与网络拓扑", "资源流转"],
+      "recipe": ["先落底面再拔起高度", "对比对象共享同一等轴网格"],
+      "avoid": ["混用透视与等轴投影"]
+    },
+    {
+      "id": "line-art",
+      "name": "极简线稿",
+      "en_name": "Line Art",
+      "world": "C",
+      "font": "serifl",
+      "palette": {
+        "bg": "#0D1117",
+        "ink": "#F1F5F9",
+        "accent": "#60A5FA",
+        "secondary": "#F472B6",
+        "muted": "#64748B"
+      },
+      "look": { "bloom": 0.32, "grain": 0.025 },
+      "motion": { "duration": 2.2, "fps": 30, "easing": "io3" },
+      "signature": ["等宽细线生长", "大面积负空间", "拐角减速一笔串联"],
+      "use_cases": ["几何证明", "路径演化", "建筑结构", "极简哲学"],
+      "recipe": ["用 poly({k}) 控制线条生长进度", "保持线宽层级清晰"],
+      "avoid": ["线条过细导致手机端看不清"]
+    },
+    {
+      "id": "bauhaus",
+      "name": "包豪斯几何",
+      "en_name": "Bauhaus",
+      "world": "B",
+      "font": "sansh",
+      "palette": {
+        "bg": "#F4EFE6",
+        "ink": "#18181B",
+        "accent": "#E11D48",
+        "secondary": "#2563EB",
+        "muted": "#71717A"
+      },
+      "look": { "bloom": 0.0, "grain": 0.03 },
+      "motion": { "duration": 1.6, "fps": 30, "easing": "io3" },
+      "signature": ["圆方三角原色块", "严格模数网格", "无弹跳机械落点"],
+      "use_cases": ["比例对比", "逻辑分类", "规则博弈", "设计理论"],
+      "recipe": ["用面积、位置与数目直接表达数量关系", "亮底配深色稳重字幕底框"],
+      "avoid": ["过度装饰失去规则秩序"]
+    },
+    {
+      "id": "aurora-glass",
+      "name": "极光玻璃",
+      "en_name": "Aurora Glass",
+      "world": "C",
+      "font": "sansm",
+      "palette": {
+        "bg": "#060814",
+        "ink": "#F8FAFC",
+        "accent": "#818CF8",
+        "secondary": "#2DD4BF",
+        "muted": "#94A3B8"
+      },
+      "look": { "bloom": 0.65, "grain": 0.03 },
+      "motion": { "duration": 2.8, "fps": 30, "easing": "io3" },
+      "signature": ["缓慢漂移的弥散光斑", "半透明圆角玻璃面板", "高光细边框"],
+      "use_cases": ["现代产品机制", "抽象层级", "认知科学"],
+      "recipe": ["光斑避开文字区", "每屏只留 1-2 个玻璃主卡片"],
+      "avoid": ["高信息密度图表直接糊在强光斑上"]
+    }
+  ]
+}

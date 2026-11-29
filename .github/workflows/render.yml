@@ -1,0 +1,99 @@
+name: Cloud Render Vibe Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder (e.g. projects/survivorship_bias or examples/entropy_demo)"
+        required: true
+        default: "projects/survivorship_bias"
+      lang:
+        description: "Language mode (zh, en, both, or single for default single-lang projects)"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - zh
+          - en
+          - single
+      bgm_preset:
+        description: "BGM track preset"
+        required: true
+        default: "aggro"
+        type: choice
+        options:
+          - aggro
+          - standard
+          - war_finance
+          - no-bgm
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system deps (FFmpeg & Chromium)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg chromium-browser fonts-noto-cjk
+          pip install --upgrade pip numpy pillow aiohttp edge-tts
+          python engine/get_fonts.py
+
+      - name: Select BGM argument
+        id: bgm
+        run: |
+          case "${{ inputs.bgm_preset }}" in
+            aggro)       echo "arg=--bgm assets/music/vibe_doc_112_9_aggro.m4a" >> "$GITHUB_OUTPUT" ;;
+            standard)    echo "arg=--bgm assets/music/vibe_doc_112_9.m4a" >> "$GITHUB_OUTPUT" ;;
+            war_finance) echo "arg=--bgm assets/music/war_finance_v4.m4a" >> "$GITHUB_OUTPUT" ;;
+            no-bgm)      echo "arg=--no-bgm" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Determinism check
+        run: python engine/render.py "${{ inputs.project }}" --det
+
+      - name: Render & mix final videos
+        run: |
+          PROJ="${{ inputs.project }}"
+          LANG="${{ inputs.lang }}"
+          BGM_ARG="${{ steps.bgm.outputs.arg }}"
+
+          render_one() {
+            local suffix="$1"
+            if [ -n "$suffix" ]; then
+              python engine/render.py "$PROJ" --lang "$suffix" --jobs 4
+              python engine/render.py "$PROJ" --lang "$suffix" --events
+              python engine/audio.py "$PROJ" --lang "$suffix" $BGM_ARG
+              python engine/qa.py "$PROJ/renders/final_${suffix}.mp4"
+            else
+              python engine/render.py "$PROJ" --jobs 4
+              python engine/render.py "$PROJ" --events
+              python engine/audio.py "$PROJ" $BGM_ARG
+              python engine/qa.py "$PROJ/renders/final.mp4"
+            fi
+          }
+
+          if [ "$LANG" = "both" ]; then
+            render_one zh
+            render_one en
+          elif [ "$LANG" = "single" ]; then
+            render_one ""
+          else
+            render_one "$LANG"
+          fi
+
+      - name: Upload rendered MP4 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-videos
+          path: ${{ inputs.project }}/renders/final*.mp4
+          retention-days: 14

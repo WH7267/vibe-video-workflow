@@ -1,0 +1,19 @@
+# Rendered videos & intermediate review assets (reproducible from film.js + audio specs)
+**/renders/
+**/review/
+**/audio/score.wav
+**/audio/events.json
+**/*.raw.wav
+
+# BGM scratch previews & superseded iterations
+assets/music/*_preview.mp3
+assets/music/war_finance_108.*
+assets/music/war_finance_v2.*
+assets/music/war_finance_v3.*
+
+# Python & OS caches
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

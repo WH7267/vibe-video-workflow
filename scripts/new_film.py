@@ -1,0 +1,145 @@
+# -*- coding: utf-8 -*-
+"""Scaffold a new Vibe Knowledge Studio film project.
+
+Usage:
+  python scripts/new_film.py --list-styles
+  python scripts/new_film.py --describe-style night
+  python scripts/new_film.py projects/my_topic --style night --mode silent --title "片名" --duration 90
+  python scripts/new_film.py projects/my_topic --style hud --mode narrated --title "片名" --duration 60
+"""
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STYLES_FILE = ROOT / "engine/styles.json"
+
+
+def load_styles():
+    data = json.loads(STYLES_FILE.read_text(encoding="utf-8"))
+    return {s["id"]: s for s in data["styles"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Scaffold a Vibe Knowledge Studio project")
+    parser.add_argument("project", nargs="?", help="Target project directory")
+    parser.add_argument("--style", default="night", help="Style ID (see --list-styles)")
+    parser.add_argument("--mode", default="silent", choices=("silent", "narrated"), help="Silent subtitle film or Edge-TTS narrated film")
+    parser.add_argument("--title", default="未命名专题", help="Film title")
+    parser.add_argument("--duration", type=float, default=60.0, help="Target duration in seconds")
+    parser.add_argument("--fps", type=int, default=30, help="Frame rate")
+    parser.add_argument("--author", default="@VibeKnowledge", help="Author watermark")
+    parser.add_argument("--list-styles", action="store_true")
+    parser.add_argument("--describe-style", help="Show details of a style")
+    args = parser.parse_args()
+
+    styles = load_styles()
+    if args.list_styles:
+        for sid, s in styles.items():
+            print(f"{sid:14s} | {s['name']} ({s['en_name']}) | {', '.join(s['use_cases'])}")
+        return
+    if args.describe_style:
+        s = styles.get(args.describe_style)
+        if not s:
+            sys.exit(f"Unknown style: {args.describe_style}")
+        print(json.dumps(s, ensure_ascii=False, indent=2))
+        return
+    if not args.project:
+        sys.exit("Specify a project directory or --list-styles")
+    if args.style not in styles:
+        sys.exit(f"Unknown style '{args.style}'. Run --list-styles")
+
+    proj = Path(args.project).resolve()
+    proj.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "engine/index.html", proj / "index.html")
+    prof = styles[args.style]
+
+    if not (proj / "facts.md").exists():
+        (proj / "facts.md").write_text(
+            f"# 《{args.title}》事实核查表\n\n"
+            "## 一句话论点\n- （填：观众看完只能带走的一句话）\n\n"
+            "## 核心比喻与日常形象\n- 形象：（填：外行一眼认得的东西，不使用点线圈代指）\n- 锚点：（填：观众生活里见过的一件事）\n\n"
+            "## 事实与出处清单\n| 编号 | 事实 / 年份 / 人名 / 数字 | 出处（论文 / 书籍 / 机构） | 把握程度 |\n|---|---|---|---|\n"
+            "| F1 | | | |\n\n"
+            "## 示意声明\n- （列出画面中做了比例压缩或模拟简化的部分）\n",
+            encoding="utf-8",
+        )
+
+    if not (proj / "storyboard.md").exists():
+        (proj / "storyboard.md").write_text(
+            f"# 《{args.title}》分镜表\n\n"
+            f"- **模式**：{args.mode}\n"
+            f"- **风格**：{args.style}（{prof['name']}）\n"
+            f"- **时长**：{args.duration:g} 秒 · {args.fps} fps\n\n"
+            "| # 时间 | 字幕 / 旁白 | 画法（六选一/不画） | 屏上是什么，在干什么 | 屏上小字 | 观众明白了什么 | 声音 |\n"
+            "|---|---|---|---|---|---|---|\n"
+            "| 1 · 0.5-4.5 | （开场钩子：先让观众看见一件事或亲自试） | 亲自试 | | | | chord + tick |\n"
+            "| 2 · 4.8-9.0 | （片名卡：概念出现后落片名） | 只上字 | | | | bloom |\n",
+            encoding="utf-8",
+        )
+
+    if not (proj / "publish.md").exists():
+        (proj / "publish.md").write_text(
+            f"# 发布包 · 《{args.title}》\n\n"
+            f"**标题建议**：Vibe知识大赏 | 《{args.title}》？（补一句反直觉钩子）\n\n"
+            "**简介**：\n（2-3 句核心概括，带一个具体年份+人名+反直觉结论）\n\n"
+            "**话题标签**：\n`#vibe知识大赏 #AI把知识拍成大片了 #知识科普`\n",
+            encoding="utf-8",
+        )
+
+    if args.mode == "narrated" and not (proj / "narration.json").exists():
+        nar = {
+            "voice": "zh-CN-YunxiNeural",
+            "rate": "+8%",
+            "lead": 0.35,
+            "gap": 0.25,
+            "beats": [
+                {"id": "B01", "text": "先让观众看到一个反直觉的现象。", "en": "Start with a counterintuitive phenomenon."},
+                {"id": "B02", "text": "接下来，我们用最简单的模型拆解它的底层机制。", "en": "Let us unpack its core mechanism."},
+            ],
+        }
+        (proj / "narration.json").write_text(json.dumps(nar, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if not (proj / "film.js").exists():
+        profile_json = json.dumps(prof, ensure_ascii=False)
+        (proj / "film.js").write_text(
+            f"/* 《{args.title}》 — style={args.style}, mode={args.mode} */\n"
+            "(function () {\n"
+            "  'use strict';\n"
+            "  const { W, H, clamp, lerp, seg, ss, E, fade, rgba, mix } = VK;\n"
+            "  const K = VKit;\n"
+            f"  const PROFILE = {profile_json};\n"
+            "  const SUBS = [\n"
+            "    { a: 0.5, b: 4.5, zh: '把这里替换成第一句{关键词}。', en: 'Replace with your opening hook.' },\n"
+            "  ];\n"
+            "  const MARKS = [\n"
+            "    { t: 0.4, no: '01', zh: '引', en: 'HOOK' },\n"
+            "  ];\n\n"
+            "  VK.film({\n"
+            f"    dur: {args.duration},\n"
+            f"    fps: {args.fps},\n"
+            f"    world: '{prof['world']}',\n"
+            "    meta: { root: 0, drone: 1 },\n"
+            "    draw(fr, t) {\n"
+            "      VStyles.apply(fr, PROFILE, t);\n"
+            f"      K.watermark(fr, '{args.author}', 0.45);\n"
+            f"      K.chapterMark(fr, t, MARKS, {args.duration});\n\n"
+            "      // Write scene visuals deterministically as a pure function of `t`\n"
+            "      if (t >= 4.8 && t <= 9.5) {\n"
+            f"        K.titleNight(fr, t - 4.8, {{ badge: 'VIBE 知识大赏', zh: '{args.title}', sub: '副标题', en: 'SUBTITLE', a: fade(t, 4.8, 9.5, 0.5, 0.6) }});\n"
+            "      }\n"
+            "      fr.sfx(0.4, 'chord', {});\n"
+            "      fr.sfx(4.8, 'bloom', {});\n\n"
+            "      VStyles.caption(fr, t, SUBS, PROFILE);\n"
+            "    },\n"
+            "  });\n"
+            "})();\n",
+            encoding="utf-8",
+        )
+    print(f"Scaffolded project at {proj} (style={args.style}, mode={args.mode})")
+
+
+if __name__ == "__main__":
+    main()
