@@ -16,8 +16,11 @@
 | `engine/` | `vk.js`、`vk-kit.js`、`vk-styles.js`、`styles.json`、`render.py`、`audio.py`、`synth_bgm.py`、`tts.py`、`qa.py` | ✅ 固化 |
 | `assets/music/vibe_doc_112_9_aggro.m4a` | **默认背景音**（112.9 BPM 纪录片强推动力原创无版权音轨） | ✅ 默认 |
 | `assets/music/vibe_doc_112_9.m4a` | 标准版 112.9 BPM 纪录片原创背景音 | ✅ 备用 |
+| `assets/brand/` | **猫知大赏 / Vibe Catpedia 品牌原图**：频道头像 `cat_avatar.jpg` 与 1024px 透明底 `cat_logo_transparent.png` | ✅ 固化 |
+| `engine/brand/cat_logo.png` | 引擎内置预解码鎏金坐猫星辉水印图标（左上 30px + 右下放大 10% 至 46px 双角固定） | ✅ 固化 |
 | `examples/entropy_demo/` | 《为什么房间总会变乱？》60 秒标杆示例工程（含事实表、分镜、脚本） | ✅ 已验证 |
-| `projects/survivorship_bias/` | 《幸存者偏差》中/英独立双版 145 秒完整工程（大字卡 + `lorab` 英文加粗字幕 + 真实论文档案） | ✅ 已通过质检 |
+| `projects/survivorship_bias/` | 《幸存者偏差》中/英独立双版 145 秒完整工程（大字卡 + `lorab` 加粗 + 猫水印） | ✅ 已通过质检 |
+| `projects/kelly_criterion/` | 《凯利公式》中/英独立双版 119 秒完整工程（由平板 Termux `agy` 创建 + 猫水印） | ✅ 已同步云端 |
 | `.github/workflows/render.yml` | GitHub 云端渲染工作流（Ubuntu + Chromium + FFmpeg + 自动打包 MP4） | ✅ 云端就绪 |
 
 ---

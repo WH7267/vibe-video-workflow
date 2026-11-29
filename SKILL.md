@@ -25,6 +25,8 @@ description: >
 6. **纯函数 `seek(t)` 确定性渲染**：禁止 `Math.random()` 或跨帧保存状态；一切坐标与颜色只由时间 `t` 与固定种子 `VK.hash / VK.rng` 决定。
 7. **一屏一件事，颜色即语义，字卡够大够清晰**：底部字幕带（`y=82%–95%`）禁止被主体遮挡（英文版使用 `lorab` 加粗）；中间主舞台字卡/图表核心文字须达到 `24–34px`（大数字 `50–122px`、最小标注不低于 `18–20px`）并同步加宽框体（详见 [visualization-design.md](references/visualization-design.md) 第五节）；每一种高亮色在全片只代表同一含义。
 8. **事实与示意明确标注**：年份、人名、论文出处写入 `facts.md` 并上屏；模拟或比例压缩处必须写明“示意”。
+9. **固定频道品牌双角水印**：所有成片必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（使用 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动绘制左上角 `30px` 标（中文 `猫知大赏 · Vibe Catpedia` / 英文 `Vibe Catpedia · @VibeCatpedia`）与右下角放大 10% 的 `46px` 半透明角标（中文 `猫知大赏` / 英文 `Vibe Catpedia`），禁止替换为其他频道名称。
+10. **默认双语独立成片与配乐**：每次创作默认同时制作中文独立版（`--lang zh`）与英文独立版（`--lang en`，全片文字、图表与字幕独立英文化），默认配乐为 `assets/music/vibe_doc_112_9_aggro.m4a`。
 
 ---
 
@@ -69,10 +71,17 @@ python engine/render.py examples/my_topic --motion 8.0 10.5 12
 ```
 看图过三问（遮住字幕）：这是什么？它在干什么？观众明白了什么？
 
-### 第 5 步：确定性校验与全片渲染
+### 第 5 步：确定性校验与全片渲染（或平板一键云端流）
 ```bash
-python engine/render.py examples/my_topic --det
-python engine/render.py examples/my_topic --jobs 4
+# 桌面端（默认已开启 JPEG 96 加速流 + 自动 8 并发）：
+python engine/render.py projects/my_topic --lang zh --det
+python engine/render.py projects/my_topic --lang en --det
+python engine/render.py projects/my_topic --lang zh
+python engine/render.py projects/my_topic --lang en
+
+# 平板 Termux / 无桌面环境（禁止在平板本地硬跑全片 render.py）：
+# 写完 projects/my_topic/ 后直接拉取同步并推送，GitHub Actions (.github/workflows/render.yml) 会自动触发云端渲染：
+git pull --rebase origin main && git add -A && git commit -m "feat: add my_topic" && git push origin main
 ```
 
 ### 第 6 步：导出事件并合成音频成片

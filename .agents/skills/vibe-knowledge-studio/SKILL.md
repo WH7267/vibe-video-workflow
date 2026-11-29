@@ -1,0 +1,17 @@
+---
+name: vibe-knowledge-studio
+description: >
+  全流程「猫知大赏 / Vibe Catpedia」中/英双语科普短片工作流。
+  当用户要制作新主题短片、续做 Vibe 知识大赏/猫知大赏、生成 1080p Canvas 动画、植入猫水印或触发云端渲染时启用。
+---
+
+# 猫知大赏 / Vibe Catpedia 工作室统一入口（仓库内同步版）
+
+1. 先同步并阅读仓库根目录的 [GEMINI.md](../../../GEMINI.md)、[SKILL.md](../../../SKILL.md) 与 [references/visualization-design.md](../../../references/visualization-design.md)。
+2. 遵循全部已验证定稿规范：
+   - **真实考据 + 2–5 分钟讲透**：论文/年份/出处写入 `facts.md` 并上屏。
+   - **中/英独立双语成片**：英文版用 `lorab` 加粗字幕、独立英文片名与图注。
+   - **中间字卡大字号**：标题 `30–34px`、标签 `28–32px`、大数字 `50–122px`、正文 `24–28px`、注释 `>= 18–20px`。
+   - **固定双角猫水印（方案 1 鎏金坐猫星辉）**：必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（左上 `30px` 图标 + `猫知大赏 · Vibe Catpedia` / `Vibe Catpedia · @VibeCatpedia`；右下放大 10% 为 `46px` 图标 + `20px` `猫知大赏` / `Vibe Catpedia`）。
+   - **默认配乐**：`assets/music/vibe_doc_112_9_aggro.m4a`。
+   - **平板 Termux / 无桌面环境禁止硬跑全片渲染**：写完 `projects/<topic>/` 后执行 `git pull --rebase origin main && git add -A && git commit && git push origin main`，`.github/workflows/render.yml` 自动完成云端渲染与质检打包。
