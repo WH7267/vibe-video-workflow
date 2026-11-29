@@ -16,7 +16,7 @@
 | `engine/` | `vk.js`、`vk-kit.js`、`vk-styles.js`、`styles.json`、`render.py`、`audio.py`、`synth_bgm.py`、`tts.py`、`qa.py` | ✅ 固化 |
 | `assets/music/vibe_doc_112_9_aggro.m4a` | **默认背景音**（112.9 BPM 纪录片强推动力原创无版权音轨） | ✅ 默认 |
 | `assets/music/vibe_doc_112_9.m4a` | 标准版 112.9 BPM 纪录片原创背景音 | ✅ 备用 |
-| `assets/music/war_finance_v5.m4a` | **战争/金融严肃强攻风**（108 BPM 四段递进：A5 强力和弦钩子 → 80% 战术律动 → 防空警报桥段 → 120% 强攻爆发） | ✅ 固化 |
+| `assets/music/war_finance_v6.m4a` | **战争/金融深沉电影感爆发风**（106 BPM 全新重构：低通暖模拟铜管 + Reese 超低音 + 电影鼓，彻底告别刺耳哨音） | ✅ 固化 |
 | `examples/entropy_demo/` | 《为什么房间总会变乱？》60 秒标杆示例工程（含事实表、分镜、脚本） | ✅ 已验证 |
 | `projects/survivorship_bias/` | 《幸存者偏差》中/英独立双版 145 秒完整工程（大字卡 + `lorab` 英文加粗字幕 + 真实论文档案） | ✅ 已通过质检 |
 | `.github/workflows/render.yml` | GitHub 云端渲染工作流（Ubuntu + Chromium + FFmpeg + 自动打包 MP4） | ✅ 云端就绪 |
@@ -43,8 +43,8 @@ python engine/render.py projects/my_topic --lang zh --events
 python engine/audio.py projects/my_topic --lang zh
 python engine/qa.py projects/my_topic/renders/final_zh.mp4
 
-# 如需切换战争/金融高燃风配乐：
-python engine/audio.py projects/my_topic --lang zh --bgm assets/music/war_finance_v5.m4a
+# 如需切换战争/金融电影配乐：
+python engine/audio.py projects/my_topic --lang zh --bgm assets/music/war_finance_v6.m4a
 ```
 
 ---
