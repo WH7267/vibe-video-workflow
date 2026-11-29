@@ -704,10 +704,14 @@
       G.READY = true;
     };
 
-    /* Wait for fonts with a safety timeout so missing offline font files never deadlock */
+    /* Preload all declared @font-face fonts & variants so lazy font swaps never cause --det nondeterminism */
+    const fontLoadAll = Promise.all([
+      ...Array.from(document.fonts || []).map(f => f.load().catch(() => null)),
+      ...Object.keys(FONTS).map(k => document.fonts.load(fontOf(k, 48)).catch(() => null)),
+    ]).then(() => document.fonts.ready);
     Promise.race([
-      document.fonts.ready,
-      new Promise(resolve => setTimeout(resolve, 1500)),
+      fontLoadAll,
+      new Promise(resolve => setTimeout(resolve, 5000)),
     ]).then(finishReady).catch(err => {
       G.READY_ERROR = String(err);
     });
