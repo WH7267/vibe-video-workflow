@@ -476,52 +476,52 @@ def generate_standard_or_aggro(bars=72, bpm=112.9, aggro=False):
 
 
 def generate_war_finance(bars=64, bpm=108.0):
-    """108 BPM Bright Explosive Stadium War & Bull-Charge Electro Track:
-    Key: Bright Heroic E Minor / G Major Lift (Em - C - D - G, zero spooky/vampire minor seconds!).
-    Stage 1 (40%):   Bars 0-2   - Bright energetic electric synth pulse motif (open fifths & major thirds)
-    Stage 2 (80%):   Bars 3-14  - Punchy driving story groove on the exact Stage 1 motif + stadium bass
-    Stage 3 (40-80%):Bars 15-18 - Crisp bright tactical air-raid alert bridge swelling to climax
-    Stage 4 (120%):  Bars 19-34 - Explosive bright stadium detonation: Stage 2 core + blazing brass chords,
-                                  soaring octave lead, sparkling 16th upper arp, massive snare/crash energy.
+    """108 BPM Fierce Tactical Action & Market-Shock Electro Track (Zero gothic, zero cheerful pop!):
+    Harmony: Serious A-Minor / Power-5th War-Room progression (A5 -> F5 -> G5 -> E5).
+    Stage 1 (40%):   Bars 0-2   - Tense, locked-in action synth motif + crisp muted fifth pulse
+    Stage 2 (80%):   Bars 3-14  - Focused driving 4-on-floor tactical groove under the core motif
+    Stage 3 (40-80%):Bars 15-18 - Authoritative tactical air-raid siren swelling into full alert
+    Stage 4 (120%):  Bars 19-34 - Massive fierce climax: Stage 2 core + wide Power-5th distorted brass walls,
+                                  soaring octave-up lead, urgent 16th pulse ostinato, crushing drums & crash hits.
     """
     beat = 60.0 / bpm
     bar_dur = beat * 4.0
     total_dur = bars * bar_dur + 1.0
     n_samples = int(total_dur * SR)
-    rng = np.random.default_rng(20261210)
+    rng = np.random.default_rng(20261212)
 
     drums = np.zeros((n_samples, 2), dtype=np.float64)
     music_dry = np.zeros((n_samples, 2), dtype=np.float64)
     music_wet = np.zeros((n_samples, 2), dtype=np.float64)
     kick_times = []
 
-    # Bright Explosive Anthemic Progression: Em -> Cmaj -> Dmaj -> G/Bm (open fifths & bright major lifts)
-    bass_roots = [28, 36, 38, 31]  # E1, C2, D2, G1
+    # Serious Epic War / Financial Crisis Progression: A5 -> F5 -> G5 -> E5 (open 5ths, tense, fierce!)
+    bass_roots = [33, 29, 31, 28]  # A1, F1, G1, E1
     motif_bars = [
-        # Bar A (Em): bright energetic upward stadium hook (E4 - B4 - E5 - D5 - B4 - G4 - B4)
-        [(0.0, 64, 0.35, 1.0), (0.5, 71, 0.30, 0.9), (0.75, 76, 0.40, 1.0), (1.5, 74, 0.40, 0.95),
-         (2.0, 71, 0.30, 0.9), (2.5, 67, 0.35, 0.95), (3.0, 71, 0.45, 1.0)],
-        # Bar B (C): radiant major lift (C5 - G4 - C5 - D5 - E5 - G5 - E5)
-        [(0.0, 72, 0.35, 1.0), (0.5, 67, 0.30, 0.88), (0.75, 72, 0.35, 0.95), (1.5, 74, 0.40, 0.98),
-         (2.0, 76, 0.35, 1.0), (2.75, 79, 0.35, 1.0), (3.5, 76, 0.35, 0.95)],
-        # Bar C (D): heroic drive (D5 - A4 - D5 - E5 - F#5 - A5 - F#5)
-        [(0.0, 74, 0.35, 1.0), (0.5, 69, 0.30, 0.9), (0.75, 74, 0.35, 0.95), (1.5, 76, 0.40, 0.98),
-         (2.0, 78, 0.35, 1.0), (2.75, 81, 0.35, 1.0), (3.5, 78, 0.35, 0.95)],
-        # Bar D (G -> D/F#): triumphant turnaround explosion (G5 - D5 - B4 - D5 - F#5 - G5 - A5)
-        [(0.0, 79, 0.40, 1.0), (0.75, 74, 0.35, 0.95), (1.5, 71, 0.35, 0.95),
-         (2.25, 74, 0.35, 0.98), (3.0, 78, 0.35, 1.0), (3.5, 79, 0.40, 1.0)],
+        # Bar A (A5): razor-sharp serious tactical hook (A4 - E5 - F5 - E5 - D5 - E5 - A4)
+        [(0.0, 69, 0.35, 1.0), (0.5, 69, 0.25, 0.85), (0.75, 76, 0.40, 1.0), (1.5, 77, 0.40, 1.0),
+         (2.0, 76, 0.30, 0.95), (2.5, 74, 0.35, 0.95), (3.0, 76, 0.35, 0.98), (3.5, 69, 0.35, 0.9)],
+        # Bar B (F5): heavy urgent tension push (F4 - C5 - F5 - G5 - E5 - D5 - C5)
+        [(0.0, 65, 0.35, 1.0), (0.5, 65, 0.25, 0.85), (0.75, 72, 0.40, 1.0), (1.5, 77, 0.40, 1.0),
+         (2.0, 79, 0.35, 0.98), (2.75, 76, 0.35, 0.95), (3.5, 72, 0.35, 0.95)],
+        # Bar C (G5): fierce battle escalation (G4 - D5 - G5 - A5 - G5 - F5 - D5)
+        [(0.0, 67, 0.35, 1.0), (0.5, 67, 0.25, 0.85), (0.75, 74, 0.40, 1.0), (1.5, 79, 0.40, 1.0),
+         (2.0, 81, 0.35, 1.0), (2.75, 79, 0.35, 0.95), (3.5, 74, 0.35, 0.95)],
+        # Bar D (E5 -> E7sus): sharp ominous military turnaround (E5 - D5 - B4 - E5 - G5 - E5)
+        [(0.0, 76, 0.40, 1.0), (0.75, 74, 0.35, 0.95), (1.5, 71, 0.38, 0.98),
+         (2.25, 76, 0.35, 1.0), (3.0, 79, 0.35, 1.0), (3.5, 76, 0.40, 1.0)],
     ]
     arp_notes = [
-        [64, 71, 76, 79],  # E G B E
-        [60, 67, 72, 76],  # C E G C
-        [62, 69, 74, 78],  # D F# A D
-        [67, 71, 74, 79],  # G B D G
+        [69, 76, 81, 76],  # A E A E (pure open power 5th/octave - zero gothic or pop third!)
+        [65, 72, 77, 72],  # F C F C
+        [67, 74, 79, 74],  # G D G D
+        [64, 71, 76, 71],  # E B E B
     ]
-    power_chords = [
-        [52, 59, 64, 67],  # Em stadium chord
-        [48, 55, 60, 64],  # C major blaze
-        [50, 57, 62, 66],  # D major blaze
-        [43, 55, 59, 62],  # G major lift
+    power_fifths = [
+        [45, 52, 57],  # A2 - E3 - A3 (pure heavy war brass 5th stack)
+        [41, 48, 53],  # F2 - C3 - F3
+        [43, 50, 55],  # G2 - D3 - G3
+        [40, 47, 52],  # E2 - B2 - E3
     ]
 
     for b in range(bars):
@@ -535,107 +535,108 @@ def generate_war_finance(bars=64, bpm=108.0):
         in_climax = (19 <= b < 35) or (47 <= b < 60)
         in_outro = b >= 60
 
-        # 1) CORE BRIGHT HEROIC MOTIF (Shared theme across Stage 1 -> Stage 2 -> Stage 4!)
+        # 1) CORE SERIOUS ACTION MOTIF (Shared across Stage 1 -> Stage 2 -> Stage 4!)
         if in_stage1 or in_outro:
-            # 40% Intensity: Clean, bright, punchy futuristic synth pulse (NOT gothic bells!)
+            # 40% Intensity: Sleek, tense, sharp modern cyber/war-room lead pulse
             vel_m = 0.56 if in_stage1 else 0.42
             for off_b, mn, dur_b, mv in motif_bars[c_idx]:
-                pan_p = -0.22 if (int(off_b * 4) % 2 == 0) else 0.22
-                add(music_wet, synth_bright_hero_lead(midi_hz(mn), dur_b * beat * 0.88, mv * vel_m, pan_p, soar=False), t_bar + off_b * beat)
+                pan_p = -0.20 if (int(off_b * 4) % 2 == 0) else 0.20
+                add(music_wet, synth_electro_lead(midi_hz(mn), dur_b * beat * 0.85, mv * vel_m, pan_p, harsh=False), t_bar + off_b * beat)
             for step in range(8):
                 an = arp_notes[c_idx][step % 4]
-                add(music_wet, synth_staccato_saw(midi_hz(an), beat * 0.22, 0.28, -0.3 if step % 2 == 0 else 0.3), t_bar + step * 0.5 * beat)
+                add(music_wet, synth_staccato_saw(midi_hz(an), beat * 0.20, 0.30, -0.28 if step % 2 == 0 else 0.28), t_bar + step * 0.5 * beat)
         elif in_stage2 or in_climax:
-            # Stage 2 (80%): Tight crisp bright stadium lead on the core motif
-            lead_vel = 0.85 if in_stage2 else 1.02
+            # Stage 2 (80%): Focused aggressive electro-action lead carrying the exact motif
+            lead_vel = 0.90 if in_stage2 else 1.04
             for off_b, mn, dur_b, mv in motif_bars[c_idx]:
-                add(music_wet, synth_bright_hero_lead(midi_hz(mn), dur_b * beat * 0.95, mv * lead_vel, -0.06, soar=in_climax), t_bar + off_b * beat)
+                add(music_wet, synth_electro_lead(midi_hz(mn), dur_b * beat * 0.95, mv * lead_vel, -0.06, harsh=in_climax), t_bar + off_b * beat)
             if in_stage2:
-                # Subtle bright rhythmic chord pulse supporting story pace cleanly
+                # Tight restrained power-5th punctuation on beats 0 & 2.5
                 for kb in (0.0, 2.5):
-                    add(music_wet, synth_bright_brass(midi_hz(power_chords[c_idx][1]), beat * 0.45, 0.45, 0.08), t_bar + kb * beat)
+                    add(music_wet, synth_bright_brass(midi_hz(power_fifths[c_idx][0]), beat * 0.40, 0.52, 0.08), t_bar + kb * beat)
 
-        # 2) STAGE 4 BRIGHT EXPLOSIVE STACK (120% - Builds right on top of Stage 2!)
+        # 2) STAGE 4 FIERCE STACKED CLIMAX (120% - Builds right on top of Stage 2!)
         if in_climax:
-            # Layer A: Soaring bright octave-up hero lead doubling Stage 2's theme!
+            # Layer A: Screaming octave-up distorted action lead doubling Stage 2's motif
             for off_b, mn, dur_b, mv in motif_bars[c_idx]:
-                add(music_wet, synth_bright_hero_lead(midi_hz(mn + 12), dur_b * beat * 1.0, mv * 0.96, 0.16, soar=True), t_bar + off_b * beat)
-            # Layer B: Massive radiant stadium supersaw brass chords hitting downbeats & upbeat pushes
-            for kb, c_vel in ((0.0, 1.05), (1.5, 0.85), (2.5, 0.95), (3.5, 0.80)):
-                for m_note in power_chords[c_idx]:
-                    add(music_wet, synth_bright_brass(midi_hz(m_note + 12), beat * 0.48, c_vel * 0.62, 0.0), t_bar + kb * beat)
-            # Layer C: Blazing bright 16th-note high energy shimmer arpeggio!
+                add(music_wet, synth_bright_hero_lead(midi_hz(mn + 12), dur_b * beat * 0.98, mv * 0.95, 0.16, soar=True), t_bar + off_b * beat)
+            # Layer B: Heavy wide Power-5th war-brass walls (NO major thirds!) hammering intense syncopations
+            for kb, c_vel in ((0.0, 1.08), (1.5, 0.88), (2.5, 0.98), (3.5, 0.85)):
+                for m_note in power_fifths[c_idx]:
+                    add(music_wet, synth_bright_brass(midi_hz(m_note + 12), beat * 0.45, c_vel * 0.72, 0.0), t_bar + kb * beat)
+            # Layer C: Urgent relentless 16th-note Power-5th pulse ostinato
             arp_seq = arp_notes[c_idx]
             for step in range(16):
-                an = arp_seq[step % 4] + 12
-                add(music_wet, synth_staccato_saw(midi_hz(an), beat * 0.22, 0.65 if step % 2 == 0 else 0.44, -0.42 if step % 2 == 0 else 0.42), t_bar + step * 0.25 * beat)
-            # Layer D: Crisp high tactical siren/brass stab accents on bars 2 & 4
-            if c_idx in (1, 3):
-                add(music_wet, synth_bright_brass(midi_hz(power_chords[c_idx][2] + 12), 0.30, 0.95, 0.0), t_bar + 2.0 * beat)
+                an = arp_seq[step % 4]
+                add(music_wet, synth_staccato_saw(midi_hz(an), beat * 0.22, 0.70 if step % 2 == 0 else 0.46, -0.40 if step % 2 == 0 else 0.40), t_bar + step * 0.25 * beat)
+            # Layer D: Tactical war-horn klaxon stabs on alternate bars
+            if b % 2 == 1:
+                add(music_wet, synth_klaxon_stab(midi_hz(power_fifths[c_idx][1] + 12), 0.22, 0.85), t_bar + 1.5 * beat)
+                add(music_wet, synth_klaxon_stab(midi_hz(power_fifths[c_idx][2] + 12), 0.22, 0.90), t_bar + 3.5 * beat)
 
-        # 3) BASSLINE PROGRESSION (Tight uplifting pulse 40% -> Driving 8th bass 80% -> Explosive sub+octave 120%)
+        # 3) BASSLINE PROGRESSION (Tense pulse 40% -> Driving 8th bass 80% -> Explosive sub+16th grit 120%)
         if in_stage1:
             for kb in (0.0, 1.5, 2.5):
-                add(music_dry, synth_pinned_bass(midi_hz(root), beat * 0.85, 0.30, grit=1.1), t_bar + kb * beat)
+                add(music_dry, synth_pinned_bass(midi_hz(root), beat * 0.90, 0.34, grit=1.2), t_bar + kb * beat)
         elif in_stage2:
             for step in range(8):
                 oct_up = 12 if step % 2 == 1 else 0
-                add(music_dry, synth_saw_bass(midi_hz(root + oct_up), beat * 0.42, 0.78 if step % 2 == 0 else 0.54), t_bar + step * 0.5 * beat)
+                add(music_dry, synth_saw_bass(midi_hz(root + oct_up), beat * 0.42, 0.82 if step % 2 == 0 else 0.56), t_bar + step * 0.5 * beat)
         elif in_climax:
             for step in range(16):
                 oct_up = 12 if (step % 4 == 2) else 0
-                vel_b = 1.12 if step % 4 == 0 else (0.85 if step % 2 == 0 else 0.68)
+                vel_b = 1.15 if step % 4 == 0 else (0.88 if step % 2 == 0 else 0.70)
                 add(music_dry, synth_saw_bass(midi_hz(root + oct_up), beat * 0.22, vel_b), t_bar + step * 0.25 * beat)
-            add(music_dry, synth_pinned_bass(midi_hz(root), bar_dur * 0.92, 0.88, grit=1.6), t_bar)
+            add(music_dry, synth_pinned_bass(midi_hz(root), bar_dur * 0.92, 0.92, grit=1.75), t_bar)
         elif in_bridge:
             b_idx = (b - 15) if b < 20 else (b - 43)
-            add(music_dry, synth_pinned_bass(midi_hz(28), bar_dur * 0.92, 0.32 + 0.14 * b_idx, grit=1.25), t_bar)
+            add(music_dry, synth_pinned_bass(midi_hz(33), bar_dur * 0.92, 0.34 + 0.16 * b_idx, grit=1.40), t_bar)
 
-        # 4) DRUMS & EXPLOSIVE PERCUSSION
+        # 4) DRUMS & TACTICAL PERCUSSION
         if in_stage1:
             for step in range(8):
-                add(drums, synth_hat(rng, open_hat=False, vel=0.35 if step % 2 == 0 else 0.20, crisp=True), t_bar + step * 0.5 * beat)
+                add(drums, synth_rim_ghost(rng, 0.34 if step % 2 == 0 else 0.18), t_bar + step * 0.5 * beat)
             if b == 2:
                 for fb in (2.5, 3.0, 3.5, 3.75):
-                    add(drums, synth_clap_snare(rng, 0.24 + (fb - 2.5) * 0.35, crisp=True), t_bar + fb * beat)
+                    add(drums, synth_clap_snare(rng, 0.24 + (fb - 2.5) * 0.36, crisp=True), t_bar + fb * beat)
         elif in_stage2:
             for kb in (0.0, 1.0, 2.0, 3.0):
                 kt = t_bar + kb * beat
-                add(drums, synth_808_kick(dur=0.36, drive=1.95, punchy=True) * 0.82, kt)
+                add(drums, synth_808_kick(dur=0.38, drive=2.05, punchy=True) * 0.85, kt)
                 kick_times.append(kt)
             for sb in (1.0, 3.0):
-                add(drums, synth_clap_snare(rng, 0.88, crisp=True), t_bar + sb * beat)
+                add(drums, synth_clap_snare(rng, 0.92, crisp=True), t_bar + sb * beat)
             for step in range(8):
                 ht = t_bar + step * 0.5 * beat
                 add(drums, synth_hat(rng, open_hat=(step == 6 and c_idx == 3), vel=0.68 if step % 2 == 0 else 0.42, crisp=True), ht)
         elif in_climax:
             for kb in (0.0, 1.0, 2.0, 3.0):
                 kt = t_bar + kb * beat
-                add(drums, synth_808_kick(dur=0.40, drive=2.6, punchy=True) * 1.15, kt)
+                add(drums, synth_808_kick(dur=0.40, drive=2.65, punchy=True) * 1.15, kt)
                 kick_times.append(kt)
             for sb in (1.0, 3.0):
                 add(drums, synth_clap_snare(rng, 1.32, crisp=True), t_bar + sb * beat)
             for step in range(16):
                 ht = t_bar + step * 0.25 * beat
                 if step % 2 == 0:
-                    add(drums, synth_hat(rng, open_hat=(step % 4 == 2), vel=1.12 if step % 4 == 2 else 0.78, crisp=True), ht)
+                    add(drums, synth_hat(rng, open_hat=(step % 4 == 2), vel=1.10 if step % 4 == 2 else 0.78, crisp=True), ht)
                 else:
-                    add(drums, synth_hat(rng, open_hat=False, vel=0.65, crisp=True), ht)
+                    add(drums, synth_hat(rng, open_hat=False, vel=0.64, crisp=True), ht)
             if c_idx == 3:
                 for fb in (3.0, 3.25, 3.5, 3.75):
                     add(drums, synth_clap_snare(rng, 0.75 + (fb - 3.0) * 0.88, crisp=True), t_bar + fb * beat)
             if c_idx == 0:
-                add(music_wet, synth_crash(rng, 1.15), t_bar)
+                add(music_wet, synth_crash(rng, 1.18), t_bar)
         elif in_bridge:
-            add(drums, synth_808_kick(dur=0.42, drive=1.7, punchy=True) * 0.50, t_bar)
+            add(drums, synth_808_kick(dur=0.44, drive=1.85, punchy=True) * 0.55, t_bar)
             kick_times.append(t_bar)
             if b in (18, 46):
                 for s in range(8):
                     add(drums, synth_clap_snare(rng, 0.30 + s * 0.12, crisp=True), t_bar + s * 0.5 * beat)
 
-        # 5) STAGE 3 BRIGHT AIR-RAID ALERT BRIDGE & EXPLOSIVE TRANSITIONS
+        # 5) STAGE 3 AIR-RAID BRIDGE & TRANSITION IMPACTS
         if b in (15, 43):
-            add(music_wet, synth_air_siren(bar_dur * 4.0, 1.12, piercing=True), t_bar)
+            add(music_wet, synth_air_siren(bar_dur * 4.0, 1.15, piercing=True), t_bar)
         if b in (2, 18, 46):
             add(music_wet, synth_riser(rng, bar_dur, 0.85 if b == 2 else 1.45), t_bar)
         if b in (3, 19, 35, 47):
@@ -660,7 +661,7 @@ def generate_war_finance(bars=64, bpm=108.0):
     mix = mix / max(1.0, pk) * 0.90
 
     meta = {
-        "title": f"Solar Flare Blitz (Bright Explosive War & Finance, {bpm} BPM)",
+        "title": f"Iron Protocol (Fierce Tactical War & Finance, {bpm} BPM)",
         "preset": "war_finance",
         "license": "100% Original Pure-NumPy Synthesis - Content-ID Free for YouTube",
         "bpm": bpm, "beat": round(beat, 6), "bar": round(bar_dur, 6), "beats_per_bar": 4,

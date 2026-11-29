@@ -54,7 +54,7 @@ jobs:
           case "${{ inputs.bgm_preset }}" in
             aggro)       echo "arg=--bgm assets/music/vibe_doc_112_9_aggro.m4a" >> "$GITHUB_OUTPUT" ;;
             standard)    echo "arg=--bgm assets/music/vibe_doc_112_9.m4a" >> "$GITHUB_OUTPUT" ;;
-            war_finance) echo "arg=--bgm assets/music/war_finance_v4.m4a" >> "$GITHUB_OUTPUT" ;;
+            war_finance) echo "arg=--bgm assets/music/war_finance_v5.m4a" >> "$GITHUB_OUTPUT" ;;
             no-bgm)      echo "arg=--no-bgm" >> "$GITHUB_OUTPUT" ;;
           esac
 

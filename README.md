@@ -16,7 +16,7 @@
 | `engine/` | `vk.js`、`vk-kit.js`、`vk-styles.js`、`styles.json`、`render.py`、`audio.py`、`synth_bgm.py`、`tts.py`、`qa.py` | ✅ 固化 |
 | `assets/music/vibe_doc_112_9_aggro.m4a` | **默认背景音**（112.9 BPM 纪录片强推动力原创无版权音轨） | ✅ 默认 |
 | `assets/music/vibe_doc_112_9.m4a` | 标准版 112.9 BPM 纪录片原创背景音 | ✅ 备用 |
-| `assets/music/war_finance_v4.m4a` | **战争/金融爆发风**（108 BPM 四段递进：40% 钩子 → 80% 主律动 → 防空警报桥段 → 120% 明亮铜管爆发） | ✅ 固化 |
+| `assets/music/war_finance_v5.m4a` | **战争/金融严肃强攻风**（108 BPM 四段递进：A5 强力和弦钩子 → 80% 战术律动 → 防空警报桥段 → 120% 强攻爆发） | ✅ 固化 |
 | `examples/entropy_demo/` | 《为什么房间总会变乱？》60 秒标杆示例工程（含事实表、分镜、脚本） | ✅ 已验证 |
 | `projects/survivorship_bias/` | 《幸存者偏差》中/英独立双版 145 秒完整工程（大字卡 + `lorab` 英文加粗字幕 + 真实论文档案） | ✅ 已通过质检 |
 | `.github/workflows/render.yml` | GitHub 云端渲染工作流（Ubuntu + Chromium + FFmpeg + 自动打包 MP4） | ✅ 云端就绪 |
@@ -37,14 +37,14 @@ python engine/render.py projects/my_topic --lang zh --stills 35.0 98.0 114.0
 python engine/render.py projects/my_topic --lang en --stills 35.0 98.0 114.0
 python engine/render.py projects/my_topic --det
 
-# 4. 多进程全片渲染 + 事件混音（默认 vibe_doc_112_9_aggro.m4a）+ 自动质检
-python engine/render.py projects/my_topic --lang zh --jobs 6
+# 4. 多进程全片渲染（本地自动启用 RTX NVENC + JPEG 流 + 8 并发）+ 混音 + 自动质检
+python engine/render.py projects/my_topic --lang zh
 python engine/render.py projects/my_topic --lang zh --events
 python engine/audio.py projects/my_topic --lang zh
 python engine/qa.py projects/my_topic/renders/final_zh.mp4
 
 # 如需切换战争/金融高燃风配乐：
-python engine/audio.py projects/my_topic --lang zh --bgm assets/music/war_finance_v4.m4a
+python engine/audio.py projects/my_topic --lang zh --bgm assets/music/war_finance_v5.m4a
 ```
 
 ---
@@ -57,5 +57,5 @@ python engine/audio.py projects/my_topic --lang zh --bgm assets/music/war_financ
    - 云端 Linux Runner 会自动安装 FFmpeg、Chromium、OFL 字体，完成渲染与 `qa.py` 质检后在页面底部生成可下载的 `rendered-videos`（`final_zh.mp4` / `final_en.mp4`）。
 2. **音乐资产再合成**
    ```bash
-   python engine/synth_bgm.py assets/music/war_finance_v4.m4a --bars 64 --preset war_finance --preview
+   python engine/synth_bgm.py assets/music/war_finance_v5.m4a --bars 64 --preset war_finance --preview
    ```

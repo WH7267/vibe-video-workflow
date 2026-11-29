@@ -133,6 +133,32 @@ def free_port():
         return s.getsockname()[1]
 
 
+_NVENC_AVAILABLE = None
+
+
+def has_nvenc():
+    """Return True only if ffmpeg can actually encode a frame via h264_nvenc on this host."""
+    global _NVENC_AVAILABLE
+    if _NVENC_AVAILABLE is None:
+        try:
+            r = subprocess.run(
+                ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=128x128:d=0.04",
+                 "-c:v", "h264_nvenc", "-f", "null", "-"],
+                capture_output=True, timeout=8,
+            )
+            _NVENC_AVAILABLE = (r.returncode == 0)
+        except Exception:
+            _NVENC_AVAILABLE = False
+    return _NVENC_AVAILABLE
+
+
+def video_encode_args(encoder="auto"):
+    use_nvenc = (encoder == "nvenc") or (encoder == "auto" and has_nvenc())
+    if use_nvenc:
+        return ["-c:v", "h264_nvenc", "-pix_fmt", "yuv420p", "-preset", "p4", "-rc", "vbr", "-cq", "16", "-b:v", "0"]
+    return ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-preset", "medium"]
+
+
 class CDPPage:
     """Minimal synchronous-looking wrapper over Chrome DevTools Protocol via aiohttp."""
 
@@ -237,10 +263,11 @@ class CDPPage:
     def evaluate(self, expr):
         return self._loop.run_until_complete(self._eval(expr))
 
-    def shot(self, t):
+    def shot(self, t, fmt="png", quality=96):
         async def _shot():
             await self._eval(f"window.seek({float(t):.6f})")
-            res = await self._call("Page.captureScreenshot", {"format": "png"})
+            params = {"format": "jpeg", "quality": quality} if fmt == "jpeg" else {"format": "png"}
+            res = await self._call("Page.captureScreenshot", params)
             return base64.b64decode(res["data"])
         return self._loop.run_until_complete(_shot())
 
@@ -286,10 +313,12 @@ class PlaywrightPage:
     def evaluate(self, expr):
         return self._page.evaluate(expr)
 
-    def shot(self, t):
+    def shot(self, t, fmt="png", quality=96):
         self._page.evaluate("(t) => window.seek(t)", float(t))
         if self._errors:
             raise RuntimeError("; ".join(self._errors[-5:]))
+        if fmt == "jpeg":
+            return self._page.screenshot(type="jpeg", quality=quality)
         return self._page.screenshot(type="png")
 
     def close(self):
@@ -372,21 +401,23 @@ def sheet(proj, args, name="sheet", backend="auto", browser="auto", lang=None):
     with_page(proj, go, backend, browser, lang)
 
 
-def frames(proj, out, a=0.0, b=None, backend="auto", browser="auto", lang=None):
+def frames(proj, out, a=0.0, b=None, backend="auto", browser="auto", lang=None, encoder="auto", img_fmt="jpeg"):
     def go(page):
         end, fps = timeline(page)
         bb = end if b is None else min(b, end)
         n0, n1 = round(a * fps), round(bb * fps)
+        in_vcodec = "mjpeg" if img_fmt == "jpeg" else "png"
+        enc_args = video_encode_args(encoder)
         cmd = [
             "ffmpeg", "-v", "error", "-y",
-            "-f", "image2pipe", "-vcodec", "png", "-framerate", str(fps), "-i", "-",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "14", "-preset", "medium",
+            "-f", "image2pipe", "-vcodec", in_vcodec, "-framerate", str(fps), "-i", "-",
+            *enc_args,
             "-movflags", "+faststart", str(out),
         ]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         try:
             for i in range(n0, n1):
-                ff.stdin.write(page.shot(i / fps))
+                ff.stdin.write(page.shot(i / fps, fmt=img_fmt, quality=96))
                 if (i - n0) % 120 == 0:
                     print(f"  {i - n0}/{n1 - n0}", flush=True)
             ff.stdin.close()
@@ -398,12 +429,13 @@ def frames(proj, out, a=0.0, b=None, backend="auto", browser="auto", lang=None):
                 ff.kill()
                 ff.wait()
             raise
-        print("done", out, f"{bb - a:.2f}s")
+        print("done", out, f"{bb - a:.2f}s", f"[{enc_args[1]}/{img_fmt}]")
     with_page(proj, go, backend, browser, lang)
 
 
-def frames_parallel(proj, out, jobs, backend="auto", browser="auto", lang=None):
+def frames_parallel(proj, out, jobs, backend="auto", browser="auto", lang=None, encoder="auto", img_fmt="jpeg"):
     end, fps = with_page(proj, timeline, backend, browser, lang)
+    resolved_enc = "nvenc" if (encoder == "nvenc" or (encoder == "auto" and has_nvenc())) else "x264"
     total = round(end * fps)
     cuts = [round(total * i / jobs) for i in range(jobs + 1)]
     parts, procs = [], []
@@ -415,6 +447,7 @@ def frames_parallel(proj, out, jobs, backend="auto", browser="auto", lang=None):
             sys.executable, str(Path(__file__).resolve()), str(proj),
             "--clip", repr(cuts[i] / fps), repr(cuts[i + 1] / fps), name,
             "--backend", backend, "--browser", browser,
+            "--encoder", resolved_enc, "--format", img_fmt,
         ]
         if lang:
             cmd += ["--lang", lang]
@@ -430,7 +463,7 @@ def frames_parallel(proj, out, jobs, backend="auto", browser="auto", lang=None):
     )
     for p in parts + [lst]:
         p.unlink(missing_ok=True)
-    print("done", out, f"{end:.2f}s", f"({jobs} workers)")
+    print("done", out, f"{end:.2f}s", f"({jobs} workers, {resolved_enc}/{img_fmt})")
 
 
 def events(proj, backend="auto", browser="auto", lang=None):
@@ -472,11 +505,15 @@ def main():
     parser.add_argument("--clip", nargs="+")
     parser.add_argument("--events", action="store_true")
     parser.add_argument("--det", action="store_true")
-    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--jobs", type=int, default=0, help="Worker count (0=auto up to 8)")
     parser.add_argument("--lang", help="Optional language query parameter (e.g. zh or en)")
     parser.add_argument("--backend", default="auto", choices=("auto", "cdp", "playwright"))
     parser.add_argument("--browser", default="auto", choices=("auto", "chrome", "edge"))
+    parser.add_argument("--encoder", default="auto", choices=("auto", "nvenc", "x264"))
+    parser.add_argument("--format", dest="img_fmt", default="jpeg", choices=("jpeg", "png"))
     args = parser.parse_args()
+
+    jobs = args.jobs if args.jobs > 0 else min(8, max(2, (os.cpu_count() or 4) // 2))
 
     proj = Path(args.project).resolve()
     if not (proj / "film.js").exists():
@@ -504,15 +541,15 @@ def main():
     elif args.clip:
         t0, t1 = float(args.clip[0]), float(args.clip[1])
         name = args.clip[2] if len(args.clip) > 2 else "_clip"
-        frames(proj, proj / f"renders/{name}.mp4", t0, t1, args.backend, args.browser, args.lang)
+        frames(proj, proj / f"renders/{name}.mp4", t0, t1, args.backend, args.browser, args.lang, args.encoder, args.img_fmt)
     elif args.events:
         events(proj, args.backend, args.browser, args.lang)
     elif args.det:
         det(proj, 12, args.backend, args.browser, args.lang)
-    elif args.jobs > 1:
-        frames_parallel(proj, proj / f"renders/raw{tag}.mp4", args.jobs, args.backend, args.browser, args.lang)
+    elif jobs > 1:
+        frames_parallel(proj, proj / f"renders/raw{tag}.mp4", jobs, args.backend, args.browser, args.lang, args.encoder, args.img_fmt)
     else:
-        frames(proj, proj / f"renders/raw{tag}.mp4", 0.0, None, args.backend, args.browser, args.lang)
+        frames(proj, proj / f"renders/raw{tag}.mp4", 0.0, None, args.backend, args.browser, args.lang, args.encoder, args.img_fmt)
 
 
 if __name__ == "__main__":
