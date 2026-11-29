@@ -546,7 +546,7 @@
       fr.look.bloom = 0.36;
       fr.look.grain = 0.042;
 
-      fr.text(L.watermark, 103, 24, { font: 'mono', size: 14, track: 2, color: '#94908B', align: 'l', a: 0.55 });
+      K.watermark(fr, null, 0.85, { lang: LANG });
       K.hudYear(fr, t, L.chapters, DUR);
 
       /* Act I-A: Weight Dilemma (Bars 0 - 4) */

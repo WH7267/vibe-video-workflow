@@ -84,10 +84,54 @@
     }
   }
 
-  /* ---------- Author Watermark & Top Tags ---------- */
-  function watermark(fr, handle, a = 0.55) {
-    if (!handle || a <= 0) return;
-    fr.text(handle, 100, 44, { font: 'mono', size: 16, track: 2, color: '#94A3B8', align: 'l', a });
+  /* ---------- Fixed Channel Watermark (Top-Left + Enlarged Bottom-Right Cat Emblem) ---------- */
+  function watermark(fr, handle, a = 0.85, opts = {}) {
+    if (a <= 0) return;
+    let qsLang = '';
+    try { qsLang = new URLSearchParams(location.search).get('lang') || ''; } catch (_) {}
+    const isEn = opts.lang ? opts.lang === 'en' : qsLang === 'en';
+    const topLabel = opts.topLabel || (isEn ? 'Vibe Catpedia · @VibeCatpedia' : '猫知大赏 · Vibe Catpedia');
+    const brLabel = opts.brLabel || (isEn ? 'Vibe Catpedia' : '猫知大赏');
+    const logo = G.VK.brandLogo ? G.VK.brandLogo() : null;
+    const x = fr.x;
+
+    /* Top-left compact brand bar (30px cat icon + brand handle) */
+    const tlAlpha = Math.min(1, a);
+    if (logo) {
+      x.save();
+      x.globalAlpha = 0.82 * tlAlpha;
+      x.drawImage(logo, 100, 11, 30, 30);
+      x.restore();
+    }
+    fr.text(topLabel, logo ? 138 : 100, 26, {
+      font: isEn ? 'mono' : 'sansm',
+      size: 17,
+      track: isEn ? 1.5 : 2,
+      color: '#DDBD74',
+      align: 'l',
+      a: 0.78 * tlAlpha,
+    });
+
+    /* Bottom-right +10% enlarged fixed watermark badge (46px icon + 20px text, right-anchored) */
+    const brTextW = fr.measure(brLabel, { font: isEn ? 'mono' : 'sansm', size: 20, track: 2 });
+    const rightX = 1860;
+    const brY = 1018;
+    const iconSize = 46;
+    const iconX = rightX - brTextW - 10 - iconSize;
+    if (logo) {
+      x.save();
+      x.globalAlpha = 0.55 * tlAlpha;
+      x.drawImage(logo, iconX, brY - iconSize / 2, iconSize, iconSize);
+      x.restore();
+    }
+    fr.text(brLabel, rightX, brY, {
+      font: isEn ? 'mono' : 'sansm',
+      size: 20,
+      track: 2,
+      color: '#E8E3D9',
+      align: 'r',
+      a: 0.54 * tlAlpha,
+    });
   }
 
   function chapterMark(fr, t, marks, end = 1e9) {

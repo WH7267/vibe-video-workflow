@@ -30,7 +30,7 @@ def main():
     parser.add_argument("--title", default="未命名专题", help="Film title")
     parser.add_argument("--duration", type=float, default=60.0, help="Target duration in seconds")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate")
-    parser.add_argument("--author", default="@VibeKnowledge", help="Author watermark")
+    parser.add_argument("--author", default="猫知大赏", help="Author watermark")
     parser.add_argument("--list-styles", action="store_true")
     parser.add_argument("--describe-style", help="Show details of a style")
     args = parser.parse_args()
@@ -124,7 +124,7 @@ def main():
             "    meta: { root: 0, drone: 1 },\n"
             "    draw(fr, t) {\n"
             "      VStyles.apply(fr, PROFILE, t);\n"
-            f"      K.watermark(fr, '{args.author}', 0.45);\n"
+            f"      K.watermark(fr, '{args.author}', 0.85);\n"
             f"      K.chapterMark(fr, t, MARKS, {args.duration});\n\n"
             "      // Write scene visuals deterministically as a pure function of `t`\n"
             "      if (t >= 4.8 && t <= 9.5) {\n"

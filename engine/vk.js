@@ -552,6 +552,22 @@
     },
   };
 
+  /* ---------- Preloaded Brand Watermark Logo ---------- */
+  const _logoImg = new Image();
+  let _logoDone = false;
+  const _logoReady = new Promise(resolve => {
+    const fin = () => { _logoDone = true; resolve(); };
+    const onOk = () => {
+      if (_logoImg.decode) _logoImg.decode().then(fin, fin);
+      else fin();
+    };
+    _logoImg.onload = onOk;
+    _logoImg.onerror = fin;
+    _logoImg.src = '/engine/brand/cat_logo.png';
+    if (_logoImg.complete) onOk();
+  });
+  const brandLogo = () => (_logoDone && _logoImg.naturalWidth > 0 ? _logoImg : null);
+
   /* ---------- Film Driver ---------- */
   function film(spec) {
     const cv = document.getElementById('stage');
@@ -710,7 +726,7 @@
       ...Object.keys(FONTS).map(k => document.fonts.load(fontOf(k, 48)).catch(() => null)),
     ]).then(() => document.fonts.ready);
     Promise.race([
-      fontLoadAll,
+      Promise.all([fontLoadAll, _logoReady]),
       new Promise(resolve => setTimeout(resolve, 5000)),
     ]).then(finishReady).catch(err => {
       G.READY_ERROR = String(err);
@@ -719,6 +735,6 @@
 
   G.VK = {
     W, H, clamp, lerp, seg, smooth, ss, E, fade, hash, rng, noise1,
-    hex, rgba, mix, FONTS, fontOf, BG, film,
+    hex, rgba, mix, FONTS, fontOf, BG, film, brandLogo,
   };
 })(window);

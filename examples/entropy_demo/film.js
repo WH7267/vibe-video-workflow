@@ -231,7 +231,7 @@
     meta: { root: 0, drone: 1 },
     draw(fr, t) {
       VStyles.apply(fr, PROFILE, t);
-      K.watermark(fr, '@VibeKnowledge · 示意演示', 0.55);
+      K.watermark(fr, null, 0.85);
       K.chapterMark(fr, t, MARKS, 30);
 
       /* Scene 1 & 2 (0 - 8.5s) and Scene 8 Return (25.8 - 30s): The Glass Room */
