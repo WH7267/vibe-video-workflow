@@ -972,7 +972,7 @@
     if (a <= 0.01) return;
     fr.g({ a }, () => {
       const endCardA = ss(t, bT(114.6), bT(116.2));
-      const splitA = 1 - endCardA * 0.78;
+      const splitA = 1 - endCardA * 0.88;
 
       fr.g({ a: splitA }, () => {
         fr.text(L.echoHeader, W / 2, 156, { font: fHead, size: 30, color: PAL.goldHi });
@@ -1038,10 +1038,12 @@
         fr.text(L.corridorSub, cx, 712, { font: fLabel, size: 23, color: PAL.goldHi });
       });
 
-      /* Finale Rule Card + Loop Closure */
+      /* Finale Rule Card + Loop Closure (Steering Wheel + Eternal Flame) */
       if (endCardA > 0.01) {
         const pulse = mix(PAL.gold, PAL.goldHi, 0.4 + 0.4 * Math.sin((t * Math.PI) / BEAT));
-        K.ruleCard(fr, W / 2, 470, 1480, 260, L.endTitle, L.endSub, {
+        drawSteeringWheel(fr, W / 2, 245, 58, 0, PAL.goldHi, endCardA * 0.92);
+        fr.glow(W / 2, 245, 95, PAL.gold, 0.28 * endCardA);
+        K.ruleCard(fr, W / 2, 505, 1480, 260, L.endTitle, L.endSub, {
           tag: L.endTag,
           bg: '#0E0B08',
           border: pulse,
