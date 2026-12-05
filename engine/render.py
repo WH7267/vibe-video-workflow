@@ -44,8 +44,11 @@ BROWSER_ARGS = [
     "--no-default-browser-check",
     "--disable-background-timer-throttling",
     "--disable-renderer-backgrounding",
+    "--disable-dev-shm-usage",
     "--window-size=1920,1080",
 ]
+if os.name != "nt" and hasattr(os, "geteuid") and os.geteuid() == 0:
+    BROWSER_ARGS.append("--no-sandbox")
 
 
 def find_browser(preference="auto"):

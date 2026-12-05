@@ -32,12 +32,23 @@ on:
           - aggro
           - standard
           - no-bgm
+      runner_mode:
+        description: "Render backend (auto uses Modal when secrets are set, or force github)"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - modal
+          - github
 
 jobs:
   render:
     if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip render]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -46,11 +57,14 @@ jobs:
 
       - name: Resolve render target
         id: cfg
+        env:
+          HAS_MODAL: ${{ secrets.MODAL_TOKEN_ID != '' && secrets.MODAL_TOKEN_SECRET != '' }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             PROJ="${{ inputs.project }}"
             LANG="${{ inputs.lang }}"
             BGM_PRESET="${{ inputs.bgm_preset }}"
+            MODE="${{ inputs.runner_mode }}"
           else
             PROJ=$(git diff --name-only HEAD~1 HEAD | grep -E '^projects/[^/]+/(film\.js|narration\.json)$' | head -n1 | cut -d/ -f1,2)
             if [ -z "$PROJ" ] || [ ! -f "$PROJ/film.js" ]; then
@@ -63,40 +77,70 @@ jobs:
               LANG="single"
             fi
             BGM_PRESET="aggro"
+            MODE="auto"
           fi
+
+          if [ "$MODE" = "auto" ]; then
+            if [ "$HAS_MODAL" = "true" ]; then
+              USE_MODAL="true"
+            else
+              USE_MODAL="false"
+            fi
+          elif [ "$MODE" = "modal" ]; then
+            USE_MODAL="true"
+          else
+            USE_MODAL="false"
+          fi
+
           case "$BGM_PRESET" in
             aggro)    BGM_ARG="--bgm assets/music/vibe_doc_112_9_aggro.m4a" ;;
             standard) BGM_ARG="--bgm assets/music/vibe_doc_112_9.m4a" ;;
             no-bgm)   BGM_ARG="--no-bgm" ;;
           esac
+
           echo "project=$PROJ" >> "$GITHUB_OUTPUT"
           echo "lang=$LANG" >> "$GITHUB_OUTPUT"
+          echo "bgm_preset=$BGM_PRESET" >> "$GITHUB_OUTPUT"
           echo "bgm_arg=$BGM_ARG" >> "$GITHUB_OUTPUT"
-          echo "Resolved: project=$PROJ lang=$LANG bgm=$BGM_ARG"
+          echo "use_modal=$USE_MODAL" >> "$GITHUB_OUTPUT"
+          echo "Resolved: project=$PROJ lang=$LANG bgm=$BGM_PRESET use_modal=$USE_MODAL"
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install system deps (FFmpeg & Chromium)
+      - name: Render via Modal distributed cloud
+        if: steps.cfg.outputs.use_modal == 'true'
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          pip install --upgrade pip modal
+          modal run engine/modal_render.py \
+            --project "${{ steps.cfg.outputs.project }}" \
+            --lang "${{ steps.cfg.outputs.lang }}" \
+            --bgm-preset "${{ steps.cfg.outputs.bgm_preset }}"
+
+      - name: Fallback - Install system deps for GitHub Runner
+        if: steps.cfg.outputs.use_modal != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg chromium-browser fonts-noto-cjk
           pip install --upgrade pip numpy pillow aiohttp edge-tts
           python engine/get_fonts.py
 
-      - name: Determinism check
-        run: python engine/render.py "${{ steps.cfg.outputs.project }}" --det
-
-      - name: Optional Edge-TTS voice generation
+      - name: Fallback - Determinism check & TTS
+        if: steps.cfg.outputs.use_modal != 'true'
         run: |
           PROJ="${{ steps.cfg.outputs.project }}"
+          python engine/render.py "$PROJ" --det
           if [ -f "$PROJ/narration.json" ]; then
             python engine/tts.py "$PROJ"
           fi
 
-      - name: Render & mix final videos
+      - name: Fallback - Render & mix on GitHub Runner
+        if: steps.cfg.outputs.use_modal != 'true'
         run: |
           PROJ="${{ steps.cfg.outputs.project }}"
           LANG="${{ steps.cfg.outputs.lang }}"
@@ -136,3 +180,18 @@ jobs:
           name: rendered-videos
           path: ${{ steps.cfg.outputs.project }}/renders/final*.mp4
           retention-days: 14
+
+      - name: Publish MP4 to GitHub Release (direct download, no unzip)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PROJ="${{ steps.cfg.outputs.project }}"
+          SLUG=$(echo "$PROJ" | tr '/' '-')
+          TAG="render-${SLUG}-${{ github.run_number }}"
+          BACKEND=$([ "${{ steps.cfg.outputs.use_modal }}" = "true" ] && echo "Modal distributed cloud" || echo "GitHub Runner")
+          gh release create "$TAG" "$PROJ"/renders/final*.mp4 \
+            --title "Video: $PROJ (#${{ github.run_number }})" \
+            --notes "Rendered by ${BACKEND}. Direct MP4 downloads below (no unzip needed)."
+          echo "### Direct MP4 Downloads (No Unzip)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Backend: **${BACKEND}**" >> "$GITHUB_STEP_SUMMARY"
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

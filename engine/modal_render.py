@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Distributed cloud renderer on Modal.com for Vibe Knowledge Studio (TEST).
+"""Distributed cloud renderer on Modal.com for Vibe Knowledge Studio.
 
 Usage (from GitHub Actions or local CLI after `modal token new`):
-  modal run "engine/modal_render(TEST).py" --project projects/survivorship_bias --lang both --bgm-preset aggro
+  modal run engine/modal_render.py --project projects/survivorship_bias --lang both --bgm-preset aggro
 """
 import importlib.util
 import os
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import modal
 
-APP_NAME = "vibe-knowledge-studio-test"
+APP_NAME = "vibe-knowledge-studio"
 REMOTE_ROOT = Path("/workspace")
 OPT_FONTS = Path("/opt/vk_fonts")
 
@@ -92,9 +92,9 @@ def _ensure_fonts():
                 shutil.copy2(src, dst)
 
 
-def _load_render_test():
-    render_path = REMOTE_ROOT / "engine/render(TEST).py"
-    spec = importlib.util.spec_from_file_location("render_test", str(render_path))
+def _load_render():
+    render_path = REMOTE_ROOT / "engine/render.py"
+    spec = importlib.util.spec_from_file_location("vk_render", str(render_path))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -110,7 +110,7 @@ def prepare_and_plan(project: str, lang_mode: str) -> dict:
     os.chdir(REMOTE_ROOT)
     _ensure_fonts()
     proj = (REMOTE_ROOT / project).resolve()
-    render_script = str(REMOTE_ROOT / "engine/render(TEST).py")
+    render_script = str(REMOTE_ROOT / "engine/render.py")
 
     if lang_mode == "both":
         langs = ["zh", "en"]
@@ -119,13 +119,11 @@ def prepare_and_plan(project: str, lang_mode: str) -> dict:
     else:
         langs = [lang_mode]
 
-    # Determinism check before fanning out clips
     det_cmd = ["python", render_script, str(proj), "--det"]
     if langs[0]:
         det_cmd += ["--lang", langs[0]]
     _run_checked(det_cmd)
 
-    # Optional Edge-TTS generation once so all workers/assembly share identical audio
     voice_wav = None
     timeline_json = None
     if (proj / "narration.json").exists():
@@ -137,7 +135,7 @@ def prepare_and_plan(project: str, lang_mode: str) -> dict:
         if tl.exists():
             timeline_json = tl.read_bytes()
 
-    mod = _load_render_test()
+    mod = _load_render()
     end, fps = mod.with_page(proj, mod.timeline, lang=(langs[0] or None))
     return {
         "end": float(end),
@@ -159,7 +157,7 @@ def render_clip(project: str, lang: str, idx: int, t0: float, t1: float) -> tupl
 
     cmd = [
         "python",
-        str(REMOTE_ROOT / "engine/render(TEST).py"),
+        str(REMOTE_ROOT / "engine/render.py"),
         str(proj),
         "--clip",
         repr(t0),
@@ -220,7 +218,7 @@ def assemble_final(
     for p in parts + [lst]:
         p.unlink(missing_ok=True)
 
-    events_cmd = ["python", str(REMOTE_ROOT / "engine/render(TEST).py"), str(proj), "--events"]
+    events_cmd = ["python", str(REMOTE_ROOT / "engine/render.py"), str(proj), "--events"]
     if lang:
         events_cmd += ["--lang", lang]
     _run_checked(events_cmd)

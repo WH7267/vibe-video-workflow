@@ -71,17 +71,18 @@ python engine/render.py examples/my_topic --motion 8.0 10.5 12
 ```
 看图过三问（遮住字幕）：这是什么？它在干什么？观众明白了什么？
 
-### 第 5 步：确定性校验与全片渲染（或平板一键云端流）
+### 第 5 步：确定性校验与全片渲染（推荐云端 Modal 并发流）
 ```bash
-# 桌面端（默认已开启 JPEG 96 加速流 + 自动 8 并发）：
+# 1. 云端 Modal 分布式切片并发（电脑 AGY 与平板 Termux AGY 通用，推荐主力出片方式）：
+# 写完 projects/my_topic/ 后直接拉取同步并推送，GitHub Actions (.github/workflows/render.yml)
+# 会自动调度 engine/modal_render.py 多容器并发渲染双语成片，并发布至 GitHub Release（直链下载 MP4，无需解压）：
+git pull --rebase origin main && git add projects/my_topic && git commit -m "feat: add my_topic" && git push origin main
+
+# 2. 桌面端本地全片渲染（若本机为 16GB 内存笔电，建议显式加 --jobs 3 或 --jobs 4 防爆内存）：
 python engine/render.py projects/my_topic --lang zh --det
 python engine/render.py projects/my_topic --lang en --det
-python engine/render.py projects/my_topic --lang zh
-python engine/render.py projects/my_topic --lang en
-
-# 平板 Termux / 无桌面环境（禁止在平板本地硬跑全片 render.py）：
-# 写完 projects/my_topic/ 后直接拉取同步并推送，GitHub Actions (.github/workflows/render.yml) 会自动触发云端渲染：
-git pull --rebase origin main && git add -A && git commit -m "feat: add my_topic" && git push origin main
+python engine/render.py projects/my_topic --lang zh --jobs 4
+python engine/render.py projects/my_topic --lang en --jobs 4
 ```
 
 ### 第 6 步：导出事件并合成音频成片

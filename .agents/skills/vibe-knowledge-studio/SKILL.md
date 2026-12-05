@@ -16,4 +16,4 @@ description: >
    - **固定双角猫水印（方案 1 鎏金坐猫星辉）**：必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（左上 `30px` 图标 + `猫知大赏 · Vibe Catpedia` / `Vibe Catpedia · @VibeCatpedia`；右下放大 10% 为 `46px` 图标 + `20px` `猫知大赏` / `Vibe Catpedia`）。
    - **默认配乐**：`assets/music/vibe_doc_112_9_aggro.m4a`。
    - **按主题自动归档（Windows）**：`META` 填 `exportZh` / `exportEn`，本地 `audio.py` 自动复制至 `F:\完整影片-CH\` 与 `F:\完整影片-EN\`。
-   - **平板 Termux / 无桌面环境禁止硬跑全片渲染**：写完 `projects/<topic>/` 后执行 `git pull --rebase origin main && git add -A && git commit && git push origin main`，`.github/workflows/render.yml` 自动完成云端渲染与质检打包。
+   - **平板 Termux / 电脑云端 Modal 一键流（主力推荐）**：写完 `projects/<topic>/` 后执行 `git pull --rebase origin main && git add projects/<topic> && git commit -m "feat: add <topic>" && git push origin main`，`.github/workflows/render.yml` 会自动调度 `engine/modal_render.py` 多容器并发渲染双语成片、完成 `qa.py` 质检并发布至 **GitHub Release**（直接下载 `.mp4`，无需解压）。平板 Termux 禁止本地硬跑 `render.py`。

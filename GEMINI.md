@@ -11,6 +11,7 @@
 4. **固定品牌水印与默认配乐**：
    - 水印已内置于 `K.watermark(fr, null, 0.85, { lang: LANG })`（基于 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动同时绘制左上角 `30px` 精简标与右下角放大 10% 的 `46px` 半透明角标（中文版显示 `猫知大赏`，英文版显示 `Vibe Catpedia`）；**所有新片必须调用 `K.watermark`，禁止写死其他频道水印文字**。
    - `engine/audio.py` 默认使用 `assets/music/vibe_doc_112_9_aggro.m4a`（112.9 BPM 原创无版权曲）；必要时按 `references/google-flow-hybrid.md` 融入 1–2 个 Google Flow 电影镜头。
-5. **渲染与自动按主题归档导出**：
-   - **若当前运行在 Android / Termux / 无桌面环境（检测不到桌面 Chrome）**：**禁止在本地强跑 `render.py` 全片导出**。完成 `facts.md`、`storyboard.md`、`film.js` 后，直接执行 `git pull --rebase origin main && git add -A && git commit -m "feat: add <topic>" && git push origin main`——GitHub Actions 已开启监听 `projects/*/film.js`，**推送后会自动启动云端双语渲染并打包 MP4**，无需人工再去点按钮。
-   - **若运行在 Windows / macOS / 桌面 Linux 本机**：在 `META` 中填好 `exportZh` 与 `exportEn` 主题文件名；运行 `python engine/render.py projects/<topic> --lang zh` 与 `python engine/audio.py projects/<topic> --lang zh`（已默认开启 `JPEG 96` 流 + 8 并发 + RTX NVENC）。Windows 本机混音完成后会**自动复制按主题命名的完整成片**至 **`F:\完整影片-CH\<中文主题>.mp4`** 与 **`F:\完整影片-EN\<English Topic>.mp4`**。
+5. **渲染与云端 Modal 并发出片（电脑 / 平板通用）**：
+   - **云端主力出片（推荐，电脑 AGY 与平板 Termux AGY 通用）**：完成 `facts.md`、`storyboard.md`、`film.js`（以及可选 `narration.json`）后，直接执行 `git pull --rebase origin main && git add projects/<topic> && git commit -m "feat: add <topic>" && git push origin main`——GitHub Actions（`.github/workflows/render.yml`）会自动调用 **`engine/modal_render.py`** 启动多容器切片并发渲染中/英双版，通过 `qa.py` 质检后同时上传 **Artifact** 并自动发布到 **GitHub Release（直链下载 `.mp4`，手机/平板无需解压）**；若未配置 Modal Secret 则自动回退至 GitHub Runner。
+   - **平板 Termux / 无桌面环境**：**禁止在本地硬跑 `render.py` 全片导出**，统一走上述 `git push` 云端 Modal 流。
+   - **Windows 笔电本机调试与归档**：本机推荐只用 `render.py --serve` / `--stills` / `--sheet` / `--det` 快速抽检（若要在 16GB 内存笔电本机跑全片渲染，建议显式加 `--jobs 3` 或 `--jobs 4` 防内存溢出）。在 `META` 填好 `exportZh` / `exportEn` 后，本机执行 `audio.py` 混音会自动备份成片至 **`F:\完整影片-CH\<中文主题>.mp4`** 与 **`F:\完整影片-EN\<English Topic>.mp4`**。
