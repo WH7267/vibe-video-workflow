@@ -7,7 +7,7 @@ description: >
 
 # 猫知大赏 / Vibe Catpedia 工作室统一入口（仓库内同步版）
 
-1. 先同步并阅读仓库根目录的 [GEMINI.md](../../../GEMINI.md)、[SKILL.md](../../../SKILL.md) 与 [references/visualization-design.md](../../../references/visualization-design.md)。
+1. 先同步并阅读仓库根目录的 [GEMINI.md](../../../GEMINI.md)、[SKILL.md](../../../SKILL.md) 与 [references/visualization-design.md](../../../references/visualization-design.md)。新建专题目录统一命名为 **`projects/<中文主题>_<英文简写>`**（如 `projects/最大化陷阱_maximizers_trap`）。
 2. 遵循全部已验证定稿规范（已全部固化锁定）：
    - **固定画幅**：`1920×1080 @ 30fps`。
    - **活性时长 + 照样规范卡点**：不设固定小节上限（禁硬压缩成 2 分钟）；先按外行易懂节奏写透剧本（含具体数字代算公式与生活案例），再调 `VK.snapBars(contentEnd, 112.9, 4)` 向上对齐 4 小节乐句并用 `bT(bar)` 卡拍。

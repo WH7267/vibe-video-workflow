@@ -66,7 +66,7 @@ jobs:
             BGM_PRESET="${{ inputs.bgm_preset }}"
             MODE="${{ inputs.runner_mode }}"
           else
-            PROJ=$(git diff --name-only HEAD~1 HEAD | grep -E '^projects/[^/]+/(film\.js|narration\.json)$' | head -n1 | cut -d/ -f1,2)
+            PROJ=$(git -c core.quotePath=false diff --name-only HEAD~1 HEAD | grep -E '^projects/[^/]+/(film\.js|narration\.json)$' | head -n1 | cut -d/ -f1,2)
             if [ -z "$PROJ" ] || [ ! -f "$PROJ/film.js" ]; then
               echo "No changed project detected under projects/*."
               exit 1
@@ -186,8 +186,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           PROJ="${{ steps.cfg.outputs.project }}"
-          SLUG=$(echo "$PROJ" | tr '/' '-')
-          TAG="render-${SLUG}-${{ github.run_number }}"
+          SLUG=$(echo "$PROJ" | tr '/' '-' | tr -cd 'A-Za-z0-9._-' | sed 's/^-*//;s/-*$//')
+          TAG="render-${SLUG:-project}-${{ github.run_number }}"
           BACKEND=$([ "${{ steps.cfg.outputs.use_modal }}" = "true" ] && echo "Modal distributed cloud" || echo "GitHub Runner")
           mkdir -p /tmp/release_assets
           python - <<'PY' "$PROJ"

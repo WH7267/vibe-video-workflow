@@ -46,8 +46,9 @@ description: >
 ## 七步制作流水线
 
 ### 第 1 步：建工程与核查事实
+新专题目录统一采用 **`projects/<中文主题>_<英文简写>`**（如 `projects/最大化陷阱_maximizers_trap`），方便在目录中一眼识别主题：
 ```bash
-python scripts/new_film.py examples/my_topic --style night --mode silent --title "片名" --duration 60
+python scripts/new_film.py "projects/中文主题_english_slug" --style night --mode silent --title "片名"
 ```
 填写 `facts.md`：一句话论点、日常形象锚点、每个数字/年份/人名的出处。
 
