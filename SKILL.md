@@ -26,7 +26,7 @@ description: >
 7. **一屏一件事，颜色即语义，字卡与双语双行字幕清晰无遮挡**：成片固定 **`1920×1080 @ 30fps`**；中文版上方为中文主字幕（`42–48px`）、下方为英文第二翻译字幕（**`31px`**），英文版上方为英文主字幕（`lorab` 加粗 `43px`）、下方为中文第二翻译字幕（**`31px`**，基准即 `entropy_demo` 的 `27px` 再加大 `15%`）；中间主舞台字卡/图表核心文字须达到 `24–34px`（大数字 `50–122px`、最小标注不低于 `18–20px`）并同步加宽框体（详见 [visualization-design.md](references/visualization-design.md) 第五、六节）。
 8. **事实与示意明确标注**：年份、人名、论文出处写入 `facts.md` 并上屏；模拟或比例压缩处必须写明“示意”。
 9. **固定频道品牌双角水印**：所有成片必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（使用 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动绘制左上角 `30px` 标（中文 `猫知大赏 · Vibe Catpedia` / 英文 `Vibe Catpedia · @VibeCatpedia`）与右下角放大 10% 的 `46px` 半透明角标（中文 `猫知大赏` / 英文 `Vibe Catpedia`），禁止替换为其他频道名称。
-10. **默认双语独立成片、默认配乐与按主题归档**：每次创作默认同时制作中文独立版（`--lang zh`）与英文独立版（`--lang en`），默认配乐为 `assets/music/vibe_doc_112_9_aggro.m4a`；在 `META` 配置 `exportZh` / `exportEn` 后，Windows 本机执行 `audio.py` 混音会自动把按主题命名的完整成片分别存入 **`F:\完整影片-CH\`** 与 **`F:\完整影片-EN\`**。
+10. **活性时长卡点、双语独立成片与按主题归档**：不设死板小节上限——先按外行真正易懂的节奏写透剧本（含具体数字代入公式演示与生活案例），再用 `VK.snapBars(contentEnd, 112.9, 4)` 向上对齐 4 小节乐句并用 `bT(bar)` 规范卡拍（见 [visualization-design.md](references/visualization-design.md) 第七节）。每次默认同时制作中/英独立双版，默认配乐 `assets/music/vibe_doc_112_9_aggro.m4a`，`META` 配置 `exportZh` / `exportEn` 后 Windows 本机自动分别存至 **`F:\完整影片-CH\`** 与 **`F:\完整影片-EN\`**。
 
 ---
 

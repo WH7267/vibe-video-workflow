@@ -10,7 +10,7 @@ description: >
 1. 先同步并阅读仓库根目录的 [GEMINI.md](../../../GEMINI.md)、[SKILL.md](../../../SKILL.md) 与 [references/visualization-design.md](../../../references/visualization-design.md)。
 2. 遵循全部已验证定稿规范（已全部固化锁定）：
    - **固定画幅**：`1920×1080 @ 30fps`。
-   - **真实考据 + 2–5 分钟讲透**：论文/年份/出处写入 `facts.md` 并上屏。
+   - **活性时长 + 照样规范卡点**：不设固定小节上限（禁硬压缩成 2 分钟）；先按外行易懂节奏写透剧本（含具体数字代算公式与生活案例），再调 `VK.snapBars(contentEnd, 112.9, 4)` 向上对齐 4 小节乐句并用 `bT(bar)` 卡拍。
    - **中/英独立双语成片 + 双语双行字幕**：中文版上方中文（`42–48px`）、下方英文（`31px`）；英文版上方英文（`lorab` `43px`）、下方中文（`31px`）。统一调用 `K.subs` / `VStyles.caption`。
    - **中间字卡大字号**：标题 `30–34px`、标签 `28–32px`、大数字 `50–122px`、正文 `24–28px`、注释 `>= 18–20px`。
    - **固定双角猫水印（方案 1 鎏金坐猫星辉）**：必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（左上 `30px` 图标 + `猫知大赏 · Vibe Catpedia` / `Vibe Catpedia · @VibeCatpedia`；右下放大 10% 为 `46px` 图标 + `20px` `猫知大赏` / `Vibe Catpedia`）。

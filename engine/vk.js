@@ -733,8 +733,20 @@
     });
   }
 
+  function snapBars(contentSec, bpm = 112.9, unitBars = 4) {
+    const beat = 60 / bpm;
+    const bar = beat * 4;
+    const step = Math.max(1, unitBars || 4);
+    const bars = Math.max(step, Math.ceil(Math.max(1, contentSec) / bar / step) * step);
+    return {
+      bpm, beat, bar, bars,
+      dur: +(bars * bar).toFixed(2),
+      bT: b => b * bar,
+    };
+  }
+
   G.VK = {
     W, H, clamp, lerp, seg, smooth, ss, E, fade, hash, rng, noise1,
-    hex, rgba, mix, FONTS, fontOf, BG, film, brandLogo,
+    hex, rgba, mix, FONTS, fontOf, BG, film, brandLogo, snapBars,
   };
 })(window);

@@ -3,7 +3,7 @@
 ## 一、`VK` 核心 API（`engine/vk.js`）
 
 - `VK.film({ dur, fps, world, meta, draw(fr, t) })`：注册影片，暴露 `window.seek(t)`、`window.END`、`window.FPS`、`window.events()`。
-- 时间与缓动：`clamp(x, a, b)`、`lerp(a, b, k)`、`seg(t, a, b)`、`smooth(x)`、`ss(t, a, b)`、`fade(t, a, b, fin, fout)`、`E.{lin, in2, out2, in3, out3, io3, out5, outExpo, outBack}`。
+- 时间与缓动：`clamp(x, a, b)`、`lerp(a, b, k)`、`seg(t, a, b)`、`smooth(x)`、`ss(t, a, b)`、`fade(t, a, b, fin, fout)`、`E.{lin, in2, out2, in3, out3, io3, out5, outExpo, outBack}`、`VK.snapBars(contentSec, bpm=112.9, unitBars=4)`（按内容时长向上对齐 4 小节乐句并输出 `{ dur, bars, bar, beat, bT }`）。
 - 确定性随机：`VK.hash(n)`、`VK.rng(seed)`、`VK.noise1(x)`。
 - 颜色与品牌：`VK.rgba(hex, a)`、`VK.mix(c1, c2, k)`、`VK.brandLogo()`（预解码完成的 `cat_logo.png`）。
 - `fr`（`Frame` 实例）常用绘图方法：

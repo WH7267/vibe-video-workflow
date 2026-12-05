@@ -29,7 +29,7 @@ def main():
     parser.add_argument("--mode", default="silent", choices=("silent", "narrated"), help="Silent subtitle film or Edge-TTS narrated film")
     parser.add_argument("--title", default="未命名专题", help="Film Chinese title")
     parser.add_argument("--en-title", default="Untitled Topic", help="Film English title")
-    parser.add_argument("--duration", type=float, default=120.0, help="Target duration in seconds")
+    parser.add_argument("--duration", type=float, default=0.0, help="Min duration in seconds (0 = adaptive content duration snapped to 4-bar phrase)")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate")
     parser.add_argument("--author", default="猫知大赏", help="Author watermark")
     parser.add_argument("--list-styles", action="store_true")
@@ -73,7 +73,7 @@ def main():
             f"# 《{args.title}》分镜表\n\n"
             f"- **模式**：{args.mode}\n"
             f"- **风格**：{args.style}（{prof['name']}）\n"
-            f"- **时长**：{args.duration:g} 秒 · {args.fps} fps\n\n"
+            f"- **时长**：{f'{args.duration:g}s+' if args.duration > 0 else '活性时长（按讲透内容自动向上对齐 4 小节乐句）'} · 112.9 BPM 卡点 · {args.fps} fps\n\n"
             "| # 时间 | 字幕 / 旁白 | 画法（六选一/不画） | 屏上是什么，在干什么 | 屏上小字 | 观众明白了什么 | 声音 |\n"
             "|---|---|---|---|---|---|---|\n"
             "| 1 · 0.5-4.5 | （开场钩子：先让观众看见一件事或亲自试） | 亲自试 | | | | chord + tick |\n"
@@ -122,22 +122,26 @@ def main():
             "  ];\n"
             "  const MARKS = [\n"
             "    { t: 0.4, no: '01', zh: '引', en: 'HOOK' },\n"
-            "  ];\n\n"
+            "  ];\n"
+            "  /* Content-driven adaptive timing: write all scenes first, then snap UP to 4-bar phrase @ 112.9 BPM */\n"
+            f"  const CONTENT_END = Math.max({args.duration}, ...SUBS.map(s => s.b), 12) + 2.0;\n"
+            "  const T = VK.snapBars(CONTENT_END, 112.9, 4);\n"
+            "  const { bpm: BPM, beat: BEAT, bar: BAR, dur: DUR, bT } = T;\n\n"
             "  VK.film({\n"
-            f"    dur: {args.duration},\n"
+            "    dur: DUR,\n"
             f"    fps: {args.fps},\n"
             f"    world: '{prof['world']}',\n"
-            f"    meta: {{ root: 0, drone: 1, exportZh: {json.dumps(args.title, ensure_ascii=False)}, exportEn: {json.dumps(args.en_title, ensure_ascii=False)} }},\n"
+            f"    meta: {{ root: 0, drone: 1, bpm: BPM, bars: T.bars, exportZh: {json.dumps(args.title, ensure_ascii=False)}, exportEn: {json.dumps(args.en_title, ensure_ascii=False)} }},\n"
             "    draw(fr, t) {\n"
             "      VStyles.apply(fr, PROFILE, t);\n"
             "      K.watermark(fr, null, 0.85, { lang: LANG });\n"
-            f"      K.chapterMark(fr, t, MARKS, {args.duration});\n\n"
-            "      // Write scene visuals deterministically as a pure function of `t`\n"
-            "      if (t >= 4.8 && t <= 9.5) {\n"
-            f"        K.titleNight(fr, t - 4.8, {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, 4.8, 9.5, 0.5, 0.6) }});\n"
+            "      K.chapterMark(fr, t, MARKS, DUR);\n\n"
+            "      // Use bT(bar) to lock key scene cuts & SFX onto 112.9 BPM musical beats\n"
+            "      if (t >= bT(2) && t <= bT(4.5)) {\n"
+            f"        K.titleNight(fr, t - bT(2), {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, bT(2), bT(4.5), 0.5, 0.6) }});\n"
             "      }\n"
             "      fr.sfx(0.4, 'chord', {});\n"
-            "      fr.sfx(4.8, 'bloom', {});\n\n"
+            "      fr.sfx(bT(2), 'bloom', {});\n\n"
             "      VStyles.caption(fr, t, SUBS, PROFILE, { lang: LANG });\n"
             "    },\n"
             "  });\n"

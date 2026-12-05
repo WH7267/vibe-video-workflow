@@ -3,7 +3,7 @@
 当你在本工作区创作新的「Vibe 知识大赏」科普/历史/财经短片时，必须遵循以下已验证定稿规范：
 
 1. **阅读主流程**：先读 [SKILL.md](SKILL.md)、[references/visualization-design.md](references/visualization-design.md) 与 [references/engine-api.md](references/engine-api.md)。
-2. **双语独立成片与双语双行字幕**：每次创作必须同时输出 **中文独立版（`--lang zh`）** 与 **英文独立版（`--lang en`）**，保持真实论文/文献考据，时长推荐 2–5 分钟讲透逻辑，画面节奏保持稳重清晰：
+2. **双语独立成片、活性时长与双行字幕**：每次创作必须同时输出 **中文独立版（`--lang zh`）** 与 **英文独立版（`--lang en`）**，保持真实论文/文献考据，画面节奏稳重清晰。**采用“活性时长 + 照样规范卡点”**：严禁为了凑 2 分钟/56 小节而压缩公式或案例；先把主题、生活例子与公式代入演示完全讲透，再通过 `VK.snapBars(contentEnd, 112.9, 4)` **向上对齐最近的 4 小节乐句（`~8.5s` 整数倍）**并用 `bT(bar)` 卡拍转场（`audio.py` 自动循环配乐适配任意时长）：
    - **中文版字幕**：上方中文主字幕（`42–48px`），下方英文第二翻译字幕（**`31px`**，即 `entropy_demo` 基准 `27px` 放大 15%）。
    - **英文版字幕**：上方英文主字幕（`43px`、`lorab` 加粗），下方中文第二翻译字幕（**`31px`**，`serifr`）。
    - 统一调用 `K.subs(fr, t, SUBS, style, { lang: LANG })` 或 `VStyles.caption(fr, t, SUBS, PROFILE, { lang: LANG })`。
