@@ -38,6 +38,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[modal-test]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -93,3 +95,16 @@ jobs:
           name: rendered-videos-modal-test
           path: ${{ steps.cfg.outputs.project }}/renders/final*.mp4
           retention-days: 14
+
+      - name: Publish MP4 to GitHub Release (direct download, no unzip)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PROJ="${{ steps.cfg.outputs.project }}"
+          SLUG=$(echo "$PROJ" | tr '/' '-')
+          TAG="render-${SLUG}-${{ github.run_number }}"
+          gh release create "$TAG" "$PROJ"/renders/final*.mp4 \
+            --title "Video: $PROJ (#${{ github.run_number }})" \
+            --notes "Rendered by Modal distributed workflow. Direct MP4 downloads below (no unzip needed)."
+          echo "### Direct MP4 Downloads (No Unzip)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
