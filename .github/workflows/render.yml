@@ -189,7 +189,44 @@ jobs:
           SLUG=$(echo "$PROJ" | tr '/' '-')
           TAG="render-${SLUG}-${{ github.run_number }}"
           BACKEND=$([ "${{ steps.cfg.outputs.use_modal }}" = "true" ] && echo "Modal distributed cloud" || echo "GitHub Runner")
-          gh release create "$TAG" "$PROJ"/renders/final*.mp4 \
+          mkdir -p /tmp/release_assets
+          python - <<'PY' "$PROJ"
+          import re, shutil, sys
+          from pathlib import Path
+
+          proj = Path(sys.argv[1])
+          film_txt = (proj / "film.js").read_text(encoding="utf-8", errors="ignore") if (proj / "film.js").exists() else ""
+
+          def resolve_title(lang_tag):
+              key = "exportEn" if lang_tag == "en" else "exportZh"
+              m = re.search(rf'\b{key}\s*:\s*["\']([^"\']+)["\']', film_txt)
+              if m:
+                  return m.group(1).strip()
+              if lang_tag != "en":
+                  for doc in ("facts.md", "storyboard.md", "publish.md"):
+                      p = proj / doc
+                      if p.exists():
+                          dm = re.search(r"《([^》]+)》", p.read_text(encoding="utf-8", errors="ignore"))
+                          if dm:
+                              return dm.group(1).strip()
+              else:
+                  for line in film_txt.splitlines()[:8]:
+                      lm = re.match(r"^\s*(?:/\*|\*)\s*([A-Za-z0-9][^*/]{3,})$", line)
+                      if lm and "Duration:" not in lm.group(1) and "Pure deterministic" not in lm.group(1):
+                          return lm.group(1).strip()
+              return proj.name
+
+          for src in sorted((proj / "renders").glob("final*.mp4")):
+              stem = src.stem
+              lang_tag = stem[len("final_"):] if stem.startswith("final_") else ""
+              title = resolve_title(lang_tag)
+              safe = re.sub(r'[<>:"/\\|?*\s]+', "_", title).strip("._") or proj.name
+              suffix = f"_{lang_tag}" if lang_tag else ""
+              dest = Path("/tmp/release_assets") / f"{safe}{suffix}.mp4"
+              shutil.copy2(src, dest)
+              print(f"Release asset: {src.name} -> {dest.name}")
+          PY
+          gh release create "$TAG" /tmp/release_assets/*.mp4 \
             --title "Video: $PROJ (#${{ github.run_number }})" \
             --notes "Rendered by ${BACKEND}. Direct MP4 downloads below (no unzip needed)."
           echo "### Direct MP4 Downloads (No Unzip)" >> "$GITHUB_STEP_SUMMARY"
