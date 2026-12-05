@@ -71,18 +71,15 @@ python engine/render.py examples/my_topic --motion 8.0 10.5 12
 ```
 看图过三问（遮住字幕）：这是什么？它在干什么？观众明白了什么？
 
-### 第 5 步：确定性校验与全片渲染（推荐云端 Modal 并发流）
+### 第 5 步：确定性校验与云端 Modal 全片渲染（默认仅走云端）
+> **硬性约束**：除非用户明确要求“本地渲染”，否则**禁止在笔电或平板本机跑全片 `render.py`**（避免与云端 Modal 重复渲染）。本机只做秒级 `--det` / `--stills` 检查，全片渲染统一 `git push` 交给云端 Modal。
 ```bash
-# 1. 云端 Modal 分布式切片并发（电脑 AGY 与平板 Termux AGY 通用，推荐主力出片方式）：
-# 写完 projects/my_topic/ 后直接拉取同步并推送，GitHub Actions (.github/workflows/render.yml)
-# 会自动调度 engine/modal_render.py 多容器并发渲染双语成片，并发布至 GitHub Release（直链下载 MP4，无需解压）：
+# 1. 云端 Modal 分布式切片并发（电脑 AGY 与平板 Termux AGY 唯一默认出片方式）：
 git pull --rebase origin main && git add projects/my_topic && git commit -m "feat: add my_topic" && git push origin main
 
-# 2. 桌面端本地全片渲染（若本机为 16GB 内存笔电，建议显式加 --jobs 3 或 --jobs 4 防爆内存）：
-python engine/render.py projects/my_topic --lang zh --det
-python engine/render.py projects/my_topic --lang en --det
-python engine/render.py projects/my_topic --lang zh --jobs 4
-python engine/render.py projects/my_topic --lang en --jobs 4
+# 2. 仅当用户明确要求“本地渲染”时（16GB 内存笔电建议显式加 --jobs 3 或 --jobs 4）：
+python engine/render.py projects/my_topic --lang zh --jobs 3
+python engine/render.py projects/my_topic --lang en --jobs 3
 ```
 
 ### 第 6 步：导出事件并合成音频成片

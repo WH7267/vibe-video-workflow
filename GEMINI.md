@@ -11,7 +11,7 @@
 4. **固定品牌水印与默认配乐**：
    - 水印已内置于 `K.watermark(fr, null, 0.85, { lang: LANG })`（基于 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动同时绘制左上角 `30px` 精简标与右下角放大 10% 的 `46px` 半透明角标（中文版显示 `猫知大赏`，英文版显示 `Vibe Catpedia`）；**所有新片必须调用 `K.watermark`，禁止写死其他频道水印文字**。
    - `engine/audio.py` 默认使用 `assets/music/vibe_doc_112_9_aggro.m4a`（112.9 BPM 原创无版权曲）；必要时按 `references/google-flow-hybrid.md` 融入 1–2 个 Google Flow 电影镜头。
-5. **渲染与云端 Modal 并发出片（电脑 / 平板通用）**：
-   - **云端主力出片（推荐，电脑 AGY 与平板 Termux AGY 通用）**：完成 `facts.md`、`storyboard.md`、`film.js`（以及可选 `narration.json`）后，直接执行 `git pull --rebase origin main && git add projects/<topic> && git commit -m "feat: add <topic>" && git push origin main`——GitHub Actions（`.github/workflows/render.yml`）会自动调用 **`engine/modal_render.py`** 启动多容器切片并发渲染中/英双版，通过 `qa.py` 质检后同时上传 **Artifact** 并自动发布到 **GitHub Release（直链下载 `.mp4`，手机/平板无需解压）**；若未配置 Modal Secret 则自动回退至 GitHub Runner。
-   - **平板 Termux / 无桌面环境**：**禁止在本地硬跑 `render.py` 全片导出**，统一走上述 `git push` 云端 Modal 流。
-   - **Windows 笔电本机调试与归档**：本机推荐只用 `render.py --serve` / `--stills` / `--sheet` / `--det` 快速抽检（若要在 16GB 内存笔电本机跑全片渲染，建议显式加 `--jobs 3` 或 `--jobs 4` 防内存溢出）。在 `META` 填好 `exportZh` / `exportEn` 后，本机执行 `audio.py` 混音会自动备份成片至 **`F:\完整影片-CH\<中文主题>.mp4`** 与 **`F:\完整影片-EN\<English Topic>.mp4`**。
+5. **渲染与云端 Modal 并发出片（默认只走云端，严禁本机重复全片渲染）**：
+   - **唯一默认出片路径（电脑 AGY 与平板 Termux AGY 通用）**：完成 `facts.md`、`storyboard.md`、`film.js`（以及可选 `narration.json`）后，**只执行** `git pull --rebase origin main && git add projects/<topic> && git commit -m "feat: add <topic>" && git push origin main`——GitHub Actions（`.github/workflows/render.yml`）会自动调用 **`engine/modal_render.py`** 启动多容器切片并发渲染中/英双版，通过 `qa.py` 质检后同时上传 **Artifact** 并自动发布到 **GitHub Release（直链下载 `.mp4`，手机/平板无需解压）**。
+   - **严禁本机默认跑全片渲染**：无论是 Windows 笔电还是平板 Termux，**除非用户明确指定“本地渲染 / 渲到 F 盘”，否则一律禁止在本机启动全片 `render.py` 渲染（也不得为了归档 `F:\完整影片-*` 而顺手在本地重渲）**，避免与云端 Modal 重复渲染拖慢笔电。本机仅可按需跑秒级轻检（`--det` / `--stills` / `--sheet` / `--serve`）。
+   - **仅当用户明确要求本地渲染时**：在 16GB 内存笔电上加 `--jobs 3` 或 `--jobs 4`；`META` 填好 `exportZh` / `exportEn` 后，`audio.py` 混音会自动备份成片至 **`F:\完整影片-CH\<中文主题>.mp4`** 与 **`F:\完整影片-EN\<English Topic>.mp4`**。
