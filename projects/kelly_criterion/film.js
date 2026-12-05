@@ -172,6 +172,14 @@
   };
 
   const L = I18N[LANG];
+  const SUBS_BILINGUAL = I18N.zh.subs.map((zs, i) => ({
+    a: zs.a,
+    b: zs.b,
+    zh: zs.zh,
+    en: (I18N.en.subs[i] && I18N.en.subs[i].zh) || '',
+    big: zs.big || (I18N.en.subs[i] && I18N.en.subs[i].big),
+    tone: zs.tone,
+  }));
 
   /* Draw a physical stack of gilded coins */
   function drawCoinStack(fr, cx, baseY, count, coinW, color, a, opts = {}) {
@@ -197,30 +205,7 @@
   }
 
   function drawSubtitles(fr, t) {
-    const pal = K.PAL.gilt;
-    const baseSize = LANG === 'en' ? 42 : 48;
-    const bigSize = LANG === 'en' ? 48 : 60;
-    for (const s of L.subs) {
-      if (t < s.a || t > s.b) continue;
-      const cs = K.parseMark(s.zh), str = cs.map(c => c.ch).join('');
-      const size = s.big ? bigSize : baseSize;
-      const track = LANG === 'en' ? 0.5 : size * 0.08;
-      const y = 928;
-      const n = Math.max(1, cs.length), stg = Math.min(LANG === 'en' ? 0.014 : 0.048, 0.72 / n);
-      const out = 1 - ss(t, s.b - 0.35, s.b);
-      const baseCol = s.tone === 'gold' ? pal.gold : pal.ink;
-      fr.chars(str, W / 2, y, {
-        font: LANG === 'en' ? 'lorab' : 'serif',
-        size, track, color: baseCol, shadow: 0.92, shadowBlur: 18, shadowY: 2,
-      }, i => {
-        const k = seg(t, s.a + i * stg, s.a + i * stg + 0.25), tone = cs[i].tone;
-        return {
-          a: smooth(k) * out,
-          blur: (1 - k) * 6 + (1 - out) * 5,
-          color: tone === 'red' ? pal.red : tone === 'gold' ? pal.gold : baseCol,
-        };
-      });
-    }
+    K.subs(fr, t, SUBS_BILINGUAL, 'gilt', { lang: LANG });
   }
 
   /* Act I-A: Biased 60% Coin & Choice Prompt (Bars 0 - 4) */
@@ -479,7 +464,7 @@
     dur: DUR,
     fps: 30,
     world: 'A',
-    meta: { root: 0, drone: 1, bpm: BPM },
+    meta: { root: 0, drone: 1, bpm: BPM, exportZh: '凯利公式（为什么赢面60%满仓梭哈还是会破产）', exportEn: 'The Kelly Criterion - Why Betting All-In on a 60 Percent Edge Leads to Ruin' },
     draw(fr, t) {
       const coolMod = ss(t, bT(34), bT(35)) * (1 - ss(t, bT(46), bT(47)));
       fr.look.bg = 'gilt';

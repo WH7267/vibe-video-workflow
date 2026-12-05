@@ -17,7 +17,7 @@
 
 ## 二、`VKit` 语法组件（`engine/vk-kit.js`）
 
-- `VKit.subs(fr, t, SUBS, 'night'|'gilt'|'flat')`
+- `VKit.subs(fr, t, SUBS, 'night'|'gilt'|'flat', { lang })`（双语双行字幕：中文版上中/下英，英文版上英/下中；下方第二翻译字幕固定 `31px`）
 - `VKit.watermark(fr, handle, a, opts)`（固定绘制「猫知大赏 / Vibe Catpedia」左上 + 放大 10% 右下双角猫 Logo 水印；`opts.lang` 支持 `'zh'|'en'`）
 - `VKit.chapterMark(fr, t, MARKS, end)`
 - `VKit.hudYear(fr, t, CHAPTERS, end)`（带滚动里程表、文献出处与朱红印章）
@@ -29,4 +29,4 @@
 ## 三、`VStyles` 风格系统（`engine/vk-styles.js`）
 
 - `VStyles.apply(fr, profile, t)`：设置背景、粒子/网格底纹、辉光与颗粒强度
-- `VStyles.caption(fr, t, SUBS, profile)`：自适应渲染双语字幕
+- `VStyles.caption(fr, t, SUBS, profile, { lang })`（自适应渲染双语双行字幕，下方翻译 `31px`）

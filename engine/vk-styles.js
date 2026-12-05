@@ -59,13 +59,16 @@
     };
   }
 
-  function caption(fr, t, list, profile) {
+  function caption(fr, t, list, profile, opts = {}) {
     if (!profile || profile.id === 'night' || profile.id === 'gilt' || profile.id === 'flat') {
-      G.VKit.subs(fr, t, list, profile ? profile.id : 'night');
+      G.VKit.subs(fr, t, list, profile ? profile.id : 'night', opts);
       return;
     }
     const active = list.filter(s => t >= s.a && t <= s.b);
     if (!active.length) return;
+    let qsLang = '';
+    try { qsLang = new URLSearchParams(location.search).get('lang') || ''; } catch (_) {}
+    const isEn = (opts.lang || qsLang) === 'en';
     const prev = fr.look.post;
     fr.look.post = (ctx, time) => {
       if (prev) prev(ctx, time);
@@ -73,19 +76,28 @@
       fr.x = ctx;
       try {
         for (const s of active) {
-          const marked = G.VKit.parseMark(s.zh), text = marked.map(c => c.ch).join('');
+          const priRaw = isEn ? (s.en || s.zh || '') : (s.zh || '');
+          const secRaw = isEn ? (s.en && s.zh && s.zh !== s.en ? s.zh : (s.sec || '')) : (s.en || s.sec || '');
+          const marked = G.VKit.parseMark(priRaw), text = marked.map(c => c.ch).join('');
+          const secText = G.VKit.parseMark(secRaw).map(c => c.ch).join('');
           const a = Math.min(ss(t, s.a, s.a + 0.18), 1 - ss(t, s.b - 0.16, s.b));
-          const font = s.font || 'sansr';
-          let size = s.size || (s.big ? 52 : 42), track = size * 0.04;
+          const font = s.font || (isEn ? 'lorab' : 'sansr');
+          let size = s.size || (isEn ? (s.big ? 48 : 42) : (s.big ? 52 : 44));
+          let track = isEn ? 0.5 : size * 0.04;
           let width = fr.measure(text, { font, size, track });
-          if (width > 1640) { size *= 1640 / width; track = size * 0.04; width = fr.measure(text, { font, size, track }); }
-          const y = s.y == null ? 940 : s.y;
-          fr.rect(W / 2 - width / 2 - 36, y - 42, width + 72, s.en ? 114 : 84, { r: 16, fill: '#0F172A', a: 0.9 * a });
+          if (width > 1520) { const sc = 1520 / width; size *= sc; track *= sc; width = fr.measure(text, { font, size, track }); }
+          let secSize = 31; // entropy_demo 27px + 15%
+          const secFont = isEn ? 'serifr' : 'lora';
+          let secWidth = secText ? fr.measure(secText, { font: secFont, size: secSize }) : 0;
+          if (secWidth > 1340) { secSize *= 1340 / secWidth; secWidth = fr.measure(secText, { font: secFont, size: secSize }); }
+          const boxW = Math.max(width, secWidth) + 72;
+          const y = s.y == null ? 916 : s.y;
+          fr.rect(W / 2 - boxW / 2, y - 42, boxW, secText ? 128 : 84, { r: 16, fill: '#0F172A', a: 0.9 * a });
           const base = s.tone === 'gold' ? '#FFE09A' : '#F8FAFC';
           fr.chars(text, W / 2, y, { font, size, track, color: base, a }, i => ({
             color: marked[i].tone === 'gold' ? '#FFE09A' : marked[i].tone === 'red' ? '#FB7185' : base,
           }));
-          if (s.en) fr.text(s.en, W / 2, y + 42, { font: 'lora', size: 25, color: '#CBD5E1', a });
+          if (secText) fr.text(secText, W / 2, y + 48, { font: secFont, size: secSize, color: '#CBD5E1', a });
         }
       } finally {
         fr.x = saved;

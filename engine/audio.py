@@ -9,6 +9,9 @@ Supports:
 """
 import argparse
 import json
+import os
+import re
+import shutil
 import subprocess
 import sys
 import wave
@@ -238,6 +241,44 @@ def write_wav(path, x):
         w.writeframes(pcm.tobytes())
 
 
+def resolve_export_title(proj, spec, lang_tag, explicit_title=None):
+    if explicit_title:
+        return explicit_title
+    meta = spec.get("meta") or {}
+    key = "exportEn" if lang_tag == "en" else "exportZh"
+    if meta.get(key):
+        return str(meta[key])
+    if lang_tag != "en":
+        for doc_name in ("facts.md", "storyboard.md", "publish.md"):
+            p = proj / doc_name
+            if p.exists():
+                m = re.search(r"《([^》]+)》", p.read_text(encoding="utf-8"))
+                if m:
+                    return m.group(1)
+    else:
+        film_js = proj / "film.js"
+        if film_js.exists():
+            for line in film_js.read_text(encoding="utf-8").splitlines()[:8]:
+                m = re.match(r"^\s*(?:/\*|\*)\s*([A-Za-z0-9][^*/]{3,})$", line)
+                if m and "Duration:" not in m.group(1) and "Pure deterministic" not in m.group(1):
+                    return m.group(1).strip()
+    return proj.name
+
+
+def export_library_copy(proj, out, spec, lang_tag, explicit_title=None):
+    """On Windows with F:\\ available, copy topic-named MP4 into F:\\完整影片-CH or F:\\完整影片-EN."""
+    if os.name != "nt" or not Path("F:/").exists():
+        return None
+    dest_dir = Path("F:/完整影片-EN" if lang_tag == "en" else "F:/完整影片-CH")
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    raw_title = resolve_export_title(proj, spec, lang_tag, explicit_title)
+    safe_title = re.sub(r'[<>:"/\\|?*]+', "_", raw_title).strip(" .") or proj.name
+    dest_file = dest_dir / f"{safe_title}.mp4"
+    shutil.copy2(out, dest_file)
+    print("exported:", dest_file)
+    return dest_file
+
+
 def main():
     parser = argparse.ArgumentParser(description="Vibe Knowledge Studio Audio Synthesizer & Mixer")
     parser.add_argument("project", help="Project directory")
@@ -248,6 +289,8 @@ def main():
     parser.add_argument("--pulse", type=float, default=0.0, help="Procedural pulse BPM when no BGM is used")
     parser.add_argument("--wav-only", action="store_true")
     parser.add_argument("--lang", help="Suffix for bilingual renders (reads raw_<lang>.mp4 -> final_<lang>.mp4)")
+    parser.add_argument("--export-title", help="Custom topic filename when exporting to F:\\完整影片-CH / -EN")
+    parser.add_argument("--no-export", action="store_true", help="Skip copying final video to F:\\完整影片-*")
     args = parser.parse_args()
 
     default_bgm = Path(__file__).resolve().parent.parent / "assets/music/vibe_doc_112_9_aggro.m4a"
@@ -306,6 +349,8 @@ def main():
     ]
     subprocess.run(cmd, check=True)
     print("done", out)
+    if not args.no_export:
+        export_library_copy(proj, out, spec, args.lang, args.export_title)
 
 
 if __name__ == "__main__":

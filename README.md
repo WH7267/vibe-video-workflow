@@ -40,6 +40,7 @@ python engine/render.py projects/my_topic --lang en --stills 35.0 98.0 114.0
 python engine/render.py projects/my_topic --det
 
 # 4. 多进程全片渲染（JPEG 流 + 8 并发；本机驱动升级至 610+ 后自动启用 RTX NVENC）+ 混音 + 自动质检
+# 注：Windows 本机混音完成且存在 F:\ 时，会自动将主题命名成片备份到 F:\完整影片-CH\ 与 F:\完整影片-EN\
 python engine/render.py projects/my_topic --lang zh
 python engine/render.py projects/my_topic --lang zh --events
 python engine/audio.py projects/my_topic --lang zh

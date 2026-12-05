@@ -195,33 +195,17 @@
   };
 
   const L = I18N[LANG];
+  const SUBS_BILINGUAL = I18N.zh.subs.map((zs, i) => ({
+    a: zs.a,
+    b: zs.b,
+    zh: zs.zh,
+    en: (I18N.en.subs[i] && I18N.en.subs[i].zh) || '',
+    big: zs.big || (I18N.en.subs[i] && I18N.en.subs[i].big),
+    tone: zs.tone,
+  }));
 
-  /* Bolder +10% English subtitles (`lorab` italic 600, 44px) */
   function drawSubtitles(fr, t) {
-    const pal = K.PAL.gilt;
-    const baseSize = LANG === 'en' ? 43 : 48;
-    const bigSize = LANG === 'en' ? 50 : 62;
-    for (const s of L.subs) {
-      if (t < s.a || t > s.b) continue;
-      const cs = K.parseMark(s.zh), str = cs.map(c => c.ch).join('');
-      const size = s.big ? bigSize : baseSize;
-      const track = LANG === 'en' ? 0.5 : size * 0.08;
-      const y = 928;
-      const n = Math.max(1, cs.length), stg = Math.min(LANG === 'en' ? 0.015 : 0.05, 0.72 / n);
-      const out = 1 - ss(t, s.b - 0.35, s.b);
-      const baseCol = s.tone === 'gold' ? pal.gold : pal.ink;
-      fr.chars(str, W / 2, y, {
-        font: LANG === 'en' ? 'lorab' : 'serif',
-        size, track, color: baseCol, shadow: 0.92, shadowBlur: 18, shadowY: 2,
-      }, i => {
-        const k = seg(t, s.a + i * stg, s.a + i * stg + 0.26), tone = cs[i].tone;
-        return {
-          a: smooth(k) * out,
-          blur: (1 - k) * 6 + (1 - out) * 5,
-          color: tone === 'red' ? pal.red : tone === 'gold' ? pal.gold : baseCol,
-        };
-      });
-    }
+    K.subs(fr, t, SUBS_BILINGUAL, 'gilt', { lang: LANG });
   }
 
   const HITS = (() => {
@@ -538,7 +522,7 @@
     dur: DUR,
     fps: 30,
     world: 'A',
-    meta: { root: 0, drone: 1, bpm: BPM },
+    meta: { root: 0, drone: 1, bpm: BPM, exportZh: '没有弹孔的地方（幸存者偏差）', exportEn: 'Survivorship Bias - Why Armor Belongs Where There Are No Bullet Holes' },
     draw(fr, t) {
       const coolMod = ss(t, bT(48), bT(49)) * (1 - ss(t, bT(56), bT(57)));
       fr.look.bg = 'gilt';

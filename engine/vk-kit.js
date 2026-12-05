@@ -43,44 +43,77 @@
   }
 
   const SUB = {
-    gilt:  { font: 'serif',  size: 54, big: 72, huge: 90, track: 0.10, y: 915, stagger: 0.08, rise: 0.34, shadow: 0.65 },
-    flat:  { font: 'sans',   size: 48, big: 56, huge: 64, track: 0.07, y: 966, stagger: 0.07, rise: 0.16, shadow: 0.75 },
-    night: { font: 'serifr', size: 42, big: 48, huge: 54, track: 0.10, y: 936, enY: 994, enSize: 27 },
+    gilt:  { font: 'serif',  size: 48, big: 62, huge: 76, enBase: 43, enBig: 50, track: 0.08, y: 914, secY: 984, secSize: 31, stagger: 0.05, rise: 0.26, shadow: 0.90 },
+    flat:  { font: 'sans',   size: 48, big: 56, huge: 64, enBase: 42, enBig: 48, track: 0.07, y: 916, secY: 984, secSize: 31, stagger: 0.05, rise: 0.20, shadow: 0.80 },
+    night: { font: 'serifr', size: 42, big: 48, huge: 54, enBase: 40, enBig: 46, track: 0.10, y: 918, secY: 984, secSize: 31, enY: 984, enSize: 31 },
   };
 
-  function subs(fr, t, list, style = 'night') {
+  function stripMarks(str) {
+    return parseMark(str || '').map(c => c.ch).join('');
+  }
+
+  function subs(fr, t, list, style = 'night', opts = {}) {
     const st = SUB[style] || SUB.night, pal = PAL[style] || PAL.night;
+    let qsLang = '';
+    try { qsLang = new URLSearchParams(location.search).get('lang') || ''; } catch (_) {}
+    const isEn = (opts.lang || qsLang) === 'en';
+
     for (const s of list) {
       if (t < s.a || t > s.b) continue;
-      const cs = parseMark(s.zh), str = cs.map(c => c.ch).join('');
-      const size = s.big === 2 ? st.huge : s.big ? st.big : st.size;
+      const priRaw = isEn ? (s.en || s.zh || '') : (s.zh || '');
+      const secRaw = isEn ? (s.en && s.zh && s.zh !== s.en ? s.zh : (s.sec || '')) : (s.en || s.sec || '');
+      const cs = parseMark(priRaw), str = cs.map(c => c.ch).join('');
+      const priFont = isEn ? 'lorab' : st.font;
+      let size = isEn
+        ? (s.big ? (st.enBig || 50) : (st.enBase || 43))
+        : (s.big === 2 ? st.huge : s.big ? st.big : st.size);
+      let track = isEn ? 0.5 : size * st.track;
+      const measuredW = fr.measure(str, { font: priFont, size, track });
+      if (measuredW > 1640) {
+        const scale = 1640 / measuredW;
+        size *= scale;
+        track *= scale;
+      }
       const y = s.y || st.y;
+
       if (style === 'night') {
         const k = fade(t, s.a, s.b, 0.45, 0.42);
         fr.chars(str, W / 2, y, {
-          font: st.font, size, track: size * st.track, color: pal.sub, a: k, shadow: 0.75, shadowBlur: 14,
+          font: priFont, size, track, color: pal.sub, a: k, shadow: 0.75, shadowBlur: 14,
         }, i => (cs[i].tone ? { color: cs[i].tone === 'red' ? pal.rose : pal.gold } : null));
-        if (s.en) {
-          fr.text(s.en, W / 2, s.enY || st.enY, {
-            font: 'lora', size: st.enSize, color: pal.en, a: fade(t, s.a + 0.16, s.b, 0.45, 0.4), shadow: 0.6,
-          });
-        }
-        continue;
+      } else {
+        const n = Math.max(1, cs.length), stg = Math.min(isEn ? 0.015 : st.stagger, 0.72 / n);
+        const rise = isEn ? 0.26 : st.rise;
+        const out = 1 - ss(t, s.b - 0.36, s.b);
+        const base = s.tone === 'gold' ? pal.gold : pal.ink;
+        fr.chars(str, W / 2, y, {
+          font: priFont, size, track, color: base, shadow: st.shadow,
+          shadowBlur: style === 'flat' ? 12 : 18, shadowY: 2,
+        }, i => {
+          const k = seg(t, s.a + i * stg, s.a + i * stg + rise), tone = cs[i].tone;
+          return {
+            a: smooth(k) * out,
+            blur: style === 'gilt' ? (1 - k) * 6 + (1 - out) * 5 : 0,
+            color: tone === 'red' ? pal.red : tone === 'gold' ? pal.gold : base,
+          };
+        });
       }
-      const n = Math.max(1, cs.length), stg = Math.min(st.stagger, 0.95 / n);
-      const out = 1 - ss(t, s.b - 0.38, s.b);
-      const base = s.tone === 'gold' ? pal.gold : pal.ink;
-      fr.chars(str, W / 2, y, {
-        font: st.font, size, track: size * st.track, color: base, shadow: st.shadow,
-        shadowBlur: style === 'flat' ? 10 : 20, shadowY: style === 'flat' ? 3 : 2,
-      }, i => {
-        const k = seg(t, s.a + i * stg, s.a + i * stg + st.rise), tone = cs[i].tone;
-        return {
-          a: smooth(k) * out,
-          blur: style === 'gilt' ? (1 - k) * 8 + (1 - out) * 6 : 0,
-          color: tone === 'red' ? pal.red : tone === 'gold' ? pal.gold : base,
-        };
-      });
+
+      /* Secondary translation line: entropy_demo base (27px) + 15% = 31px */
+      const secText = stripMarks(secRaw);
+      if (secText) {
+        const secFont = isEn ? 'serifr' : 'lora';
+        let secSize = s.secSize || st.secSize || st.enSize || 31;
+        const secTrack = isEn ? secSize * 0.05 : 0.4;
+        const secW = fr.measure(secText, { font: secFont, size: secSize, track: secTrack });
+        if (secW > 1360) secSize *= 1360 / secW;
+        const secY = s.secY || s.enY || st.secY || st.enY || 984;
+        const secCol = style === 'gilt' ? '#B9B0A4' : style === 'flat' ? '#D8CFBF' : pal.en;
+        fr.text(secText, W / 2, secY, {
+          font: secFont, size: secSize, track: secTrack, color: secCol,
+          a: fade(t, s.a + 0.14, s.b, 0.36, 0.36), shadow: 0.78, shadowBlur: 10, shadowY: 2,
+        });
+      }
     }
   }
 

@@ -228,7 +228,7 @@
     dur: 30,
     fps: 30,
     world: 'C',
-    meta: { root: 0, drone: 1 },
+    meta: { root: 0, drone: 1, exportZh: '为什么房间总会变乱（玻尔兹曼熵增定律）', exportEn: 'Why Rooms Always Get Messy (Boltzmann Entropy)' },
     draw(fr, t) {
       VStyles.apply(fr, PROFILE, t);
       K.watermark(fr, null, 0.85);

@@ -27,8 +27,9 @@ def main():
     parser.add_argument("project", nargs="?", help="Target project directory")
     parser.add_argument("--style", default="night", help="Style ID (see --list-styles)")
     parser.add_argument("--mode", default="silent", choices=("silent", "narrated"), help="Silent subtitle film or Edge-TTS narrated film")
-    parser.add_argument("--title", default="未命名专题", help="Film title")
-    parser.add_argument("--duration", type=float, default=60.0, help="Target duration in seconds")
+    parser.add_argument("--title", default="未命名专题", help="Film Chinese title")
+    parser.add_argument("--en-title", default="Untitled Topic", help="Film English title")
+    parser.add_argument("--duration", type=float, default=120.0, help="Target duration in seconds")
     parser.add_argument("--fps", type=int, default=30, help="Frame rate")
     parser.add_argument("--author", default="猫知大赏", help="Author watermark")
     parser.add_argument("--list-styles", action="store_true")
@@ -105,14 +106,19 @@ def main():
     if not (proj / "film.js").exists():
         profile_json = json.dumps(prof, ensure_ascii=False)
         (proj / "film.js").write_text(
-            f"/* 《{args.title}》 — style={args.style}, mode={args.mode} */\n"
+            f"/* 《{args.title}》 — style={args.style}, mode={args.mode}\n"
+            f" * {args.en_title}\n"
+            " * Bilingual independent modes: ?lang=zh (default) | ?lang=en\n"
+            " */\n"
             "(function () {\n"
             "  'use strict';\n"
             "  const { W, H, clamp, lerp, seg, ss, E, fade, rgba, mix } = VK;\n"
             "  const K = VKit;\n"
+            "  const QS = new URLSearchParams(location.search);\n"
+            "  const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';\n"
             f"  const PROFILE = {profile_json};\n"
             "  const SUBS = [\n"
-            "    { a: 0.5, b: 4.5, zh: '把这里替换成第一句{关键词}。', en: 'Replace with your opening hook.' },\n"
+            "    { a: 0.5, b: 4.5, zh: '把这里替换成第一句{关键词}。', en: 'Replace with your {opening hook}.' },\n"
             "  ];\n"
             "  const MARKS = [\n"
             "    { t: 0.4, no: '01', zh: '引', en: 'HOOK' },\n"
@@ -121,18 +127,18 @@ def main():
             f"    dur: {args.duration},\n"
             f"    fps: {args.fps},\n"
             f"    world: '{prof['world']}',\n"
-            "    meta: { root: 0, drone: 1 },\n"
+            f"    meta: {{ root: 0, drone: 1, exportZh: {json.dumps(args.title, ensure_ascii=False)}, exportEn: {json.dumps(args.en_title, ensure_ascii=False)} }},\n"
             "    draw(fr, t) {\n"
             "      VStyles.apply(fr, PROFILE, t);\n"
-            f"      K.watermark(fr, '{args.author}', 0.85);\n"
+            "      K.watermark(fr, null, 0.85, { lang: LANG });\n"
             f"      K.chapterMark(fr, t, MARKS, {args.duration});\n\n"
             "      // Write scene visuals deterministically as a pure function of `t`\n"
             "      if (t >= 4.8 && t <= 9.5) {\n"
-            f"        K.titleNight(fr, t - 4.8, {{ badge: 'VIBE 知识大赏', zh: '{args.title}', sub: '副标题', en: 'SUBTITLE', a: fade(t, 4.8, 9.5, 0.5, 0.6) }});\n"
+            f"        K.titleNight(fr, t - 4.8, {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, 4.8, 9.5, 0.5, 0.6) }});\n"
             "      }\n"
             "      fr.sfx(0.4, 'chord', {});\n"
             "      fr.sfx(4.8, 'bloom', {});\n\n"
-            "      VStyles.caption(fr, t, SUBS, PROFILE);\n"
+            "      VStyles.caption(fr, t, SUBS, PROFILE, { lang: LANG });\n"
             "    },\n"
             "  });\n"
             "})();\n",
