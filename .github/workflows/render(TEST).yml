@@ -1,0 +1,95 @@
+name: Cloud Render Vibe Video (Modal TEST)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "projects/*/film.js"
+      - "projects/*/narration.json"
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder (e.g. projects/survivorship_bias or examples/entropy_demo)"
+        required: true
+        default: "projects/survivorship_bias"
+      lang:
+        description: "Language mode (zh, en, both, or single for default single-lang projects)"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - zh
+          - en
+          - single
+      bgm_preset:
+        description: "BGM track preset"
+        required: true
+        default: "aggro"
+        type: choice
+        options:
+          - aggro
+          - standard
+          - no-bgm
+
+jobs:
+  render-modal-test:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[modal-test]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Resolve render target
+        id: cfg
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PROJ="${{ inputs.project }}"
+            LANG="${{ inputs.lang }}"
+            BGM_PRESET="${{ inputs.bgm_preset }}"
+          else
+            PROJ=$(git diff --name-only HEAD~1 HEAD | grep -E '^projects/[^/]+/(film\.js|narration\.json)$' | head -n1 | cut -d/ -f1,2)
+            if [ -z "$PROJ" ] || [ ! -f "$PROJ/film.js" ]; then
+              echo "No changed project detected under projects/*."
+              exit 1
+            fi
+            if grep -qE "LANG|lang=" "$PROJ/film.js"; then
+              LANG="both"
+            else
+              LANG="single"
+            fi
+            BGM_PRESET="aggro"
+          fi
+          echo "project=$PROJ" >> "$GITHUB_OUTPUT"
+          echo "lang=$LANG" >> "$GITHUB_OUTPUT"
+          echo "bgm_preset=$BGM_PRESET" >> "$GITHUB_OUTPUT"
+          echo "Resolved: project=$PROJ lang=$LANG bgm_preset=$BGM_PRESET"
+
+      - name: Set up Python & Modal client
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Modal CLI
+        run: pip install --upgrade pip modal
+
+      - name: Run Modal distributed render (TEST)
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          modal run "engine/modal_render(TEST).py" \
+            --project "${{ steps.cfg.outputs.project }}" \
+            --lang "${{ steps.cfg.outputs.lang }}" \
+            --bgm-preset "${{ steps.cfg.outputs.bgm_preset }}"
+
+      - name: Upload rendered MP4 artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-videos-modal-test
+          path: ${{ steps.cfg.outputs.project }}/renders/final*.mp4
+          retention-days: 14
