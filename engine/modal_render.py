@@ -146,7 +146,12 @@ def prepare_and_plan(project: str, lang_mode: str) -> dict:
     }
 
 
-@app.function(cpu=4.0, memory=4096, timeout=300)
+@app.function(
+    cpu=4.0,
+    memory=4096,
+    timeout=900,
+    retries=modal.Retries(max_retries=1),
+)
 def render_clip(project: str, lang: str, idx: int, t0: float, t1: float) -> tuple[str, int, bytes]:
     os.chdir(REMOTE_ROOT)
     _ensure_fonts()
@@ -259,7 +264,7 @@ def main(
 
     total_frames = round(end * fps)
     approx_chunks = max(1, round(end / max(4.0, chunk_sec)))
-    num_chunks = min(24, approx_chunks)
+    num_chunks = min(16, approx_chunks)
     cuts = [round(total_frames * i / num_chunks) for i in range(num_chunks + 1)]
 
     clip_tasks = []
