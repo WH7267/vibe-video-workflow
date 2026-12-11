@@ -135,13 +135,14 @@
 
     /* Top-left compact brand bar (30px cat icon + brand handle) */
     const tlAlpha = Math.min(1, a);
+    const topY = opts.topY == null ? 11 : opts.topY;
     if (logo) {
       x.save();
       x.globalAlpha = 0.82 * tlAlpha;
-      x.drawImage(logo, 100, 11, 30, 30);
+      x.drawImage(logo, 100, topY, 30, 30);
       x.restore();
     }
-    fr.text(topLabel, logo ? 138 : 100, 26, {
+    fr.text(topLabel, logo ? 138 : 100, topY + 15, {
       font: isEn ? 'mono' : 'sansm',
       size: 17,
       track: isEn ? 1.5 : 2,
@@ -399,16 +400,20 @@
     const a = o.a == null ? 1 : o.a;
     if (a <= 0.01) return;
     const danger = o.dangerAt != null && val >= o.dangerAt;
-    const accent = danger ? (o.dangerColor || '#E84B75') : (o.color || '#64E3F6');
+    const accent = danger ? (o.dangerColor || '#D9583C') : (o.color || '#E5C67E');
     fr.g({ a }, () => {
-      fr.rect(x, y, w, h, { r: 16, fill: '#0A101D', fa: 0.84, color: accent, a: 0.35, w: 1.4 });
-      fr.text(title, x + 22, y + 26, { font: 'mono', size: 14, track: 1.5, color: '#879399', align: 'l' });
+      if (!o.frameless) {
+        fr.rect(x, y, w, h, { r: 10, fill: '#0E0A07', fa: 0.72, color: accent, a: 0.22, w: 1 });
+      } else {
+        fr.line(x, y + h, x + w, y + h, { color: '#3A2E22', w: 1, a: 0.5 });
+      }
+      fr.text(title, x + 18, y + 24, { font: 'serifm', size: 18, track: 1.5, color: '#9C9182', align: 'l' });
       const pct = clamp(val / maxVal);
-      const bx = x + 22, by = y + h - 24, bw = w - 44;
-      fr.rect(bx, by, bw, 9, { r: 4.5, fill: '#1E293B' });
-      fr.rect(bx, by, Math.max(8, bw * pct), 9, { r: 4.5, fill: accent, glow: 8, glowColor: accent });
-      fr.text(o.fmt ? o.fmt(val) : String(Math.round(val)), x + 22, y + 60, {
-        font: 'mono', size: 32, color: accent, align: 'l', glow: 8, glowColor: accent,
+      const bx = x + 18, by = y + h - 22, bw = w - 36;
+      fr.rect(bx, by, bw, 5, { r: 2.5, fill: '#261D15' });
+      fr.rect(bx, by, Math.max(6, bw * pct), 5, { r: 2.5, fill: accent, glow: 6, glowColor: accent });
+      fr.text(o.fmt ? o.fmt(val) : String(Math.round(val)), x + 18, y + 58, {
+        font: 'latinm', size: 36, color: accent, align: 'l', glow: 8, glowColor: accent, glowA: 0.35,
       });
     });
   }
@@ -416,18 +421,126 @@
   function ruleCard(fr, cx, cy, w, h, title, body, o = {}) {
     const a = o.a == null ? 1 : o.a;
     if (a <= 0.01) return;
+    const gold = o.border || '#E5C67E';
     fr.g({ at: [cx, cy], rot: o.rot || 0, a }, () => {
-      fr.rect(-w / 2, -h / 2, w, h, { r: 18, fill: o.bg || '#0D1322', fa: 0.92, color: o.border || '#F8D893', a: 0.48, w: 1.6 });
-      fr.line(-w / 2 + 36, -h / 2 + 66, w / 2 - 36, -h / 2 + 66, { color: o.border || '#F8D893', w: 1, a: 0.3 });
-      if (o.tag) fr.text(o.tag, -w / 2 + 36, -h / 2 + 36, { font: 'mono', size: 14, track: 3, color: o.border || '#F8D893', align: 'l' });
-      fr.text(title, 0, -24, { font: 'serif', size: o.titleSize || 46, color: o.titleColor || '#F8F9F8', glow: 10, glowColor: o.border || '#F8D893', glowA: 0.25 });
-      if (body) fr.text(body, 0, 48, { font: 'sansr', size: 26, color: '#CBD5E1' });
+      if (o.boxed) {
+        fr.rect(-w / 2, -h / 2, w, h, { r: 14, fill: o.bg || '#0D0906', fa: 0.85, color: gold, a: 0.3, w: 1 });
+      } else {
+        fr.line(-w * 0.42, -h * 0.46, w * 0.42, -h * 0.46, { color: gold, w: 1, a: 0.35 });
+        fr.line(-w * 0.42, h * 0.46, w * 0.42, h * 0.46, { color: gold, w: 1, a: 0.22 });
+      }
+      if (o.tag) fr.text(o.tag, 0, -h / 2 + 28, { font: 'serifm', size: 18, track: 4, color: gold, a: 0.85 });
+      fr.text(title, 0, body ? -16 : 0, { font: 'serif', size: o.titleSize || 46, color: o.titleColor || '#F2ECE1', glow: 10, glowColor: gold, glowA: 0.22 });
+      if (body) fr.text(body, 0, 44, { font: 'serifr', size: 26, color: '#BFB5A7' });
     });
   }
 
   function footnote(fr, text, a = 1) {
     if (!text || a <= 0.01) return;
-    fr.text(text, W - 96, 56, { font: 'mono', size: 14, track: 1.5, color: '#879399', align: 'r', a });
+    fr.text(text, W - 96, 56, { font: 'serifr', size: 16, track: 1.5, color: '#8F8579', align: 'r', a });
+  }
+
+  /* ---------- Museum-Grade Obsidian Visual Primitives (Frameless & Illuminated) ---------- */
+  function giltCoin(fr, cx, cy, r, o = {}) {
+    const a = o.a == null ? 1 : o.a;
+    if (a <= 0.01 || r <= 1) return;
+    const x = fr.x;
+    fr.g({ at: [cx, cy], rot: o.rot || 0, a }, () => {
+      fr.glow(0, 0, r * 2.1, '#B38C45', 0.16);
+      const grad = fr.rgrad(-r * 0.28, -r * 0.32, r * 0.08, r * 1.15, [
+        [0, '#FFF5D6', 0.98],
+        [0.42, '#DFBA6B', 0.96],
+        [0.78, '#9C7130', 0.96],
+        [1, '#4D3310', 0.98],
+      ]);
+      if (o.splitRatio != null && o.splitRatio > 0 && o.splitRatio < 1) {
+        const ang = o.splitRatio * Math.PI * 2;
+        x.save();
+        x.beginPath();
+        x.moveTo(0, 0);
+        x.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + ang);
+        x.closePath();
+        x.fillStyle = grad;
+        x.fill();
+        x.lineWidth = 2;
+        x.strokeStyle = rgba('#F7E7BD', 0.65);
+        x.stroke();
+        x.restore();
+      } else {
+        fr.circle(0, 0, r, { fill: grad, color: '#F7E7BD', w: 2.2, a: 0.78 });
+        fr.circle(0, 0, r * 0.82, { color: '#4A3110', w: 1.5, a: 0.55 });
+        fr.circle(0, 0, r * 0.78, { color: '#FFF3CC', w: 0.9, a: 0.35 });
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4;
+          fr.line(Math.cos(ang) * r * 0.16, Math.sin(ang) * r * 0.16,
+            Math.cos(ang) * r * 0.42, Math.sin(ang) * r * 0.42,
+            { color: '#6E4A18', w: 1.6, a: 0.55 });
+        }
+      }
+      if (o.label != null) {
+        fr.text(String(o.label), 0, 2, { font: 'latinm', size: Math.round(r * 0.56), color: '#2E1D07', a: 0.9 });
+      }
+    });
+  }
+
+  function nakedMetric(fr, cx, cy, valueText, label, o = {}) {
+    const a = o.a == null ? 1 : o.a;
+    if (a <= 0.01) return;
+    const col = o.color || '#F2ECE1';
+    const accent = o.accent || '#E5C67E';
+    fr.g({ a }, () => {
+      if (o.badge) {
+        fr.circle(cx, cy - 86, 20, { color: accent, w: 1.4, a: 0.6, fill: '#120C07', fa: 0.85 });
+        fr.text(o.badge, cx, cy - 85, { font: 'serifm', size: 19, color: accent });
+      }
+      if (label) {
+        fr.text(label, cx, cy - (o.badge ? 46 : 62), { font: 'serifm', size: 22, track: 2, color: '#BFB5A7' });
+      }
+      fr.text(String(valueText), cx, cy + 4, {
+        font: o.font || 'latinl', size: o.size || 104, color: col,
+        glow: 14, glowColor: accent, glowA: 0.18,
+      });
+      if (o.barPct != null) {
+        const bw = o.barW || 240, bx = cx - bw / 2, by = cy + 74;
+        fr.rect(bx, by, bw, 4, { r: 2, fill: '#241B14' });
+        fr.rect(bx, by, Math.max(4, bw * clamp(o.barPct)), 4, {
+          r: 2, fill: o.barColor || accent, glow: 8, glowColor: o.barColor || accent,
+        });
+        if (o.barNote) {
+          fr.text(o.barNote, cx, by + 22, { font: 'serifr', size: 17, color: '#8F8579' });
+        }
+      }
+    });
+  }
+
+  function stampSeal(fr, cx, cy, chs, progress = 1, o = {}) {
+    const p = clamp(progress);
+    if (p <= 0.01) return;
+    const slam = E.outBack(p, 1.15);
+    const sc = lerp(1.55, 1.0, slam);
+    seal(fr, cx, cy, o.hw || 30, chs, ss(p, 0, 0.35) * (o.a == null ? 1 : o.a), {
+      rot: o.rot == null ? -0.09 : o.rot,
+      s: sc,
+      fill: o.fill || '#B8321F',
+    });
+  }
+
+  function luminaBranch(fr, pts, k, o = {}) {
+    if (!pts || pts.length < 2 || k <= 0.001) return;
+    const col = o.color || '#E5C67E';
+    fr.poly(pts, { k: clamp(k), w: o.w || 1.8, color: col, a: o.a == null ? 0.85 : o.a, glow: 8, glowColor: col, glowA: 0.3 });
+    if (k < 0.995 || o.keepHead) {
+      const [px, py] = fr.along(pts, clamp(k));
+      fr.glow(px, py, o.headGlow || 24, col, 0.35 * (o.a == null ? 1 : o.a));
+      fr.circle(px, py, o.headR || 3.2, { fill: '#FFF6DC', a: o.a == null ? 0.95 : o.a });
+    }
+  }
+
+  function citation(fr, originalTitle, zhTitle, byline, a = 1) {
+    if (a <= 0.01) return;
+    if (originalTitle) fr.text(originalTitle, W - 96, 56, { font: 'latini', size: 22, color: '#9C9182', align: 'r', a });
+    if (zhTitle) fr.text(zhTitle, W - 96, 88, { font: 'serif', size: 22, track: 1.5, color: '#C9B27A', align: 'r', a });
+    if (byline) fr.text(byline, W - 96, 118, { font: 'serifr', size: 16, color: '#7D7468', align: 'r', a: a * 0.9 });
   }
 
   function bellPts(x0, x1, yBase, hgt, n = 120, sig = 0.17) {
@@ -441,6 +554,7 @@
 
   G.VKit = {
     PAL, SUB, parseMark, subs, watermark, chapterMark, seal, odometer, hudYear,
-    dustPoints, dustText, titleNight, titleGilt, rays, numberLine, gauge, ruleCard, footnote, bellPts,
+    dustPoints, dustText, titleNight, titleGilt, rays, numberLine, gauge, ruleCard, footnote,
+    giltCoin, nakedMetric, stampSeal, luminaBranch, citation, bellPts,
   };
 })(window);

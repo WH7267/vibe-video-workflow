@@ -8,7 +8,11 @@
    - **英文版字幕**：上方英文主字幕（`43px`、`lorab` 加粗），下方中文第二翻译字幕（**`31px`**，`serifr`）。
    - 统一调用 `K.subs(fr, t, SUBS, style, { lang: LANG })` 或 `VStyles.caption(fr, t, SUBS, PROFILE, { lang: LANG })`。
    - **黄金 8 秒大白话开场钩子（定稿铁律）**：① `0–3s` 只放 **1 个具体视觉焦点** + 1 句 `<=15` 字日常大白话（禁止一开局堆仪表盘/进度条/多组数字）；② **前 10 秒零专业术语**（禁“赔率/均值/内耗/最大化者”等行话）；③ 标题承诺什么，第 1 秒就演什么（音画同题）；④ 节奏可从第 4 小节（`~8.5s`）提前落片名卡破题，避免铺垫过慢；⑤ 本机必做 `--stills 2.5` **3 秒路人盲测**（外行 3 秒看懂问题才算过关）。
-3. **固定黑/金/褐高级质感主风格（`obsidian`）与字卡参数**：所有新片默认锁定 **`obsidian`「黑金丝绒」风格**（禁止默认使用偏蓝的 `night`）：纯深黑褐炭底 `#060403` + 微弱暖琥珀中心光池 `#1F150C` + 70% 以上留白 + 香槟金/象牙白细线与字卡 + 朱红 `#D9583C` 警示点缀（`K.titleGilt` 与 `{ theme: 'obsidian' }`）。成片固定 **`1920×1080 @ 30fps`**；中间主舞台字卡/图表/时间轴严格按 `references/visualization-design.md` 第五节大字号规范执行（标题 `30–34px`、行标签 `28–32px`、大数字 `50–122px`、正文 `24–28px`、注释不低于 `18–20px`），并同步加宽框体防裁切。
+3. **固定黑/金/褐高级质感主风格（`obsidian`）、去 PPT 精雕规范与字卡参数**：
+   - 所有新片默认锁定 **`obsidian`「黑金丝绒」风格**（禁止默认使用偏蓝 `night`）：纯深黑褐炭底 `#060403` + 微弱暖琥珀中心光池 `#1F150C` + 70% 以上留白 + 香槟金/象牙白细线与字卡 + 朱红 `#D9583C` 警示点缀（`K.titleGilt` 与 `{ theme: 'obsidian' }`）。
+   - **视觉精雕四禁令（告别简陋感）**：① **去框令**：主舞台禁止拿大圆角粗边框 `rect` 堆面板（优先用无框悬浮 `K.nakedMetric`、细线分割）；② **去装饰英文标签令**：中文版主舞台严禁出现 `PAIN / TARGET / SYSTEM CRASH / OUTPUT` 等全大写等宽英文标签，仅右上角保留斜体原著文献 `K.citation`；③ **器物精雕**：禁止火柴人/单圆简笔画，优先用高光浮雕 `K.giltCoin`、盖章动效 `K.stampSeal`、发光分叉丝线 `K.luminaBranch` 或精细矢量剪影；④ **防干等与锚点转场**：单屏绝对静止不得超 **2.5 秒**（同一幕每句旁白都要伴随局部增量微动效），转场保留主线或光点延续带入下一幕。
+   - **大纲与金句 10% 灵动润色权**：用户自带的大纲或黄金句（如来自 Gemini App）须保持 **90% 主干与核心金句还原**，但允许对最多 **10%** 的字句衔接、口语节拍与开场切入点灵活再创作，兼顾忠于原意与视觉节奏爆发力。
+   - 成片固定 **`1920×1080 @ 30fps`**；中间主舞台字卡/图表/时间轴严格按 `references/visualization-design.md` 第五节大字号规范执行（标题 `30–34px`、行标签 `28–32px`、大数字 `50–122px`、正文 `24–28px`、注释不低于 `18–20px`），并同步加宽框体防裁切。
 4. **固定品牌水印与默认配乐**：
    - 水印已内置于 `K.watermark(fr, null, 0.85, { lang: LANG })`（基于 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动同时绘制左上角 `30px` 精简标与右下角放大 10% 的 `46px` 半透明角标（中文版显示 `猫知大赏`，英文版显示 `Vibe Catpedia`）；**所有新片必须调用 `K.watermark`，禁止写死其他频道水印文字**。
    - **默认配乐 + 有旁白恒定更轻底音（再降 15%）**：`engine/audio.py` 默认使用 `assets/music/vibe_doc_112_9_aggro.m4a`（112.9 BPM 原创无版权曲，无旁白 `--bgm-db -8.5`）。**所有新片默认开启有旁白模式（`--mode narrated` + `narration.json`）**：中/英双语分别由 `tts.py`（`zh-CN-YunxiNeural` + `en-US-AndrewNeural`）先生成 `voice_zh.wav / timeline_zh.json` 与 `voice_en.wav / timeline_en.json`，`film.js` 通过 `VK.loadTimeline(LANG)` 对齐语速后再 `VK.snapBars(CONTENT_END, 112.9, 1)` 对齐收尾（片尾控制在 3–5 秒）；**BGM 不做起伏闪避（禁用 `sidechaincompress`）**，而是通过 `--tts-bed-db -12.0` 恒定保持在柔和清晰的底音音量；必要时按 `references/google-flow-hybrid.md` 融入 1–2 个 Google Flow 电影镜头。
