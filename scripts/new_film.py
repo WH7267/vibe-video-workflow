@@ -76,8 +76,9 @@ def main():
             f"- **时长**：{f'{args.duration:g}s+' if args.duration > 0 else '活性时长（按讲透内容自动向上对齐 4 小节乐句）'} · 112.9 BPM 卡点 · {args.fps} fps\n\n"
             "| # 时间 | 字幕 / 旁白 | 画法（六选一/不画） | 屏上是什么，在干什么 | 屏上小字 | 观众明白了什么 | 声音 |\n"
             "|---|---|---|---|---|---|---|\n"
-            "| 1 · 0.5-4.5 | （开场钩子：先让观众看见一件事或亲自试） | 亲自试 | | | | chord + tick |\n"
-            "| 2 · 4.8-9.0 | （片名卡：概念出现后落片名） | 只上字 | | | | bloom |\n",
+            "| 1 · 0.4-4.2 | （黄金开场钩子 <=15字：零行话、只画1个单焦点动作且必须与片名同题） | 亲自试 | | | （外行3秒能看懂的问题） | chord + tick |\n"
+            "| 2 · 4.25-8.4 | （日常反直觉结果：用生活数字/现实反差把悬念拉满，禁概念词） | 照着句子画 | | | | tick |\n"
+            "| 3 · 8.5-12.7 | （片名卡：~8.5s 第4小节卡点破题，才正式亮出主题/公式名） | 只上字 | | | | bloom |\n",
             encoding="utf-8",
         )
 
@@ -118,7 +119,9 @@ def main():
             "  const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';\n"
             f"  const PROFILE = {profile_json};\n"
             "  const SUBS = [\n"
-            "    { a: 0.5, b: 4.5, zh: '把这里替换成第一句{关键词}。', en: 'Replace with your {opening hook}.' },\n"
+            "    // 黄金8秒钩子：<=15字大白话、0行话、单焦点动作、与片名同题；随后在 bT(4) (~8.5s) 落片名卡\n"
+            "    { a: 0.4, b: 4.15, zh: '把这里换成一眼看懂的一句{大白话钩子}。', en: 'Open with one {plain concrete action}.' },\n"
+            "    { a: 4.25, b: 8.4, zh: '为什么看起来划算，结果却{反直觉}？', en: 'Why does the obvious choice {backfire}?' },\n"
             "  ];\n"
             "  const MARKS = [\n"
             "    { t: 0.4, no: '01', zh: '引', en: 'HOOK' },\n"
@@ -136,12 +139,12 @@ def main():
             "      VStyles.apply(fr, PROFILE, t);\n"
             "      K.watermark(fr, null, 0.85, { lang: LANG });\n"
             "      K.chapterMark(fr, t, MARKS, DUR);\n\n"
-            "      // Use bT(bar) to lock key scene cuts & SFX onto 112.9 BPM musical beats\n"
-            "      if (t >= bT(2) && t <= bT(4.5)) {\n"
-            f"        K.titleNight(fr, t - bT(2), {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, bT(2), bT(4.5), 0.5, 0.6) }});\n"
+            "      // Use bT(bar) to lock key scene cuts & SFX onto 112.9 BPM musical beats (bar 4 ≈ 8.5s after 8s hook)\n"
+            "      if (t >= bT(4) && t <= bT(6.5)) {\n"
+            f"        K.titleNight(fr, t - bT(4), {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, bT(4), bT(6.5), 0.5, 0.6) }});\n"
             "      }\n"
             "      fr.sfx(0.4, 'chord', {});\n"
-            "      fr.sfx(bT(2), 'bloom', {});\n\n"
+            "      fr.sfx(bT(4), 'bloom', {});\n\n"
             "      VStyles.caption(fr, t, SUBS, PROFILE, { lang: LANG });\n"
             "    },\n"
             "  });\n"
