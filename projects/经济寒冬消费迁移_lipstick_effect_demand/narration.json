@@ -1,0 +1,120 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+8%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+5%",
+  "lead": 0.4,
+  "gap": 0.28,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "大环境一冷，钱真的不见了吗？",
+      "en": "When times get cold, does money really vanish?"
+    },
+    {
+      "id": "B02",
+      "text": "没有！钱只是从面子搬家到了三个意想不到的角落。",
+      "en": "No—it simply migrates from status into three surprising corners."
+    },
+    {
+      "id": "B03",
+      "text": "经济越冷，这三类生意反而越火爆？看懂百年口红效应背后的底层消费规律。",
+      "en": "Why these three businesses boom in a downturn: the hidden rules of shifting demand."
+    },
+    {
+      "id": "B04",
+      "text": "许多人陷入全盘萎缩的恐慌误区，以为环境变冷，就意味着所有人同时捂紧钱包。",
+      "en": "Many fall into linear panic, assuming a downturn means everyone stops spending at once."
+    },
+    {
+      "id": "B05",
+      "text": "其实消费逻辑只是从扩张享受切换为收缩务实，把每一分钱都花在了确定性上。",
+      "en": "In a downturn, people don't stop spending—they redirect every dollar toward certainty."
+    },
+    {
+      "id": "B06",
+      "text": "为什么大件遇冷、小件反而爆火？算一笔确定性价值密度就全明白了。",
+      "en": "Why do big luxuries stall while small treats surge? Just compute Certainty Density."
+    },
+    {
+      "id": "B07",
+      "text": "原本涌向奢华水晶喷泉的金色水流被闸门截断，精准分流进省钱蓄水池、情绪慰藉溪与技能灌溉渠。",
+      "en": "Golden spending leaves the crystal vanity fountain and splits into savings, relief, and skill channels."
+    },
+    {
+      "id": "B08",
+      "text": "翻开百年经济史：一九三零年代美国大萧条，失业率飙升，廉价影院却每周挤进六千到八千万人。",
+      "en": "Look back at the 1930s Great Depression: joblessness soared, yet sixty to eighty million packed cheap cinemas weekly."
+    },
+    {
+      "id": "B09",
+      "text": "桌游大富翁同样卖出天量，在艰难岁月里，人们正用极低成本换取暂时的精神喘息。",
+      "en": "The board game Monopoly broke sales records too—people bought affordable escape from daily stress."
+    },
+    {
+      "id": "B10",
+      "text": "日本失去的三十年里，高端百货长期萎缩，而主打极致性价比的优衣库与大创却迎来黄金爆发期。",
+      "en": "During Japan's Lost Decades, luxury retail stalled while discount giants like Uniqlo and Daiso thrived."
+    },
+    {
+      "id": "B11",
+      "text": "二零零一年雅诗兰黛口红销量逆势大涨百分之十一，心理学实验也证实衰退信号会推高平价悦己消费。",
+      "en": "In 2001, Estée Lauder lipstick surged eleven percent, and lab experiments confirm downturns boost small beauty."
+    },
+    {
+      "id": "B12",
+      "text": "在经济寒冬的风雪里，高耸空心的虚荣霓虹塔渐渐熄灭；省钱、情绪与技能三座暖光灯塔越夜越亮。",
+      "en": "In an economic blizzard, hollow neon towers go dark—while three sturdy lighthouses burn brighter."
+    },
+    {
+      "id": "B13",
+      "text": "第一类，性价比刚需与降本增效：个人端买临期食品、奥莱、二手闲鱼与家电汽车维修，花小钱办大事。",
+      "en": "Track one, value essentials: consumers flock to discount food, outlets, resale platforms, and repair services."
+    },
+    {
+      "id": "B14",
+      "text": "企业端则是帮公司压缩开支的软件工具与专业外包。不管顺风逆风，能帮人省真金白银就永远刚需。",
+      "en": "For businesses, cost-cutting SaaS and outsourcing win—helping teams save real cash is always essential."
+    },
+    {
+      "id": "B15",
+      "text": "第二类，低成本情绪慰藉：大件安全阀被锁死，人们拧开平价美妆、爽感短剧与捏捏乐当场解压。",
+      "en": "Track two, pocket emotional relief: with big luxuries locked, affordable beauty, short dramas, and squishies release stress."
+    },
+    {
+      "id": "B16",
+      "text": "所谓口红效应，本质上是买不起昂贵的未来，于是用几块钱买当下的喘息。",
+      "en": "The Lipstick Effect happens when people can't afford an expensive future, so they buy pocket-sized relief today."
+    },
+    {
+      "id": "B17",
+      "text": "第三类，职场反脆弱能力提升：机会成本降低，编程设计等实用培训与飞书、Notion等效率工具逆势增长。",
+      "en": "Track three, antifragile upskilling: lower opportunity costs fuel coding, design training, and tools like Notion."
+    },
+    {
+      "id": "B18",
+      "text": "记住这句话：顺风局里大家为梦想和面子买单，逆风局里所有人只为省钱、解忧、变强买单。",
+      "en": "In a boom, people pay for status and dreams; in a downturn, they only pay to save money, soothe anxiety, and level up."
+    },
+    {
+      "id": "B19",
+      "text": "真正反脆弱的生存法则，是拆掉甲板上华而不实的面子装饰，重铸成核心技能护盾与高效船桨。",
+      "en": "Antifragile survival means stripping flashy deck ornaments and forging them into skill shields and efficiency oars."
+    },
+    {
+      "id": "B20",
+      "text": "作为消费者，主动把开支聚焦于刚需与高性价比，把钱重仓在可迁移的抗风险技能上。",
+      "en": "As a consumer, focus spending on high-value essentials and invest in transferable anti-risk skills."
+    },
+    {
+      "id": "B21",
+      "text": "作为做事者与创业者，商业切入点牢牢锚定九个字：帮用户降成本、提效率、稳情绪。",
+      "en": "As a builder, anchor every offering in three pillars: cutting costs, boosting efficiency, and stabilizing emotions."
+    },
+    {
+      "id": "B22",
+      "text": "商业机会从不藏在宏观数据里，而藏在普通人最紧迫的痛点里。看懂这三条水渠，任何周期你都能立于不败。",
+      "en": "Opportunity never hides in macro charts—it hides inside urgent everyday pain points. Master these rules to stay antifragile."
+    }
+  ]
+}

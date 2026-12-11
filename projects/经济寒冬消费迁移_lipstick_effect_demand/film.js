@@ -1,17 +1,17 @@
 /* 《经济越冷，这 3 类生意反而越火爆？看懂百年“口红效应”背后的底层消费规律》
  * Why These 3 Businesses Boom in a Downturn: The Hidden Rules of Shifting Demand
  *
- * Style: night (夜曲 · 深空暗场 #060A14 · 流动黄金 #F8D893 · 冰青效率 #64E3F6 · 压力警示红 #E84B75 · 实用绿 #34D399)
- * Mode: silent bilingual (?lang=zh | ?lang=en), dual-line subtitles via K.subs
- * Duration: snapped to 4-bar phrases @ 112.9 BPM via VK.snapBars (120 bars = 255.09s)
+ * Style: night (夜曲 · 深空暗场 #060A14 · 流动黄金 #F8D893 · 冰青效率 #64E3F6 · 压力红 #E84B75 · 刚需绿 #34D399)
+ * Mode: narrated bilingual (?lang=zh | ?lang=en), Edge-TTS timeline-driven + dual-line subtitles via K.subs
+ * Duration: synced to audio/timeline_<lang>.json and snapped UP to 4-bar phrases @ 112.9 BPM via VK.snapBars
  * Verified primary sources:
  * - Lauder, L. (2001): Estee Lauder Lipstick Index (+11% sales during 2001 recession)
- * - Hill, S. E., et al. (2012), JPSP 103(2), 275-291: Experimental proof of the Lipstick Effect
+ * - Hill, S. E., Rodeheffer, C. D., Griskevicius, V., Durante, K. M., & White, A. E. (2012), JPSP 103(2), 275-291
  * - 1930s U.S. Great Depression archives: 60-80M weekly cinemagoers & Monopoly 20,000 sets/wk (1935)
  * - Japan's Lost Decades (1990s-2010s): Depato decline from ~¥10T peak vs. Uniqlo & 100-yen Daiso growth
- * - Dellas, H., & Sakellaris, P. (2003), REStat & Barr, A., & Turner, S. E. (2013), ANNALS: Countercyclical upskilling
- * - Taleb, N. N. (2012), Antifragile: Cutting fragile excess and building convex resilience
- * Pure deterministic seek(t) — uses VK.hash only, zero cross-frame mutable state.
+ * - Dellas, H., & Sakellaris, P. (2003), REStat 85(1) & Barr, A., & Turner, S. E. (2013), ANNALS 650(1)
+ * - Taleb, N. N. (2012), Antifragile: Things That Gain from Disorder
+ * Pure deterministic seek(t) — uses VK.hash only, zero cross-frame mutable state, pure vector shapes (no emojis).
  */
 (function () {
   'use strict';
@@ -24,12 +24,6 @@
   const BPM = 112.9;
   const BEAT = 60 / BPM;
   const BAR = BEAT * 4;
-  const bT = bar => bar * BAR;
-
-  /* Content-driven adaptive timing snapped up to 4-bar phrase */
-  const CONTENT_END = bT(119.5);
-  const T = VK.snapBars(CONTENT_END, BPM, 4);
-  const DUR = T.dur; // 120 bars = 255.09s (~4m 15s)
 
   const PAL = {
     bg: '#060A14',
@@ -64,1127 +58,1155 @@
     look: { bloom: 0.72, grain: 0.04 },
   };
 
-  /* ---------- Bilingual Dual-Line Subtitles ---------- */
-  const SUBS = [
-    /* Act I: Hook & Title Card (Bars 0 - 14) */
-    {
-      a: 0.25, b: bT(4.3) - 0.08,
-      zh: '每当大环境变冷，很多人第一反应都是：{!大家都不敢花钱了}，做什么都难。',
-      en: 'Whenever the economy cools down, most assume {!people stop spending altogether}.',
-    },
-    {
-      a: bT(4.3), b: bT(8.45),
-      zh: '但翻开百年经济史你会发现：钱从没凭空消失，它只是从{!面子}搬进了{三个角落}。',
-      en: 'Yet a century of history proves money never vanishes—it moves from {!status} into {three corners}.',
-    },
-    {
-      a: bT(8.55), b: bT(13.9),
-      zh: '经济越冷，这 {3 类生意}反而越火爆？看懂百年“口红效应”背后的底层消费规律。',
-      en: 'Why {three businesses} boom in a downturn: the hidden rules of shifting demand.',
-      big: 1,
-    },
-
-    /* Act II: Certainty Value & Rerouting Channels (Bars 14 - 36) */
-    {
-      a: bT(14.1), b: bT(20.5) - 0.08,
-      zh: '经济下行期，消费逻辑从{!扩张享受}切换为{收缩务实}——钱全流向了确定性。',
-      en: 'In downturns, spending shifts from {!expansive luxury} to {pragmatism}—chasing certainty.',
-    },
-    {
-      a: bT(20.5), b: bT(28.0) - 0.08,
-      zh: '为什么大件遇冷、小件反而爆火？算一笔{“确定性价值密度”}就全明白了。',
-      en: 'Why do big luxuries stall while small treats surge? Just compute {Certainty Density}.',
-    },
-    {
-      a: bT(28.0), b: bT(35.9),
-      zh: '黄金水流离开奢华水晶喷泉，精准分流进{省钱蓄水池}、{情绪微溪}与{技能水渠}。',
-      en: 'Golden spending leaves the vanity fountain and splits into {three practical channels}.',
-    },
-
-    /* Act III: Century of Historical Proof (Bars 36 - 60) */
-    {
-      a: bT(36.1), b: bT(44.0) - 0.08,
-      zh: '1930 年代大萧条：失业率飙升，{25 美分影院}却每周挤进 {6000 万到 8000 万人}。',
-      en: '1930s Great Depression: joblessness soared, yet {60–80 million} packed {25¢ cinemas} weekly.',
-    },
-    {
-      a: bT(44.0), b: bT(52.0) - 0.08,
-      zh: '日本“失去的三十年”：{!高端百货持续萎缩}，优衣库与百元店大创却逆势成巨头。',
-      en: 'Japan’s Lost Decades: {!luxury department stores shrank} while Uniqlo and 100-yen Daiso boomed.',
-    },
-    {
-      a: bT(52.0), b: bT(59.9),
-      zh: '2001 年雅诗兰黛口红大涨 {11%}；心理学实验也证实衰退信号推高平价悦己消费。',
-      en: 'In 2001, Estée Lauder lipstick surged {11%}; experiments confirm downturns boost small beauty.',
-      big: 1,
-    },
-
-    /* Act IV: The 3 Counter-Cyclical Tracks & Metaphors (Bars 60 - 92.5) */
-    {
-      a: bT(60.1), b: bT(68.0) - 0.08,
-      zh: '漫天经济寒冬里，{!虚荣的霓虹高塔}熄灭了；唯有{三座暖光灯塔}越夜越亮。',
-      en: 'In an economic blizzard, {!hollow neon towers} go dark—while {three sturdy lighthouses} shine.',
-    },
-    {
-      a: bT(68.0), b: bT(76.0) - 0.08,
-      zh: '第一类：{性价比刚需与降本增效}——C 端买奥莱、二手与维修，B 端抢购省钱 SaaS。',
-      en: 'Track 1: {Value & cost-cutting}—consumers pick outlets, resale, and repair; firms buy lean SaaS.',
-    },
-    {
-      a: bT(76.0), b: bT(84.5) - 0.08,
-      zh: '第二类：{低成本“情绪慰藉”}——买不起昂贵未来，就用口红、短剧与捏捏乐当场解压。',
-      en: 'Track 2: {Pocket emotional relief}—lipsticks, short dramas, and squishies release daily stress.',
-    },
-    {
-      a: bT(84.5), b: bT(92.4),
-      zh: '第三类：{职场“反脆弱”能力升级}——机会成本降低，实用技能与效率工具逆势增长。',
-      en: 'Track 3: {Antifragile upskilling}—falling opportunity costs fuel practical skills and productivity tools.',
-    },
-
-    /* Act V: Punchlines, Antifragile Playbook & Loop Closure (Bars 92.5 - 120) */
-    {
-      a: bT(92.6), b: bT(100.5) - 0.08,
-      zh: '顺风局里大家为{!梦想和面子}买单，逆风局里所有人只为{省钱、解忧、变强}买单。',
-      en: 'In booms, people buy {!status and dreams}; in downturns, they pay to {save, soothe, and level up}.',
-      big: 1,
-    },
-    {
-      a: bT(100.5), b: bT(108.5) - 0.08,
-      zh: '个体与商业的{反脆弱改造}：拆掉甲板上的面子装饰，重铸成技能护盾与降本船桨。',
-      en: '{Antifragile survival}: strip flashy deck ornaments into skill shields and efficiency oars.',
-    },
-    {
-      a: bT(108.5), b: bT(115.0) - 0.08,
-      zh: '消费者重仓刚需与抗风险技能；创业者死磕九字诀：{降成本、提效率、稳情绪}。',
-      en: 'Consumers fund essentials and skills; builders anchor on: {cut costs, boost efficiency, calm mood}.',
-    },
-    {
-      a: bT(115.0), b: bT(119.5),
-      zh: '钱从没消失，它只流向确定性——看懂这{三条水渠}，在任何周期你都能锚定坐标。',
-      en: 'Money never vanishes; it flows to certainty—master {these three channels} in any cycle.',
-      big: 1,
-    },
+  /* ---------- Fallback Subtitles (timings overridden automatically by audio/timeline_<lang>.json) ---------- */
+  const FALLBACK_SUBS = [
+    { id: 'B01', a: 0.40, b: 3.20, zh: '大环境一冷，{!钱真的不见了吗}？', en: 'When times get cold, does money {!really vanish}?' },
+    { id: 'B02', a: 3.48, b: 7.40, zh: '没有！钱只是从{!面子}搬家到了{三个意想不到的角落}。', en: 'No—it simply migrates from {!status} into {three surprising corners}.' },
+    { id: 'B03', a: 7.68, b: 13.60, zh: '经济越冷，这 {3 类生意}反而越火爆？看懂百年{“口红效应”}背后的底层消费规律。', en: 'Why {these 3 businesses} boom in a downturn: the hidden rules of {shifting demand}.', big: 1 },
+    { id: 'B04', a: 13.88, b: 20.60, zh: '许多人陷入{!全盘萎缩}的恐慌误区，以为环境变冷，所有人就同时捂紧钱包。', en: 'Many fall into {!linear panic}, assuming a downturn means everyone stops spending.' },
+    { id: 'B05', a: 20.88, b: 27.60, zh: '其实消费只是从{!扩张享受}切为{收缩务实}，把每一分钱都花在了{确定性}上。', en: 'Spending shifts from {!luxury} to {pragmatism}—redirecting every dollar toward {certainty}.', big: 1 },
+    { id: 'B06', a: 27.88, b: 34.80, zh: '为什么大件遇冷、小件反而爆火？算一笔{“确定性价值密度”}就全明白了。', en: 'Why do big luxuries stall while small treats surge? Compute {Certainty Density}.' },
+    { id: 'B07', a: 35.08, b: 43.20, zh: '原本涌向奢华喷泉的金色水流被截断，精准分流进{省钱池}、{情绪溪}与{技能渠}。', en: 'Golden spend leaves the vanity fountain and splits into {savings}, {relief}, and {skill channels}.' },
+    { id: 'B08', a: 43.48, b: 51.60, zh: '1930 年代大萧条：失业率飙升，廉价影院却每周挤进 {6000 万到 8000 万人}。', en: '1930s Great Depression: joblessness soared, yet {60–80 million} packed {cheap cinemas} weekly.' },
+    { id: 'B09', a: 51.88, b: 59.20, zh: '桌游《大富翁》同样卖出天量——在艰难岁月里，人们正用极低成本换取{精神喘息}。', en: '{Monopoly} broke sales records too—buying affordable escape from daily stress.' },
+    { id: 'B10', a: 59.48, b: 67.60, zh: '日本“失去的三十年”：{!高端百货萎缩}，主打极致性价比的{优衣库与大创}逆势爆发。', en: 'Japan’s Lost Decades: {!luxury retail stalled} while discount giants {Uniqlo and Daiso} thrived.' },
+    { id: 'B11', a: 67.88, b: 76.20, zh: '2001 年雅诗兰黛口红逆势大涨 {11%}，实验也证实衰退信号推高{平价悦己消费}。', en: 'In 2001, Estée Lauder lipstick surged {11%}; labs confirm downturns lift {small beauty}.', big: 1 },
+    { id: 'B12', a: 76.48, b: 84.80, zh: '在寒冬风雪里，{!空心虚荣塔}渐渐熄灭；{省钱、情绪与技能}三座暖光灯塔越夜越亮。', en: 'In an economic blizzard, {!hollow neon towers} go dark—while {three lighthouses} burn bright.' },
+    { id: 'B13', a: 85.08, b: 93.60, zh: '第一类，{性价比刚需与降本}：个人端买临期食品、奥莱、二手闲鱼与家电维修。', en: 'Track 1, {value essentials}: discount food, outlets, resale platforms, and repair.' },
+    { id: 'B14', a: 93.88, b: 102.20, zh: '企业端则是{降本软件工具与外包}——不管顺风逆风，能帮人省真金白银就永远刚需。', en: 'For firms, {cost-cutting SaaS and outsourcing} win—saving real cash is always essential.' },
+    { id: 'B15', a: 102.48, b: 111.20, zh: '第二类，{低成本情绪慰藉}：大件安全阀被锁死，人们拧开{口红、短剧与捏捏乐}解压。', en: 'Track 2, {pocket emotional relief}: affordable beauty, short dramas, and squishies release stress.' },
+    { id: 'B16', a: 111.48, b: 118.40, zh: '所谓“口红效应”，本质上是买不起昂贵的未来，于是用几块钱买{当下的喘息}。', en: 'The Lipstick Effect: can’t afford an expensive future, so buy {pocket-sized relief} today.', big: 1 },
+    { id: 'B17', a: 118.68, b: 127.40, zh: '第三类，{职场反脆弱能力提升}：机会成本降低，编程设计培训与效率工具逆势增长。', en: 'Track 3, {antifragile upskilling}: lower opportunity cost fuels coding, design, and Notion.' },
+    { id: 'B18', a: 127.68, b: 135.80, zh: '顺风局里大家为{!梦想和面子}买单，逆风局里所有人只为{省钱、解忧、变强}买单。', en: 'In booms, people buy {!status and dreams}; in downturns, they pay to {save, soothe, and level up}.', big: 1 },
+    { id: 'B19', a: 136.08, b: 144.40, zh: '真正反脆弱的生存法则，是拆掉甲板上的{!面子装饰}，重铸成{技能护盾与高效船桨}。', en: 'Antifragile survival: strip {!deck ornaments} and forge them into {skill shields and oars}.' },
+    { id: 'B20', a: 144.68, b: 152.20, zh: '作为消费者，把开支聚焦{高性价比刚需}，把钱重仓在可迁移的{抗风险技能}上。', en: 'As a consumer, focus on {high-value essentials} and invest in {anti-risk skills}.' },
+    { id: 'B21', a: 152.48, b: 160.20, zh: '作为创业者，切入点牢牢锚定九个字：帮用户{降成本}、{提效率}、{稳情绪}。', en: 'As a builder, anchor in three pillars: {cut costs}, {boost efficiency}, and {calm mood}.' },
+    { id: 'B22', a: 160.48, b: 170.00, zh: '商业机会从不藏在宏观数据里，而藏在{普通人最紧迫的痛点}里——任何周期都能立于不败。', en: 'Opportunity hides inside {urgent human pain points}—master these rules to stay antifragile.', big: 1 },
   ];
 
-  /* ---------- Bilingual Dictionary ---------- */
+  /* Load exact Edge-TTS spoken timeline for active language (?lang=zh or ?lang=en) */
+  const TL = VK.loadTimeline(LANG);
+  const SUBS = VK.subsFromTimeline(TL, FALLBACK_SUBS);
+  const BEAT_MAP = Object.fromEntries(SUBS.map((s, idx) => [s.id || `B${String(idx + 1).padStart(2, '0')}`, s]));
+  const bt = id => BEAT_MAP[id] || SUBS[0];
+  const span = (idA, idB, padA = 0.12, padB = 0.12) => {
+    const sA = bt(idA), sB = bt(idB || idA);
+    return { a: Math.max(0, sA.a - padA), b: sB.b + padB, sa: sA.a, sb: sB.b };
+  };
+
+  /* Snap total duration UP to nearest 4-bar phrase @ 112.9 BPM */
+  const LAST_BEAT_END = Math.max(0, ...SUBS.map(s => s.b), (TL && TL.total_dur) || 0);
+  const CONTENT_END = LAST_BEAT_END + 2.4;
+  const T = VK.snapBars(CONTENT_END, BPM, 4);
+  const DUR = T.dur;
+
+  /* ---------- Bilingual Dictionary (Typography >= 20px throughout main stage) ---------- */
   const I18N = {
     zh: {
       marks: [
-        { t: 0,         no: '00', zh: '寒冬迷思', en: 'THE MYTH HOOK' },
-        { t: bT(14.0),  no: '01', zh: '确定性迁徙', en: 'CERTAINTY SHIFT' },
-        { t: bT(36.0),  no: '02', zh: '百年历史镜鉴', en: 'HISTORICAL PROOF' },
-        { t: bT(60.0),  no: '03', zh: '三大逆势赛道', en: '3 BOOM SECTORS' },
-        { t: bT(92.5),  no: '04', zh: '反脆弱生存坐标', en: 'ANTIFRAGILE PLAYBOOK' },
+        { t: 0,           no: '00', zh: '消费迁徙之谜',   en: 'WHERE MONEY GOES' },
+        { t: bt('B04').a, no: '01', zh: '确定性转向',     en: 'CERTAINTY SHIFT' },
+        { t: bt('B08').a, no: '02', zh: '百年历史镜像',   en: 'HISTORICAL PROOF' },
+        { t: bt('B12').a, no: '03', zh: '三大逆势赛道',   en: '3 WINNING SECTORS' },
+        { t: bt('B18').a, no: '04', zh: '反脆弱生存指南', en: 'ANTIFRAGILE PLAYBOOK' },
       ],
-      hookThermo: '宏观寒流 · -8°C',
-      hookAlarm: '全盘萎缩 · 没人花钱？',
-      hookGate: '寒冬闸门 · 截断面子奢华',
-      hookFountain: '虚荣水晶喷泉',
-      hookCorner1: '角落 ① ？',
-      hookCorner2: '角落 ② ？',
-      hookCorner3: '角落 ③ ？',
-      titleBadge: 'VIBE CATPEDIA · 商业史与行为经济学实证',
+      hookPrompt: '大环境一冷 · 钱真的消失了吗？',
+      hookLuxTag: '面子奢华大件',
+      hookLuxPrice: '¥30,000 → 冻结',
+      hookCornerSub: ['省钱去向?', '解忧去向?', '变强去向?'],
+      hookAnswer: '钱没有消失 · 只是搬进了三个角落',
+      titleBadge: 'VIBE CATPEDIA · 消费经济学考据',
       titleMain: '消费迁徙',
-      titleSize: 152,
+      titleSize: 128,
       titleTrack: 28,
-      titleSub: '经济越冷越火爆的 3 类生意 · 百年口红效应底层规律',
-      titleCite: 'LAUDER (2001) · HILL ET AL. (2012) · DELLAS (2003) · TALEB (2012)',
-      shiftHeader: '底层切换：从“扩张享受”切换为“收缩务实”',
-      shiftLeft: '顺风 · 扩张享受',
-      shiftBubbles: ['面子排场', '冲动溢价', '虚幻泡沫'],
-      shiftRight: '逆风 · 收缩务实',
-      shiftPillars: ['省钱 · 刚需', '解忧 · 慰藉', '变强 · 技能'],
-      densHeader: '现场代算：为什么小额治愈总能碾压大件消费？（模型示意）',
-      densFormula: '确定性价值密度 = 即时确定回报 ÷ 单次决策成本（MODEL）',
-      densLeftTitle: '奢华名表 / 面子大件',
-      densLeftMath: '回报 30 ÷ 成本 ¥30,000',
-      densLeftRes: '0.001（高后悔风险 · 锁死）',
-      densRightTitle: '平价口红 / 短剧小确幸',
-      densRightMath: '回报 85 ÷ 成本 ¥150',
-      densRightRes: '0.57（确定性密度 ×570）',
-      chanHeader: '隐喻一：黄金水流离开奢华喷泉，分流进三条确定性水渠',
-      chanSource: '奢华水晶喷泉 · 停流',
-      chanGate: '寒冬分水闸',
-      chanList: [
-        { title: '① 省钱蓄水池', sub: '降本刚需 · 极致性价比' },
-        { title: '② 情绪慰藉溪', sub: '小额解压 · 即时微快乐' },
-        { title: '③ 技能灌溉渠', sub: '效率升级 · 反脆弱能力' },
+      titleSub: '经济越冷，这 3 类生意反而越火爆？',
+      titleCite: 'LAUDER (2001) · HILL ET AL. (2012) · DELLAS & SAKELLARIS (2003)',
+      mythHeader: '认知破局：不是“不花钱”，而是“精准花钱”',
+      mythTitle: '线性恐慌误区 · MYTH',
+      mythBody: '全盘萎缩 = 零消费',
+      mythSub: '误以为环境冷下来，所有生意都一起熄火',
+      realTitle: '真实经济规律 · REALITY',
+      realBody: '预算迁移 → 确定性行业',
+      realSub: '砍掉虚荣溢价，集中买单：省钱 · 解忧 · 变强',
+      swHeader: '消费底层切换：从“扩张享受”到“收缩务实”',
+      swLeft: '扩张享受 · EXPANSION',
+      swRight: '收缩务实 · CONTRACTION',
+      swBubbles: ['虚荣溢价', '冲动大件', '面子排场', '无效社交'],
+      swPunch: '把每一分钱都花在“确定性”上',
+      swBricks: ['降本刚需', '情绪喘息', '抗风险技能'],
+      densHeader: '现场代算：为什么“大件遇冷，小件爆火”？',
+      densFormula: '确定性价值密度 = 即时心理回报 ÷ 单次决策成本   [模型示意 MODEL]',
+      densWatchName: '高价面子名表 · ¥30,000',
+      densWatchCalc: '30 ÷ 30,000 =',
+      densWatchVal: '0.001',
+      densWatchTag: '高门槛冻结 · 决策犹豫',
+      densLipName: '平价悦己口红 · ¥150',
+      densLipCalc: '85 ÷ 150 =',
+      densLipVal: '0.57',
+      densLipTag: '高出 570 倍确定性密度',
+      chanHeader: '隐喻 1：水流改道的三向水渠',
+      chanFountain: '奢华水晶喷泉 · 闸门截断',
+      chanNames: ['① 省钱蓄水池', '② 情绪慰藉溪', '③ 技能灌溉渠'],
+      chanSubs: ['性价比刚需 · 降本', '口红效应 · 解压', '职业能力 · 提效'],
+      depHeader: '历史镜像一：1930 年代美国大萧条 · 廉价娱乐爆发',
+      depCineTitle: '低价影院 · 25¢ ADMISSION',
+      depCineBig: '60M–80M',
+      depCineUnit: '每周观影人次 / WEEKLY VIEWERS',
+      depCineNote: '双片连映 · 用两毛五买两小时逃离现实',
+      depMonoTitle: '1935 年《大富翁》MONOPOLY',
+      depMonoBig: '20,000',
+      depMonoUnit: '套 / 周峰值产量 · PARKER BROS',
+      depMonoNote: '低成本室内桌游逆势卖出天量',
+      jpHeader: '历史镜像二：日本“失去的三十年”零售极化（1990s–2010s）',
+      jpLeftTitle: '传统高端百货 DEPATO',
+      jpLeftTag: '¥10T 峰值 → 长期承压萎缩',
+      jpLeftNote: '面子与高端消费持续降温',
+      jpRightTitle: '优衣库 UNIQLO × 百元店大创 DAISO',
+      jpRightTag: '极致性价比 + 功能实用主义',
+      jpRightNote: '依托高效供应链逆势爆发为全球巨头',
+      lipHeader: '实证三：2001 年“口红指数”与 JPSP 心理学实验',
+      lipLeftTitle: 'Leonard Lauder (2001)',
+      lipLeftSub: '雅诗兰黛口红销量逆势涨幅',
+      lipLeftNote: '当大件耐用品放缓时，小额美妆反而走强',
+      lipRightTitle: 'Hill et al. (2012) · JPSP 五项实验',
+      lipRightBarA: '普通电子耐用品意愿',
+      lipRightBarAVal: '显著压低 ↓',
+      lipRightBarB: '平价美妆修饰品意愿',
+      lipRightBarBVal: '反向升高 ↑',
+      lipRightNote: '衰退线索下，小额自我提升与情绪代偿被激活',
+      lhHeader: '隐喻 3：暴风雪中的三座暖光灯塔',
+      lhBad: '虚荣霓虹高塔',
+      lhBadSub: '高耸空心 · 寒冬熄灭',
+      lhGood: ['1 · 降本刚需', '2 · 情绪价值', '3 · 能力升级'],
+      t1cHeader: '赛道一（C 端）：性价比刚需与降本 · 花小钱办大事',
+      t1cCards: [
+        { title: '临期食品 / 奥莱折扣', metric: '-50%~70%', sub: '同品质砍掉品牌虚高溢价（示意）' },
+        { title: '二手循环（如闲鱼）', metric: '流转复用', sub: '闲置变现 · 用极低成本买回使用权' },
+        { title: '家电 / 汽车维修保养', metric: '10% 成本', sub: '修旧延寿 · 替代整机高额换新（示意）' },
       ],
-      usHeader: '历史实证一：1930s 美国大萧条 · 廉价娱乐爆发',
-      usCinemaTag: '25¢ ADMISSION · 好莱坞黄金逃生舱',
-      usCinemaStat: '6000–8000 万 / 周',
-      usCinemaSub: '占全美过半人口每周买票避压（Digital History 档案）',
-      usMonoTitle: '1935《大富翁 MONOPOLY》',
-      usMonoStat: '20,000 套 / 周',
-      usMonoSub: '失业推销员 Charles Darrow 救活 Parker Brothers',
-      jpHeader: '历史实证二：日本“失去的三十年” · 零售结构大洗牌',
-      jpLeftTitle: 'DEPATO · 传统高端百货',
-      jpLeftVal: '¥9–10T 峰值 → 持续下滑关店',
-      jpLeftNote: '中高端面子礼品消费长期萎缩（日本百货店协会）',
-      jpRightTitle: '百元店 DAISO × 优衣库 UNIQLO',
-      jpRightVal: '¥100 均价 × LifeWear 爆款',
-      jpRightNote: '规模采购与实用功能主义造就通缩期新巨头',
-      lipHeader: '科学锚点：“口红指数（2001）”与行为实验实证（JPSP 2012）',
-      lipLeftTitle: '2001 · LEONARD LAUDER（雅诗兰黛）',
-      lipLeftStat: '+11%',
-      lipLeftSub: '大件奢华萎缩期，口红销量逆势大涨',
-      lipRightTitle: 'HILL ET AL. (2012) JPSP · 经济衰退线索实验',
-      lipBar1: '电子/大件耐用品欲望',
-      lipBar1Tag: '▼ 显著下降',
-      lipBar2: '平价美妆/魅力饰品欲望',
-      lipBar2Tag: '▲ 逆势跃升',
-      lightHeader: '隐喻三：经济暴风雪中，虚荣高塔熄灭，三座暖光灯塔长明',
-      lightVanity: '虚荣霓虹高塔（空心熄灭）',
-      lightTowers: [
-        { no: '01', name: '降本刚需' },
-        { no: '02', name: '情绪慰藉' },
-        { no: '03', name: '技能升级' },
-      ],
-      t1Header: '赛道一：性价比刚需与降本增效 · C 端省钱 & B 端砍费',
-      t1LeftTitle: 'C 端 · 花小钱办大事',
-      t1LeftTags: ['奥特莱斯折扣', '临期食品', '二手闲鱼流转', '以修代换（仅 10% 成本）'],
-      t1RightTitle: 'B 端 · 替企业压缩开支',
-      t1RightTags: ['自动化降本 SaaS', '弹性专业外包'],
-      t1MeterLabel: '企业运营开支水位（MODEL）',
-      t1MeterBefore: '100% 臃肿红区',
-      t1MeterAfter: '58% 精益稳区',
-      t2Header: '隐喻二 / 赛道二：高压锅上的“迷你减压阀”（口红效应真相）',
-      t2BigValve: '巨型大件安全阀（已锁死）',
-      t2BigTag: '买房 · 豪车 · 奢旅',
-      t2MiniValve: '迷你减压阀（即刻拧开）',
-      t2MiniItems: ['平价美妆', '爽感短剧', '拼豆捏捏乐', '线上冥想'],
-      t2GaugeHigh: '焦虑气压：红区超载',
-      t2GaugeLow: '释放喘息：安全绿区',
-      t3Header: '赛道三：职场“反脆弱”升级 · 机会成本下降拉动进修潮',
-      t3Cite: 'DELLAS & SAKELLARIS (2003) · BARR & TURNER (2013)',
-      t3Left: '停滞期：学习时间机会成本降低 ▼',
-      t3Right: 'AI / 编程 / 设计 + Notion / 飞书效率 ▲',
-      t3Shield: '抗风险竞争力护盾（MODEL）：1.0x → 2.4x',
-      punchHeader: '顺风局与逆风局的消费分水岭',
-      punchBoomTag: '顺风局 · ECONOMIC BOOM',
-      punchBoomText: '为“梦想”和“面子”买单',
-      punchBustTag: '逆风局 · DOWNTURN REALITY',
-      punchBustTriad: ['① 省钱', '② 解忧', '③ 变强'],
-      boatHeader: '隐喻四：风暴木船装甲改造 · TALEB (2012)《反脆弱》',
-      boatStrip: '拆除冗余：面子装饰',
-      boatShield: '船头重铸：可迁移技能护盾',
-      boatOars: '双侧装配：降本增效船桨',
-      playHeader: '个体与创业者的逆周期行动坐标',
+      t1bHeader: '赛道一（B 端）：企业降本 SaaS 与专业外包',
+      t1bMods: ['降本提效 SaaS 软件', '灵活用工 / 专业外包'],
+      t1bMeterTitle: '企业刚性运营开支压缩（模型示意 MODEL）',
+      t1bBefore: '优化前 100%',
+      t1bAfter: '优化后 58%（-42%）',
+      t1bFoot: '不管顺风逆风 · 能直接帮客户省真金白银就永远刚需',
+      cookHeader: '赛道二 & 隐喻 2：高压锅上的“迷你减压阀”',
+      cookTitle: '经济焦虑高压锅',
+      cookLock: '豪车 / 大件安全阀 [已锁死]',
+      cookMini: '迷你减压阀 · 一拧泄压',
+      cookItems: ['平价美妆 / 口红', '爽感短剧（如红果短剧）', '拼豆 / 捏捏乐治愈小物', '线上心理咨询 & 冥想 App'],
+      punch2Tag: 'CORE PUNCHLINE 2 · 口红效应本质',
+      punch2Title: '买不起昂贵的未来，于是用几块钱买当下的喘息',
+      punch2Body: '不是盲目乱花钱，而是用可控微成本对冲不确定性焦虑',
+      t3Header: '赛道三：职场“反脆弱”能力提升 · 机会成本法则',
+      t3Cite: 'Dellas & Sakellaris (2003) REStat · Barr & Turner (2013) ANNALS',
+      t3Left: '学习时间机会成本下降',
+      t3Right: '实用技能 + 效率工具需求上升',
+      t3Shield: '能力护盾 1.0x → 2.4x (模型示意)',
+      t3Items: ['编程 / AI / 设计实用技能培训', 'Notion / 飞书等高效协作工具'],
+      punch3Top: '顺风局 BOOM · 大家为「梦想 × 面子」买单',
+      punch3Bot: '逆风局 DOWNTURN · 所有人只为这三件事买单',
+      punch3Pills: ['省 钱', '解 忧', '变 强'],
+      boatHeader: '隐喻 4：风暴木船的“装甲改造” · Taleb (2012) 反脆弱',
+      boatStrip: '拆掉虚荣镀金装饰',
+      boatShield: '核心技能护盾',
+      boatOars: '降本增效双桨',
+      boatNote: '切除华而不实的脆弱冗余 · 借风浪重塑核心武装',
       playLeftTitle: '普通人 / 消费者坐标',
-      playLeftItems: ['开支锁定“刚需 + 高性价比”', '砍掉高溢价虚荣消费', '预算重仓可迁移的抗风险技能'],
+      playLeftSub: 'CONSUMER PLAYBOOK',
+      playLeftItems: [
+        { k: '守住高性价比刚需', d: '剥离纯面子消费，保留现金安全垫' },
+        { k: '重仓抗风险迁移技能', d: '跨行业通用硬技能，越波动越保值' },
+      ],
       playRightTitle: '做事者 / 创业者九字诀',
-      playRightPillars: [
-        { k: '降成本', s: '帮用户直接省真金白银' },
-        { k: '提效率', s: '让时间与工作产出倍增' },
-        { k: '稳情绪', s: '提供低门槛即时心理喘息' },
+      playRightSub: 'BUILDER PLAYBOOK · 3 PILLARS',
+      playPillars: [
+        { k: '降成本', d: '帮用户省出真金白银' },
+        { k: '提效率', d: '用工具放大单位产出' },
+        { k: '稳情绪', d: '给高压当下即时慰藉' },
       ],
       endTag: 'LAUDER (2001) · HILL (2012) · DELLAS (2003) · TALEB (2012) · 猫知大赏',
-      endTitle: '钱从没有凭空消失，它永远流向“确定性”',
-      endSub: '看懂三条确定性水渠 · 在任何经济周期锚定反脆弱坐标',
+      endTitle: '商业机会藏在普通人最紧迫的痛点里',
+      endSub: '看懂“省钱 · 解忧 · 变强”三条水渠 · 任何周期都能立于不败',
     },
     en: {
       marks: [
-        { t: 0,         no: '00', zh: 'FREEZE MYTH',    en: 'THE HOOK' },
-        { t: bT(14.0),  no: '01', zh: 'CERTAINTY SHIFT', en: 'VALUE DENSITY' },
-        { t: bT(36.0),  no: '02', zh: 'HISTORY PROOF',  en: '1930s · JAPAN · 2001' },
-        { t: bT(60.0),  no: '03', zh: '3 BOOM TRACKS',  en: 'DEFENSIVE WINNERS' },
-        { t: bT(92.5),  no: '04', zh: 'ANTIFRAGILE',    en: 'SURVIVAL PLAYBOOK' },
+        { t: 0,           no: '00', zh: 'THE MONEY MYSTERY', en: 'WHERE DEMAND GOES' },
+        { t: bt('B04').a, no: '01', zh: 'CERTAINTY SHIFT',   en: 'PRAGMATIC LOGIC' },
+        { t: bt('B08').a, no: '02', zh: 'HISTORICAL PROOF',  en: '1930s · JAPAN · 2001' },
+        { t: bt('B12').a, no: '03', zh: '3 WINNING SECTORS', en: 'LIGHTHOUSE TRACKS' },
+        { t: bt('B18').a, no: '04', zh: 'ANTIFRAGILE GUIDE', en: 'CONSUMER & BUILDER' },
       ],
-      hookThermo: 'MACRO WINTER · -8°C',
-      hookAlarm: 'TOTAL FREEZE? ZERO SPENDING?',
-      hookGate: 'COLD GATE · LUXURY BLOCKED',
-      hookFountain: 'STATUS CRYSTAL FOUNTAIN',
-      hookCorner1: 'CORNER ① ?',
-      hookCorner2: 'CORNER ② ?',
-      hookCorner3: 'CORNER ③ ?',
-      titleBadge: 'VIBE CATPEDIA · ECONOMIC HISTORY & BEHAVIORAL SCIENCE',
+      hookPrompt: 'WHEN TIMES GET COLD · DOES MONEY VANISH?',
+      hookLuxTag: 'STATUS LUXURY',
+      hookLuxPrice: '$4,000 → FROZEN',
+      hookCornerSub: ['SAVING?', 'RELIEF?', 'SKILLS?'],
+      hookAnswer: 'MONEY NEVER VANISHES · IT MOVES TO 3 CORNERS',
+      titleBadge: 'VIBE CATPEDIA · BEHAVIORAL ECONOMICS',
       titleMain: 'SHIFTING DEMAND',
-      titleSize: 118,
+      titleSize: 102,
       titleTrack: 10,
-      titleSub: '3 WINNERS OF THE LIPSTICK EFFECT',
-      titleCite: 'LAUDER (2001) · HILL ET AL. (2012) · DELLAS (2003) · TALEB (2012)',
-      shiftHeader: 'PARADIGM SHIFT: EXPANSIVE LUXURY → PRAGMATIC CERTAINTY',
-      shiftLeft: 'BOOM · EXPANSION',
-      shiftBubbles: ['Status Ego', 'Impulse Markup', 'Vanity Foam'],
-      shiftRight: 'DOWNTURN · PRAGMATISM',
-      shiftPillars: ['Save Money', 'Calm Anxiety', 'Level Up'],
-      densHeader: 'LIVE MATH: WHY SMALL TREATS CRUSH BIG LUXURIES (MODEL)',
-      densFormula: 'CERTAINTY DENSITY = INSTANT PAYOFF ÷ DECISION COST (MODEL)',
-      densLeftTitle: 'Luxury Watch / Status Splurge',
-      densLeftMath: 'Payoff 30 ÷ Cost $4,000',
-      densLeftRes: '0.0075 (High Regret · Locked)',
-      densRightTitle: 'Affordable Lipstick / Pocket Joy',
-      densRightMath: 'Payoff 85 ÷ Cost $20',
-      densRightRes: '4.25 (566× Certainty Density)',
-      chanHeader: 'METAPHOR 1: GOLDEN SPEND REROUTES INTO 3 CERTAINTY CHANNELS',
-      chanSource: 'CRYSTAL VANITY FOUNTAIN · DRY',
-      chanGate: 'COLD SLUICE GATE',
-      chanList: [
-        { title: '1. Savings Reservoir', sub: 'High-value essentials & repair' },
-        { title: '2. Relief Stream', sub: 'Pocket-sized stress release' },
-        { title: '3. Skill Canal', sub: 'Efficiency & career armor' },
+      titleSub: 'WHY 3 BUSINESSES BOOM IN A DOWNTURN',
+      titleCite: 'LAUDER (2001) · HILL ET AL. (2012) · DELLAS & SAKELLARIS (2003)',
+      mythHeader: 'COGNITIVE SHIFT: NOT ZERO SPENDING, BUT PRECISION SPENDING',
+      mythTitle: 'LINEAR PANIC MYTH',
+      mythBody: 'DOWNTURN = ZERO SPEND',
+      mythSub: 'Assuming everyone freezes spending equally',
+      realTitle: 'ECONOMIC REALITY',
+      realBody: 'BUDGETS → CERTAINTY',
+      realSub: 'Cut vanity; fund saving, relief, and skills',
+      swHeader: 'PSYCHOLOGY FLIP: FROM EXPANSIVE LUXURY TO PRAGMATISM',
+      swLeft: 'EXPANSION · STATUS',
+      swRight: 'CONTRACTION · CERTAINTY',
+      swBubbles: ['Status Markup', 'Impulse Luxury', 'Vanity Display', 'Hollow Flex'],
+      swPunch: 'REDIRECT EVERY DOLLAR TOWARD CERTAINTY',
+      swBricks: ['Cost-Cutting', 'Pocket Relief', 'Resilient Skills'],
+      densHeader: 'LIVE MATH: WHY BIG LUXURIES STALL WHILE SMALL TREATS SURGE',
+      densFormula: 'CERTAINTY DENSITY = INSTANT PAYOFF ÷ DECISION COST   [MODEL]',
+      densWatchName: 'LUXURY WATCH · $4,000',
+      densWatchCalc: '30 ÷ 4,000 =',
+      densWatchVal: '0.0075',
+      densWatchTag: 'HIGH RISK · DECISION FROZEN',
+      densLipName: 'EVERYDAY LIPSTICK · $25',
+      densLipCalc: '85 ÷ 25 =',
+      densLipVal: '3.40',
+      densLipTag: '450× HIGHER CERTAINTY DENSITY',
+      chanHeader: 'METAPHOR 1: THREE REROUTED WATER CHANNELS',
+      chanFountain: 'CRYSTAL VANITY FOUNTAIN · LOCKED',
+      chanNames: ['1 · SAVINGS POOL', '2 · RELIEF STREAM', '3 · SKILL CANAL'],
+      chanSubs: ['Value & Efficiency', 'Lipstick Effect', 'Practical Upskilling'],
+      depHeader: 'HISTORICAL MIRROR 1: 1930s U.S. GREAT DEPRESSION ESCAPISM',
+      depCineTitle: '25¢ ADMISSION CINEMAS',
+      depCineBig: '60M–80M',
+      depCineUnit: 'WEEKLY VIEWERS ACROSS AMERICA',
+      depCineNote: 'Double features bought hours of affordable escape',
+      depMonoTitle: '1935 MONOPOLY BOARD GAME',
+      depMonoBig: '20,000',
+      depMonoUnit: 'SETS / WEEK · PARKER BROTHERS',
+      depMonoNote: 'Low-cost tabletop dreams boomed amid scarcity',
+      jpHeader: 'HISTORICAL MIRROR 2: JAPAN’S LOST DECADES (1990s–2010s)',
+      jpLeftTitle: 'LUXURY DEPATO RETAIL',
+      jpLeftTag: '¥10T PEAK → LONG DECLINE',
+      jpLeftNote: 'High-status retail stalled for decades',
+      jpRightTitle: 'UNIQLO × 100-YEN DAISO',
+      jpRightTag: 'EXTREME VALUE + FUNCTIONAL UTILITY',
+      jpRightNote: 'Efficient discount chains scaled globally',
+      lipHeader: 'PROOF 3: 2001 LIPSTICK INDEX & JPSP LAB EXPERIMENTS',
+      lipLeftTitle: 'Leonard Lauder (2001)',
+      lipLeftSub: 'Estée Lauder lipstick surge',
+      lipLeftNote: 'Small beauty climbed as big durables slowed',
+      lipRightTitle: 'Hill et al. (2012) · JPSP (5 Studies)',
+      lipRightBarA: 'Ordinary Electronics Desire',
+      lipRightBarAVal: 'DROPPED ↓',
+      lipRightBarB: 'Affordable Beauty Desire',
+      lipRightBarBVal: 'SURGED ↑',
+      lipRightNote: 'Recession cues selectively boost small self-care',
+      lhHeader: 'METAPHOR 3: THREE WARM LIGHTHOUSES IN A BLIZZARD',
+      lhBad: 'HOLLOW NEON TOWER',
+      lhBadSub: 'VANITY · FLICKERS OUT',
+      lhGood: ['1 · VALUE ESSENTIALS', '2 · EMOTIONAL RELIEF', '3 · SKILL UPGRADES'],
+      t1cHeader: 'TRACK 1 (B2C): VALUE ESSENTIALS & COST-CUTTING',
+      t1cCards: [
+        { title: 'Discount Food & Outlets', metric: '-50%–70%', sub: 'Same utility without brand markup (Model)' },
+        { title: 'Resale Platforms (Xianyu)', metric: 'CIRCULAR', sub: 'Buy use-value at steep discounts' },
+        { title: 'Appliance & Auto Repair', metric: '10% COST', sub: 'Extend lifespan vs. costly replacement (Model)' },
       ],
-      usHeader: 'CASE 1: 1930s US GREAT DEPRESSION · AFFORDABLE ESCAPISM',
-      usCinemaTag: '25¢ ADMISSION · WEEKLY ESCAPE',
-      usCinemaStat: '60M–80M / WK',
-      usCinemaSub: 'Over half the US population weekly (Digital History Archives)',
-      usMonoTitle: '1935 PARKER BROS. MONOPOLY',
-      usMonoStat: '20,000 SETS / WK',
-      usMonoSub: 'Charles Darrow’s board game rescued a near-bankrupt publisher',
-      jpHeader: 'CASE 2: JAPAN’S LOST DECADES · VALUE RETAIL REVOLUTION',
-      jpLeftTitle: 'DEPATO · LUXURY DEPT. STORES',
-      jpLeftVal: '¥9–10T Peak → Multi-Decade Slide',
-      jpLeftNote: 'Status gifting & high-tier retail stalled (Japan Dept. Stores)',
-      jpRightTitle: 'DAISO ¥100 SHOPS × UNIQLO',
-      jpRightVal: '¥100 Utility × LifeWear Basics',
-      jpRightNote: 'Scale supply chains turned extreme value into global giants',
-      lipHeader: 'EMPIRICAL PROOF: LIPSTICK INDEX (2001) & HILL ET AL. (2012 JPSP)',
-      lipLeftTitle: '2001 · LEONARD LAUDER (ESTÉE LAUDER)',
-      lipLeftStat: '+11%',
-      lipLeftSub: 'Lipstick sales surged while luxury apparel fell',
-      lipRightTitle: 'HILL ET AL. (2012) JPSP · RECESSION CUE EXPERIMENT',
-      lipBar1: 'Electronics & Big Durables Desire',
-      lipBar1Tag: '▼ Sharp Drop',
-      lipBar2: 'Affordable Beauty & Cosmetics',
-      lipBar2Tag: '▲ Significant Surge',
-      lightHeader: 'METAPHOR 3: THREE WARM LIGHTHOUSES SHINING IN A BLIZZARD',
-      lightVanity: 'HOLLOW NEON TOWER (DARK)',
-      lightTowers: [
-        { no: '01', name: 'Cost-Cutting' },
-        { no: '02', name: 'Mood Relief' },
-        { no: '03', name: 'Skill Upgrade' },
-      ],
-      t1Header: 'TRACK 1: VALUE ESSENTIALS & COST-CUTTING (B2C + B2B)',
-      t1LeftTitle: 'B2C · BIG RESULTS, TINY BUDGET',
-      t1LeftTags: ['Discount Outlets', 'Surplus Groceries', 'Resale Platforms', 'Repair (10% Cost)'],
-      t1RightTitle: 'B2B · SLASHING FIRM OVERHEAD',
-      t1RightTags: ['Cost-Saving SaaS', 'Lean Outsourcing'],
-      t1MeterLabel: 'COMPANY OPERATING BURN (MODEL)',
-      t1MeterBefore: '100% Bloated',
-      t1MeterAfter: '58% Lean',
-      t2Header: 'METAPHOR 2 / TRACK 2: THE POCKET-SIZED PRESSURE VALVE',
-      t2BigValve: 'GIANT LUXURY VALVE (BOLTED)',
-      t2BigTag: 'Mansion · Supercar · Yacht',
-      t2MiniValve: 'MINI RELIEF VALVE (OPEN)',
-      t2MiniItems: ['Lipstick', 'Short Dramas', 'Squishies', 'Meditation'],
-      t2GaugeHigh: 'PRESSURE: RED OVERLOAD',
-      t2GaugeLow: 'STEAM RELEASED: CALM GREEN',
-      t3Header: 'TRACK 3: COUNTERCYCLICAL UPSKILLING & EFFICIENCY TOOLS',
-      t3Cite: 'DELLAS & SAKELLARIS (2003) · BARR & TURNER (2013)',
-      t3Left: 'Downturn: Falling Opportunity Cost ▼',
-      t3Right: 'Coding · AI · Design + Notion / Feishu ▲',
-      t3Shield: 'CAREER ARMOR MULTIPLIER (MODEL): 1.0x → 2.4x',
-      punchHeader: 'THE DIVIDING LINE BETWEEN BOOM AND DOWNTURN',
-      punchBoomTag: 'IN AN ECONOMIC BOOM',
-      punchBoomText: 'People Pay for Status & Dreams',
-      punchBustTag: 'IN AN ECONOMIC DOWNTURN',
-      punchBustTriad: ['1. Save Money', '2. Soothe Anxiety', '3. Level Up'],
-      boatHeader: 'METAPHOR 4: REFORGING THE STORM BOAT · TALEB (2012)',
-      boatStrip: 'Jettison Vanity Ornaments',
-      boatShield: 'Bow Armor: Transferable Skill Shield',
-      boatOars: 'Twin Efficiency Oars: Lean Execution',
-      playHeader: 'ANTIFRAGILE COMPASS FOR CONSUMERS & BUILDERS',
+      t1bHeader: 'TRACK 1 (B2B): COST-CUTTING SAAS & SPECIALIZED OUTSOURCING',
+      t1bMods: ['Lean Efficiency SaaS', 'Flexible Outsourcing'],
+      t1bMeterTitle: 'OPERATING EXPENSE COMPRESSION [MODEL]',
+      t1bBefore: 'BEFORE 100%',
+      t1bAfter: 'AFTER 58% (-42%)',
+      t1bFoot: 'Saving real cash on the P&L is always recession-proof',
+      cookHeader: 'TRACK 2 & METAPHOR 2: POCKET-SIZED PRESSURE VALVE',
+      cookTitle: 'ECONOMIC ANXIETY COOKER',
+      cookLock: 'LUXURY VALVE [LOCKED]',
+      cookMini: 'MINI VALVE · INSTANT STEAM',
+      cookItems: ['Affordable Beauty & Lipstick', 'Fast Short Dramas', 'Tactile Squishies & Beads', 'Online Therapy & Meditation'],
+      punch2Tag: 'CORE PUNCHLINE 2 · THE LIPSTICK EFFECT',
+      punch2Title: 'Can’t afford an expensive future — buy pocket relief today',
+      punch2Body: 'Not mindless splurging: a low-cost hedge against daily uncertainty',
+      t3Header: 'TRACK 3: ANTIFRAGILE UPSKILLING & OPPORTUNITY COST',
+      t3Cite: 'Dellas & Sakellaris (2003) REStat · Barr & Turner (2013) ANNALS',
+      t3Left: 'Opportunity Cost of Time Drops',
+      t3Right: 'Coding, Design & Notion Surge',
+      t3Shield: 'SKILL SHIELD 1.0x → 2.4x (MODEL)',
+      t3Items: ['Practical Coding, AI & Design Training', 'Notion, Feishu & Workflow Tools'],
+      punch3Top: 'BOOM · PEOPLE PAY FOR STATUS & DREAMS',
+      punch3Bot: 'DOWNTURN · EVERYONE PAYS FOR THREE THINGS',
+      punch3Pills: ['SAVE MONEY', 'SOOTHE ANXIETY', 'LEVEL UP'],
+      boatHeader: 'METAPHOR 4: ARMORING THE STORM BOAT · TALEB (2012)',
+      boatStrip: 'STRIP FLASHY ORNAMENTS',
+      boatShield: 'CORE SKILL SHIELD',
+      boatOars: 'EFFICIENCY OARS',
+      boatNote: 'Cut fragile excess and reforge core resilience in rough seas',
       playLeftTitle: 'FOR CONSUMERS',
-      playLeftItems: ['Focus spend on high-value essentials', 'Cut hollow status markups', 'Invest in portable career skills'],
-      playRightTitle: '3 PILLARS FOR BUILDERS',
-      playRightPillars: [
-        { k: 'CUT COSTS', s: 'Save users real money fast' },
-        { k: 'BOOST EFFICIENCY', s: 'Multiply output per hour' },
-        { k: 'CALM MOOD', s: 'Deliver affordable daily relief' },
+      playLeftSub: 'INDIVIDUAL COORDINATES',
+      playLeftItems: [
+        { k: 'Focus on Value Essentials', d: 'Cut pure vanity markups; protect liquidity' },
+        { k: 'Invest in Transferable Skills', d: 'Cross-industry armor gains value in storms' },
+      ],
+      playRightTitle: 'FOR BUILDERS & FOUNDERS',
+      playRightSub: '3 RESILIENT PILLARS',
+      playPillars: [
+        { k: 'CUT COSTS', d: 'Save users real money fast' },
+        { k: 'BOOST EFFICIENCY', d: 'Multiply output per hour' },
+        { k: 'STABILIZE MOOD', d: 'Deliver pocket-sized calm' },
       ],
       endTag: 'LAUDER (2001) · HILL (2012) · DELLAS (2003) · TALEB (2012) · VIBE CATPEDIA',
-      endTitle: 'Money Never Vanishes — It Always Flows Toward Certainty',
-      endSub: 'Master the Three Channels · Anchor Your Antifragile Edge in Any Cycle',
+      endTitle: 'Opportunity hides inside urgent everyday pain points',
+      endSub: 'Master Saving · Soothing · Leveling Up to stay antifragile in any cycle',
     },
   };
+
   const L = I18N[LANG];
-  const fHead = LANG === 'en' ? 'lorab' : 'serif';
-  const fBody = LANG === 'en' ? 'lorar' : 'serifr';
-  const fSans = LANG === 'en' ? 'mono' : 'sansm';
+  const fHead = LANG === 'en' ? 'sans' : 'serif';
+  const fBody = LANG === 'en' ? 'sansr' : 'serifr';
   const fMono = 'mono';
+  const fNum  = 'latinm';
 
-  /* ---------- Reusable Visual Primitives ---------- */
-  function drawStageHeader(fr, text, accent = PAL.gold, a = 1) {
-    if (a <= 0.01) return;
-    fr.text(text, W / 2, 150, {
-      font: fMono, size: 24, track: LANG === 'en' ? 2.5 : 2, color: accent, a: 0.94 * a,
-      glow: 8, glowColor: accent, glowA: 0.25,
-    });
-    fr.line(W / 2 - 480, 178, W / 2 + 480, 178, { color: accent, w: 1.4, a: 0.28 * a });
+  /* ---------- Vector Helper Primitives (Zero Emojis) ---------- */
+  function bezierPt(p0, p1, p2, p3, u) {
+    const m = 1 - u;
+    return [
+      m * m * m * p0[0] + 3 * m * m * u * p1[0] + 3 * m * u * u * p2[0] + u * u * u * p3[0],
+      m * m * m * p0[1] + 3 * m * m * u * p1[1] + 3 * m * u * u * p2[1] + u * u * u * p3[1],
+    ];
   }
 
-  function drawBlizzard(fr, t, intensity = 1, a = 1) {
-    if (a <= 0.01 || intensity <= 0.01) return;
-    for (let i = 0; i < 48; i++) {
-      const sp = 210 + hash(i * 11) * 260;
-      const x = ((hash(i * 7) * 2200 - t * sp * 1.15) % 2100 + 2100) % 2100 - 90;
-      const y = ((hash(i * 19) * 1200 + t * sp * 0.55) % 1160) - 40;
-      const len = 14 + hash(i * 23) * 24;
-      fr.line(x, y, x - len, y + len * 0.45, {
-        color: '#BCE7F9', w: 1.5 + hash(i * 3) * 1.4, a: (0.14 + hash(i * 5) * 0.22) * intensity * a, cap: 'round',
-      });
-    }
+  function drawBezier(fr, p0, p1, p2, p3, o = {}, steps = 36) {
+    const pts = [];
+    for (let i = 0; i <= steps; i++) pts.push(bezierPt(p0, p1, p2, p3, i / steps));
+    fr.poly(pts, o);
   }
 
-  function drawStreamParticles(fr, x0, y0, x1, y1, cx1, cy1, cx2, cy2, t, count, color, a = 1) {
-    if (a <= 0.01) return;
-    for (let i = 0; i < count; i++) {
-      const u = (t * (0.42 + hash(i * 13) * 0.22) + hash(i * 29)) % 1;
-      const m = 1 - u;
-      const px = m * m * m * x0 + 3 * m * m * u * cx1 + 3 * m * u * u * cx2 + u * u * u * x1;
-      const py = m * m * m * y0 + 3 * m * m * u * cy1 + 3 * m * u * u * cy2 + u * u * u * y1;
-      const jitter = Math.sin(u * 18 + i * 2.1) * 5;
-      const r = 4.5 + hash(i * 7) * 3.5;
-      fr.circle(px, py + jitter, r, {
-        fill: color, fa: 0.85 * a, glow: 10, glowColor: color,
-      });
-    }
-  }
-
-  function drawCrystalFountain(fr, cx, cy, dryK = 0, a = 1) {
-    if (a <= 0.01) return;
-    const col = mix(PAL.gold, PAL.dim, dryK);
-    fr.g({ at: [cx, cy], a }, () => {
-      // Tiered hollow fountain bowl
-      fr.poly([[-120, 65], [120, 65], [96, 95], [-96, 95]], { fill: PAL.card, color: col, w: 2.2, close: true });
-      fr.rect(-24, -18, 48, 83, { r: 6, fill: PAL.card, color: col, w: 2 });
-      fr.poly([[-82, -18], [82, -18], [62, 6], [-62, 6]], { fill: PAL.cardHi, color: col, w: 2, close: true });
-      fr.poly([[-44, -68], [44, -68], [30, -48], [-30, -48]], { fill: PAL.cardHi, color: col, w: 2, close: true });
-      fr.line(0, -18, 0, -68, { color: col, w: 6 });
-      // Water arcs when not dry
-      const flow = 1 - dryK;
-      if (flow > 0.05) {
-        fr.arc(-34, -44, 34, -Math.PI * 0.9, -Math.PI * 0.1, { color: PAL.gold, w: 3, a: flow * 0.8, glow: 8, glowColor: PAL.gold });
-        fr.arc(34, -44, 34, -Math.PI * 0.9, -Math.PI * 0.1, { color: PAL.gold, w: 3, a: flow * 0.8, glow: 8, glowColor: PAL.gold });
-      }
-      if (dryK > 0.4) {
-        fr.line(-75, -85, 75, 85, { color: PAL.rose, w: 3.5, a: dryK * 0.75 });
-      }
-    });
-  }
-
-  function drawLipstickIcon(fr, cx, cy, scale = 1, a = 1) {
-    if (a <= 0.01) return;
-    fr.g({ at: [cx, cy], s: scale, a }, () => {
-      // Base gold tube
-      fr.rect(-28, 12, 56, 76, { r: 6, fill: '#2B2214', color: PAL.gold, w: 2.4, glow: 10, glowColor: PAL.gold });
-      fr.rect(-22, -24, 44, 38, { r: 4, fill: '#3E2F1A', color: PAL.gold, w: 2 });
-      // Slanted crimson lipstick bullet
-      fr.poly([
-        [-16, -24],
-        [16, -24],
-        [16, -68],
-        [-16, -92],
-      ], { fill: PAL.rose, fa: 0.92, color: '#FF8BA7', w: 2, close: true, glow: 16, glowColor: PAL.rose });
-      fr.line(-6, -34, -6, -74, { color: '#FFD6E0', w: 2.5, a: 0.65, cap: 'round' });
-    });
-  }
-
-  function drawLighthouse(fr, cx, cy, w, h, beamAng, beamA, color, num, label, a = 1) {
+  function drawCoin(fr, cx, cy, r, col = PAL.gold, a = 1) {
     if (a <= 0.01) return;
     fr.g({ at: [cx, cy], a }, () => {
-      // Rotating light cone
-      if (beamA > 0.02) {
-        const x = fr.x;
-        x.save();
-        x.globalCompositeOperation = 'lighter';
-        const by = -h + 26;
-        for (const dir of [-1, 1]) {
-          const ang = beamAng + (dir < 0 ? Math.PI : 0);
-          const len = 360;
-          const spread = 0.24;
-          const g = x.createLinearGradient(0, by, Math.cos(ang) * len, by + Math.sin(ang) * len);
-          g.addColorStop(0, rgba(color, 0.36 * beamA));
-          g.addColorStop(1, rgba(color, 0));
-          x.fillStyle = g;
-          x.beginPath();
-          x.moveTo(0, by);
-          x.lineTo(Math.cos(ang - spread) * len, by + Math.sin(ang - spread) * len);
-          x.lineTo(Math.cos(ang + spread) * len, by + Math.sin(ang + spread) * len);
-          x.closePath();
-          x.fill();
-        }
-        x.restore();
-      }
-      // Solid sturdy trapezoidal lighthouse body
-      fr.poly([
-        [-w * 0.56, 0],
-        [w * 0.56, 0],
-        [w * 0.36, -h + 52],
-        [-w * 0.36, -h + 52],
-      ], { fill: PAL.cardHi, color, w: 2.6, close: true });
-      // Warm glowing horizontal bands
-      fr.line(-w * 0.44, -h * 0.35, w * 0.44, -h * 0.35, { color, w: 3, a: 0.45 });
-      fr.line(-w * 0.40, -h * 0.62, w * 0.40, -h * 0.62, { color, w: 3, a: 0.45 });
-      // Lantern room
-      fr.rect(-w * 0.38, -h, w * 0.76, 52, { r: 8, fill: color, fa: 0.25 + 0.55 * beamA, color, w: 2.5, glow: 22 * beamA, glowColor: color });
-      fr.circle(0, -h + 26, 15, { fill: '#FFF7E0', fa: 0.9 * beamA, glow: 28 * beamA, glowColor: color });
-      // Roof cap
-      fr.poly([[-w * 0.46, -h], [w * 0.46, -h], [0, -h - 32]], { fill: PAL.card, color, w: 2.2, close: true });
-      // Base badge
-      fr.text(num, 0, -h * 0.48, { font: fMono, size: 22, color, a: 0.9 });
-      if (label) {
-        fr.rect(-135, 22, 270, 56, { r: 12, fill: PAL.card, color, w: 2 });
-        fr.text(label, 0, 50, { font: fHead, size: 26, color: PAL.ink });
-      }
+      fr.circle(0, 0, r, { fill: mix(col, PAL.amber, 0.35), color: col, w: 2, glow: 8, glowColor: col });
+      fr.circle(0, 0, r * 0.65, { color: PAL.ink, w: 1, a: 0.45 });
+      fr.rect(-r * 0.22, -r * 0.22, r * 0.44, r * 0.44, { color: PAL.bg, w: 1.5, a: 0.7 });
     });
   }
 
-  function drawPressureCooker(fr, cx, cy, pressureK, valveOpenK, t, a = 1) {
-    if (a <= 0.01) return;
-    const shakeX = pressureK > 0.65 && valveOpenK < 0.3 ? Math.sin(t * 36) * 4 * (1 - valveOpenK) : 0;
-    const shakeY = pressureK > 0.65 && valveOpenK < 0.3 ? Math.cos(t * 42) * 3 * (1 - valveOpenK) : 0;
-    const bodyCol = mix(PAL.emerald, PAL.rose, clamp((pressureK - valveOpenK * 0.72) * 1.15));
-    fr.g({ at: [cx + shakeX, cy + shakeY], a }, () => {
-      // Pot body
-      fr.rect(-185, -35, 370, 210, { r: 26, fill: PAL.cardHi, color: bodyCol, w: 3.5, glow: 20, glowColor: bodyCol });
-      // Side handles
-      fr.rect(-235, 10, 50, 32, { r: 10, fill: '#1E293B', color: PAL.dim, w: 2 });
-      fr.rect(185, 10, 50, 32, { r: 10, fill: '#1E293B', color: PAL.dim, w: 2 });
-      // Heavy lid
-      fr.rect(-198, -62, 396, 36, { r: 14, fill: '#17233B', color: bodyCol, w: 3 });
-      // Pressure dial on front of pot
-      fr.circle(0, 68, 66, { fill: PAL.bg, color: bodyCol, w: 3 });
-      fr.arc(0, 68, 50, Math.PI * 0.85, Math.PI * 1.4, { color: PAL.emerald, w: 6 });
-      fr.arc(0, 68, 50, Math.PI * 1.4, Math.PI * 2.15, { color: PAL.rose, w: 6 });
-      const effectiveP = clamp(pressureK - valveOpenK * 0.68, 0.14, 0.98);
-      const needleAng = lerp(Math.PI * 0.9, Math.PI * 2.1, effectiveP);
-      fr.line(0, 68, Math.cos(needleAng) * 44, 68 + Math.sin(needleAng) * 44, { color: PAL.gold, w: 4, cap: 'round', glow: 8, glowColor: PAL.gold });
-      fr.circle(0, 68, 8, { fill: PAL.gold });
+  function drawWatch(fr, cx, cy, sc = 1, a = 1) {
+    fr.g({ at: [cx, cy], s: sc, a }, () => {
+      fr.rect(-18, -74, 36, 36, { r: 5, fill: '#1E293B', color: PAL.mute, w: 2 });
+      fr.rect(-18, 38, 36, 36, { r: 5, fill: '#1E293B', color: PAL.mute, w: 2 });
+      fr.circle(0, 0, 42, { fill: '#0F172A', color: PAL.rose, w: 3, glow: 10, glowColor: PAL.rose });
+      fr.circle(0, 0, 32, { color: PAL.mute, w: 1.2, a: 0.5 });
+      fr.line(0, 0, 0, -20, { color: PAL.ink, w: 2.5 });
+      fr.line(0, 0, 15, 8, { color: PAL.rose, w: 2.2 });
+    });
+  }
 
-      // Giant Bolted Luxury Valve on Top Center
-      fr.rect(-48, -124, 96, 62, { r: 10, fill: '#1A202C', color: PAL.dim, w: 2.5 });
-      fr.line(-38, -114, 38, -72, { color: PAL.rose, w: 4 });
-      fr.line(38, -114, -38, -72, { color: PAL.rose, w: 4 });
-      // Padlock
-      fr.arc(0, -142, 16, Math.PI, 0, { color: PAL.mute, w: 3.5 });
-      fr.rect(-18, -142, 36, 26, { r: 5, fill: '#334155', color: PAL.mute, w: 2 });
-
-      // Pocket-Sized Mini Relief Valve on Right Shoulder
-      const vx = 122, vy = -88;
-      const rot = valveOpenK * Math.PI * 0.6;
-      fr.rect(vx - 16, vy + 8, 32, 22, { r: 4, fill: PAL.card, color: PAL.gold, w: 2.2 });
-      fr.g({ at: [vx, vy], rot }, () => {
-        fr.circle(0, 0, 22, { fill: '#2D210E', color: PAL.gold, w: 2.8, glow: 14 * valveOpenK, glowColor: PAL.gold });
-        fr.line(-16, 0, 16, 0, { color: PAL.gold, w: 4, cap: 'round' });
+  function drawLipstick(fr, cx, cy, sc = 1, a = 1, col = PAL.rose) {
+    fr.g({ at: [cx, cy], s: sc, a }, () => {
+      fr.rect(-18, 12, 36, 48, { r: 4, fill: '#1E293B', color: PAL.gold, w: 2 });
+      fr.rect(-14, -14, 28, 28, { r: 3, fill: PAL.gold, color: PAL.ink, w: 1.2 });
+      fr.poly([[-10, -14], [-10, -48], [10, -60], [10, -14]], {
+        fill: col, color: '#FF9EBB', w: 1.5, close: true, glow: 12, glowColor: col,
       });
-
-      // Rising white steam particles when mini valve opens
-      if (valveOpenK > 0.08) {
-        for (let i = 0; i < 24; i++) {
-          const u = ((t * 1.15 + hash(i * 19)) % 1);
-          const sy = vy - 26 - u * 230 * valveOpenK;
-          const sx = vx + Math.sin(u * 9 + i) * (10 + u * 44);
-          const sr = (8 + u * 24) * valveOpenK;
-          fr.circle(sx, sy, sr, {
-            fill: '#E2F5FF', fa: (1 - u) * 0.48 * valveOpenK, glow: 12, glowColor: '#BAE6FD',
-          });
-        }
-      }
     });
   }
 
-  function drawStormBoat(fr, cx, cy, upgradeK, t, a = 1) {
-    if (a <= 0.01) return;
-    const rock = Math.sin(t * 2.4) * lerp(0.08, 0.025, upgradeK);
-    const bob = Math.sin(t * 2.4 + 0.7) * lerp(14, 5, upgradeK);
-    // Stormy ocean waves
-    for (let layer = 0; layer < 2; layer++) {
-      const wy = cy + 95 + layer * 32;
-      const pts = [];
-      for (let i = 0; i <= 32; i++) {
-        const wx = lerp(240, 1680, i / 32);
-        const h = Math.sin(wx * 0.01 + t * (3.2 + layer) + layer * 2) * (16 - upgradeK * 6);
-        pts.push([wx, wy + h]);
-      }
-      fr.poly(pts, { color: layer === 0 ? PAL.ice : '#3B82F6', w: 3, a: (0.45 - layer * 0.15) * a });
+  function drawPadlock(fr, cx, cy, sc = 1, a = 1, col = PAL.rose) {
+    fr.g({ at: [cx, cy], s: sc, a }, () => {
+      fr.arc(0, -10, 14, Math.PI, 0, { color: col, w: 4 });
+      fr.line(-14, -10, -14, 0, { color: col, w: 4 });
+      fr.line(14, -10, 14, 0, { color: col, w: 4 });
+      fr.rect(-20, 0, 40, 30, { r: 6, fill: '#1E0D16', color: col, w: 2.4 });
+      fr.circle(0, 13, 4.5, { fill: col });
+      fr.line(0, 15, 0, 22, { color: col, w: 3 });
+    });
+  }
+
+  function drawShield(fr, cx, cy, r, col, a = 1) {
+    fr.g({ at: [cx, cy], a }, () => {
+      fr.poly([
+        [0, -r], [r * 0.85, -r * 0.65], [r * 0.72, r * 0.35],
+        [0, r], [-r * 0.72, r * 0.35], [-r * 0.85, -r * 0.65],
+      ], { fill: mix(col, '#0A101D', 0.78), color: col, w: 2.8, close: true, glow: 14, glowColor: col });
+    });
+  }
+
+  function drawCheck(fr, cx, cy, r, col = PAL.emerald, a = 1) {
+    fr.g({ at: [cx, cy], a }, () => {
+      fr.circle(0, 0, r, { fill: mix(col, '#0A101D', 0.82), color: col, w: 2.4 });
+      fr.poly([[-r * 0.42, 0], [-r * 0.1, r * 0.34], [r * 0.46, -r * 0.32]], { color: col, w: 4 });
+    });
+  }
+
+  function drawCross(fr, cx, cy, r, col = PAL.rose, a = 1) {
+    fr.g({ at: [cx, cy], a }, () => {
+      fr.circle(0, 0, r, { fill: mix(col, '#0A101D', 0.82), color: col, w: 2.4 });
+      fr.line(-r * 0.38, -r * 0.38, r * 0.38, r * 0.38, { color: col, w: 4 });
+      fr.line(r * 0.38, -r * 0.38, -r * 0.38, r * 0.38, { color: col, w: 4 });
+    });
+  }
+
+  /* ---------- Act I: Golden 8s Plain Hook & Title Card (B01 - B03) ---------- */
+  function drawActOneHook(fr, t) {
+    const w1 = span('B01', 'B02', 0.4, 0.3);
+    if (t <= w1.b + 0.3) {
+      const a = fade(t, 0, w1.b + 0.2, 0.35, 0.45);
+      const b02At = bt('B02').a;
+      const splitK = E.out3(seg(t, b02At, b02At + 1.6));
+
+      fr.g({ a }, () => {
+        /* Top simple prompt */
+        const topLabel = t < b02At ? L.hookPrompt : L.hookAnswer;
+        fr.text(topLabel, W / 2, 185, {
+          font: fHead, size: 32, color: t < b02At ? PAL.gold : PAL.ice,
+          glow: 10, glowColor: t < b02At ? PAL.gold : PAL.ice, glowA: 0.25,
+        });
+
+        /* Frozen Luxury Tag on Top-Right (Single clear obstacle!) */
+        const luxAlpha = lerp(1, 0.28, splitK);
+        fr.g({ a: luxAlpha }, () => {
+          fr.rect(1120, 270, 440, 160, { r: 20, fill: '#0F1A2E', color: PAL.ice, w: 2.5, glow: 12, glowColor: PAL.ice });
+          fr.text(L.hookLuxTag, 1340, 325, { font: fHead, size: 30, color: PAL.ink });
+          fr.text(L.hookLuxPrice, 1340, 382, { font: fMono, size: 26, color: PAL.ice });
+          /* Frost barrier bar */
+          fr.rect(1095, 255, 16, 190, { r: 8, fill: PAL.ice, glow: 16, glowColor: PAL.ice });
+        });
+
+        /* Single Focus Golden Coin Stream: flows left->right, hits frost gate, bends downward (does NOT vanish!) */
+        const pStart = [240, 350];
+        const pGate  = [1055, 350];
+        const pBend  = [960, 490];
+        drawBezier(fr, pStart, [640, 350], [920, 350], pGate, { color: PAL.gold, w: 6, a: 0.45 * lerp(1, 0.3, splitK) });
+        drawBezier(fr, [860, 350], [970, 350], [960, 420], pBend, { color: PAL.gold, w: 7, glow: 10, glowColor: PAL.gold });
+
+        /* Deterministic flowing coins along the main stream + bend */
+        for (let i = 0; i < 10; i++) {
+          const u = ((t * 0.48 + i * 0.1) % 1);
+          let pt;
+          if (u < 0.65) {
+            const k = u / 0.65;
+            pt = [lerp(pStart[0], 890, k), 350 + Math.sin(k * Math.PI * 2 + i) * 4];
+          } else {
+            const k = (u - 0.65) / 0.35;
+            pt = bezierPt([890, 350], [975, 350], [960, 420], pBend, k);
+          }
+          drawCoin(fr, pt[0], pt[1], 14, PAL.gold, 0.92);
+        }
+
+        /* B02: Split into 3 glowing mystery corners at the bottom */
+        const targets = [460, 960, 1460];
+        targets.forEach((tx, idx) => {
+          const cp1 = [960, 560];
+          const cp2 = [tx, 540];
+          const end = [tx, 640];
+          const chK = E.out3(seg(splitK, idx * 0.12, 0.6 + idx * 0.12));
+          if (chK > 0.02) {
+            drawBezier(fr, pBend, cp1, cp2, end, {
+              color: PAL.gold, w: 5, k: chK, glow: 10, glowColor: PAL.gold,
+            });
+            for (let j = 0; j < 3; j++) {
+              const cu = ((t * 0.6 + j * 0.33 + idx * 0.15) % 1) * chK;
+              const cpt = bezierPt(pBend, cp1, cp2, end, cu);
+              drawCoin(fr, cpt[0], cpt[1], 12, PAL.gold, chK);
+            }
+          }
+          const boxA = clamp(splitK * 1.4);
+          if (boxA > 0.02) {
+            const col = [PAL.emerald, PAL.gold, PAL.ice][idx];
+            fr.rect(tx - 175, 645, 350, 145, {
+              r: 20, fill: PAL.card, color: col, w: 2.4, a: boxA, glow: chK > 0.4 ? 12 : 0, glowColor: col,
+            });
+            fr.text(`? ${idx + 1}`, tx, 698, { font: fNum, size: 52, color: col, a: boxA });
+            fr.text(L.hookCornerSub[idx], tx, 754, { font: fHead, size: 24, color: PAL.ink, a: boxA * chK });
+          }
+        });
+      });
     }
 
-    fr.g({ at: [cx, cy + bob], rot: rock, a }, () => {
-      // Wooden hull
-      fr.poly([
-        [-210, -10],
-        [235, -10],
-        [170, 72],
-        [-170, 72],
-      ], { fill: '#2B1D12', color: '#D9A05B', w: 3.2, close: true });
-      // Mast & sail
-      fr.line(-10, -10, -10, -210, { color: '#E2B887', w: 6, cap: 'round' });
-      fr.poly([[-6, -195], [140, -110], [-6, -42]], {
-        fill: PAL.cardHi, color: mix(PAL.ice, PAL.gold, upgradeK), w: 2.5, close: true,
+    /* B03: Title Card */
+    const w3 = span('B03', 'B03', 0.23, 0.25);
+    if (t >= w3.a && t <= w3.b) {
+      const lt = Math.max(0, t - w3.a);
+      if (lt < 0.45) fr.flash(0.22 * (1 - lt / 0.45), PAL.ice);
+      K.titleNight(fr, lt, {
+        badge: L.titleBadge,
+        zh: L.titleMain,
+        size: L.titleSize,
+        track: L.titleTrack,
+        sub: L.titleSub,
+        en: L.titleCite,
+        cy: 430,
+        lineY: 564,
+        a: fade(t, w3.a, w3.b, 0.3, 0.4),
       });
+    }
+  }
 
-      // Redundant flashy vanity deck ornaments (jettisoned as upgradeK -> 1)
-      const ornA = clamp(1 - upgradeK * 1.4);
-      if (ornA > 0.02) {
-        const floatY = -upgradeK * 110;
-        fr.g({ at: [-105, -36 + floatY], a: ornA }, () => {
-          fr.circle(0, 0, 26, { fill: PAL.rose, fa: 0.35, color: PAL.rose, w: 2.5 });
-          fr.line(-14, -14, 14, 14, { color: PAL.rose, w: 3 });
-        });
-        fr.g({ at: [75, -32 + floatY], a: ornA }, () => {
-          fr.rect(-24, -24, 48, 48, { r: 8, fill: PAL.rose, fa: 0.3, color: PAL.rose, w: 2.5 });
-        });
-      }
+  /* ---------- Act II: Cognitive Shift, Density Math & Metaphor 1 (B04 - B07) ---------- */
+  function drawActTwoLogic(fr, t) {
+    /* B04: Myth vs Reality */
+    const w4 = span('B04', 'B04');
+    if (t >= w4.a && t <= w4.b) {
+      const ka = fade(t, w4.a, w4.b, 0.4, 0.4);
+      const rev = E.out3(seg(t, w4.sa + 0.4, w4.sa + 1.8));
+      fr.g({ a: ka }, () => {
+        fr.text(L.mythHeader, W / 2, 172, { font: fHead, size: 32, color: PAL.gold });
 
-      // Forged Golden Skill Shield on Bow (grows as upgradeK -> 1)
-      if (upgradeK > 0.15) {
-        const sk = ss(upgradeK, 0.15, 0.75);
-        fr.g({ at: [222, 22], s: sk }, () => {
-          fr.poly([
-            [-14, -46],
-            [42, -32],
-            [52, 8],
-            [18, 52],
-            [-14, 34],
-          ], { fill: PAL.gold, fa: 0.32, color: PAL.gold, w: 3.5, close: true, glow: 20, glowColor: PAL.gold });
-        });
-      }
+        /* Left Card: Myth */
+        fr.rect(200, 245, 710, 520, { r: 22, fill: PAL.card, color: PAL.rose, w: 2.2, a: 0.9 });
+        fr.text(L.mythTitle, 555, 305, { font: fMono, size: 22, track: 2, color: PAL.rose });
+        drawCross(fr, 555, 435, 62, PAL.rose, rev);
+        fr.text(L.mythBody, 555, 560, { font: fHead, size: 34, color: PAL.ink });
+        fr.text(L.mythSub, 555, 632, { font: fBody, size: 24, color: PAL.mute });
 
-      // Twin Efficiency Oars rowing rhythmically with beat
-      if (upgradeK > 0.25) {
-        const ok = ss(upgradeK, 0.25, 0.85);
-        const rowAng = Math.sin((t * Math.PI * 2) / BAR) * 0.38;
-        for (const ox of [-90, 20]) {
-          fr.g({ at: [ox, 48], rot: rowAng, a: ok }, () => {
-            fr.line(0, 0, -28, 86, { color: PAL.ice, w: 5, cap: 'round', glow: 8, glowColor: PAL.ice });
-            fr.ellipse(-32, 92, 10, 22, { fill: PAL.ice, fa: 0.85 });
+        /* Right Card: Reality */
+        fr.rect(1010, 245, 710, 520, { r: 22, fill: PAL.cardHi, color: PAL.emerald, w: 2.6, glow: 14, glowColor: PAL.emerald });
+        fr.text(L.realTitle, 1365, 305, { font: fMono, size: 22, track: 2, color: PAL.emerald });
+        drawCheck(fr, 1365, 435, 62, PAL.emerald, rev);
+        fr.text(L.realBody, 1365, 560, { font: fHead, size: 34, color: PAL.gold });
+        fr.text(L.realSub, 1365, 632, { font: fBody, size: 24, color: PAL.sub });
+      });
+    }
+
+    /* B05: Expansion vs Contraction Switch + Gold Bricks */
+    const w5 = span('B05', 'B05');
+    if (t >= w5.a && t <= w5.b) {
+      const ka = fade(t, w5.a, w5.b, 0.4, 0.4);
+      const sw = E.io3(seg(t, w5.sa + 0.5, w5.sa + 2.2));
+      fr.g({ a: ka }, () => {
+        fr.text(L.swHeader, W / 2, 168, { font: fHead, size: 32, color: PAL.ink });
+
+        /* Mode Toggle Track */
+        fr.rect(520, 212, 880, 62, { r: 31, fill: '#0A1222', color: PAL.border, w: 2 });
+        fr.rect(lerp(528, 964, sw), 219, 430, 48, {
+          r: 24, fill: mix(PAL.rose, PAL.gold, sw), fa: 0.25, color: mix(PAL.rose, PAL.gold, sw), w: 2,
+        });
+        fr.text(L.swLeft, 742, 243, { font: fMono, size: 20, color: sw < 0.5 ? PAL.rose : PAL.dim });
+        fr.text(L.swRight, 1178, 243, { font: fMono, size: 20, color: sw >= 0.5 ? PAL.gold : PAL.dim });
+
+        /* Left: Popping Vanity Bubbles */
+        fr.rect(180, 310, 720, 470, { r: 20, fill: PAL.card, color: PAL.rose, w: 1.6, a: 0.65 });
+        L.swBubbles.forEach((bTxt, i) => {
+          const bx = 360 + (i % 2) * 360;
+          const by = 430 + Math.floor(i / 2) * 190 - sw * 35;
+          const pop = clamp(1 - seg(sw, i * 0.18, i * 0.18 + 0.35));
+          if (pop > 0.05) {
+            fr.circle(bx, by, 72 * (1 + (1 - pop) * 0.2), {
+              fill: '#1E1020', fa: 0.4 * pop, color: PAL.rose, w: 2, a: pop,
+            });
+            fr.text(bTxt, bx, by, { font: fBody, size: 24, color: PAL.rose, a: pop });
+          } else {
+            fr.text('×', bx, by, { font: fMono, size: 34, color: PAL.dim, a: 0.45 });
+          }
+        });
+
+        /* Right: Solid Gold Certainty Bricks */
+        fr.rect(1020, 310, 720, 470, { r: 20, fill: PAL.cardHi, color: PAL.gold, w: 2.5, glow: 14 * sw, glowColor: PAL.gold });
+        fr.text(L.swPunch, 1380, 365, { font: fHead, size: 28, color: PAL.gold });
+        L.swBricks.forEach((br, i) => {
+          const k = E.outBack(seg(sw, 0.15 + i * 0.18, 0.55 + i * 0.18));
+          const by = lerp(740, 675 - i * 108, clamp(k));
+          fr.g({ a: clamp(k) }, () => {
+            fr.rect(1110, by - 38, 540, 82, {
+              r: 14, fill: '#1C160C', color: PAL.gold, w: 2.4, glow: 10, glowColor: PAL.gold,
+            });
+            fr.text(br, 1380, by + 3, { font: fHead, size: 30, color: PAL.ink });
           });
+        });
+      });
+    }
+
+    /* B06: Live Formula — Certainty Value Density (MODEL) */
+    const w6 = span('B06', 'B06');
+    if (t >= w6.a && t <= w6.b) {
+      const ka = fade(t, w6.a, w6.b, 0.4, 0.4);
+      const calcK = E.out3(seg(t, w6.sa + 0.5, w6.sa + 2.4));
+      fr.g({ a: ka }, () => {
+        fr.text(L.densHeader, W / 2, 166, { font: fHead, size: 32, color: PAL.ink });
+        fr.rect(240, 212, 1440, 62, { r: 14, fill: '#0A1222', color: PAL.ice, w: 2 });
+        fr.text(L.densFormula, W / 2, 243, { font: fMono, size: 23, color: PAL.ice });
+
+        /* Tilted Balance Beam */
+        const tilt = lerp(0, 0.16, calcK);
+        fr.g({ at: [W / 2, 575], rot: tilt }, () => {
+          fr.line(-440, 0, 440, 0, { color: PAL.gold, w: 5 });
+        });
+        fr.poly([[W / 2, 575], [W / 2 - 28, 635], [W / 2 + 28, 635]], { fill: PAL.border, color: PAL.gold, w: 2, close: true });
+
+        /* Left: Luxury Watch */
+        fr.g({ at: [480, 520 - tilt * 180] }, () => {
+          fr.rect(-290, -195, 580, 400, { r: 22, fill: PAL.card, color: PAL.rose, w: 2 });
+          drawWatch(fr, -185, -75, 0.9, 0.95);
+          fr.text(L.densWatchName, 60, -90, { font: fHead, size: 26, color: PAL.sub });
+          fr.text(L.densWatchCalc, 60, -40, { font: fMono, size: 24, color: PAL.mute });
+          fr.text(L.densWatchVal, 0, 58, { font: fNum, size: 84, color: PAL.rose, a: clamp(calcK * 1.4) });
+          fr.rect(-230, 128, 460, 50, { r: 12, fill: '#1F0F19', color: PAL.rose, w: 1.5 });
+          fr.text(L.densWatchTag, 0, 153, { font: fBody, size: 22, color: PAL.rose });
+        });
+
+        /* Right: Affordable Lipstick */
+        fr.g({ at: [1440, 520 + tilt * 180] }, () => {
+          fr.rect(-290, -195, 580, 400, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.8, glow: 16 * calcK, glowColor: PAL.gold });
+          drawLipstick(fr, -195, -70, 1.05, 1, PAL.rose);
+          fr.text(L.densLipName, 55, -90, { font: fHead, size: 26, color: PAL.gold });
+          fr.text(L.densLipCalc, 55, -40, { font: fMono, size: 24, color: PAL.sub });
+          fr.text(L.densLipVal, 0, 58, { font: fNum, size: 90, color: PAL.gold, a: clamp(calcK * 1.4), glow: 12, glowColor: PAL.gold });
+          fr.rect(-230, 128, 460, 50, { r: 12, fill: '#1E180B', color: PAL.gold, w: 1.8 });
+          fr.text(L.densLipTag, 0, 153, { font: fHead, size: 23, color: PAL.gold });
+        });
+      });
+    }
+
+    /* B07: Metaphor 1 — Rerouting Water Channels */
+    const w7 = span('B07', 'B07');
+    if (t >= w7.a && t <= w7.b) {
+      const ka = fade(t, w7.a, w7.b, 0.4, 0.45);
+      const flowK = E.out3(seg(t, w7.sa + 0.3, w7.sa + 2.6));
+      fr.g({ a: ka }, () => {
+        fr.text(L.chanHeader, W / 2, 162, { font: fHead, size: 32, color: PAL.gold });
+
+        /* Top Vanity Fountain (Shut Off) */
+        fr.rect(650, 210, 620, 108, { r: 18, fill: '#0C1426', color: PAL.ice, w: 2, a: 0.65 });
+        fr.text(L.chanFountain, W / 2, 248, { font: fHead, size: 26, color: PAL.mute });
+        drawPadlock(fr, W / 2, 294, 0.72, 1, PAL.rose);
+
+        /* Central Sluice Gate */
+        fr.rect(860, 365, 200, 64, { r: 14, fill: '#1A160B', color: PAL.gold, w: 2.4 });
+        fr.text('SLUICE GATE', W / 2, 397, { font: fMono, size: 20, color: PAL.gold });
+
+        /* Three Curved Aqueduct Channels */
+        const pools = [
+          { x: 400, col: PAL.emerald, lvl: 0.88 },
+          { x: 960, col: PAL.gold,    lvl: 0.92 },
+          { x: 1520, col: PAL.ice,    lvl: 0.84 },
+        ];
+        pools.forEach((p, idx) => {
+          const p0 = [W / 2, 429];
+          const c1 = [W / 2, 515];
+          const c2 = [p.x, 495];
+          const p3 = [p.x, 585];
+          drawBezier(fr, p0, c1, c2, p3, { color: p.col, w: 12, a: 0.25 });
+          drawBezier(fr, p0, c1, c2, p3, { color: p.col, w: 5, k: flowK, glow: 10, glowColor: p.col });
+
+          /* Flowing water droplets */
+          for (let j = 0; j < 6; j++) {
+            const u = ((t * 0.55 + j * 0.16 + idx * 0.11) % 1) * flowK;
+            const pt = bezierPt(p0, c1, c2, p3, u);
+            fr.circle(pt[0], pt[1], 7, { fill: PAL.gold, glow: 8, glowColor: p.col });
+          }
+
+          /* Reservoir Pool */
+          const px = p.x - 230, py = 590, pw = 460, ph = 205;
+          fr.rect(px, py, pw, ph, { r: 20, fill: PAL.card, color: p.col, w: 2.4 });
+          const fillH = (ph - 20) * p.lvl * flowK;
+          if (fillH > 4) {
+            fr.rect(px + 8, py + ph - 8 - fillH, pw - 16, fillH, { r: 14, fill: p.col, fa: 0.18 });
+          }
+          fr.text(L.chanNames[idx], p.x, py + 74, { font: fHead, size: 30, color: p.col });
+          fr.text(L.chanSubs[idx], p.x, py + 132, { font: fBody, size: 23, color: PAL.ink });
+        });
+      });
+    }
+  }
+
+  /* ---------- Act III: Century of Historical Proof (B08 - B11) ---------- */
+  function drawActThreeHistory(fr, t) {
+    /* B08 & B09: 1930s U.S. Great Depression (Cinemas + Monopoly) */
+    const w8 = span('B08', 'B09');
+    if (t >= w8.a && t <= w8.b) {
+      const ka = fade(t, w8.a, w8.b, 0.4, 0.4);
+      const b09At = bt('B09').a;
+      const monoK = E.out3(seg(t, b09At, b09At + 1.5));
+      const cntK = E.out3(seg(t, w8.sa + 0.3, w8.sa + 2.2));
+      fr.g({ a: ka }, () => {
+        fr.text(L.depHeader, W / 2, 168, { font: fHead, size: 32, color: PAL.gold });
+
+        /* Left: 1930s Vintage Cinema Marquee */
+        fr.rect(180, 235, 730, 560, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.5 });
+        fr.rect(235, 275, 620, 95, { r: 14, fill: '#22180A', color: PAL.gold, w: 2.2 });
+        /* Chasing marquee bulbs */
+        for (let i = 0; i < 18; i++) {
+          const bx = 252 + i * 34;
+          const lit = ((Math.floor(t * 6) + i) % 3) === 0;
+          fr.circle(bx, 282, 4.5, { fill: lit ? PAL.gold : '#475569' });
+          fr.circle(bx, 363, 4.5, { fill: lit ? PAL.gold : '#475569' });
         }
-      }
-    });
+        fr.text(L.depCineTitle, 545, 323, { font: fHead, size: 28, color: PAL.gold });
+
+        /* Cinema Queue Silhouettes */
+        for (let i = 0; i < 8; i++) {
+          const qx = 290 + i * 62;
+          const qy = 450 + Math.sin(t * 2 + i) * 3;
+          fr.circle(qx, qy - 16, 12, { fill: PAL.ice, a: 0.78 });
+          fr.rect(qx - 13, qy, 26, 34, { r: 8, fill: PAL.ice, a: 0.58 });
+        }
+        fr.text(L.depCineBig, 545, 575, { font: fNum, size: 94, color: PAL.gold, a: clamp(cntK * 1.4), glow: 14, glowColor: PAL.gold });
+        fr.text(L.depCineUnit, 545, 650, { font: fMono, size: 21, color: PAL.sub });
+        fr.text(L.depCineNote, 545, 718, { font: fBody, size: 24, color: PAL.ice });
+
+        /* Right: 1935 Monopoly Board */
+        const rAlpha = clamp(0.32 + 0.68 * monoK);
+        fr.g({ a: rAlpha }, () => {
+          fr.rect(1010, 235, 730, 560, { r: 22, fill: PAL.card, color: PAL.emerald, w: 2.5 });
+          fr.text(L.depMonoTitle, 1375, 295, { font: fHead, size: 28, color: PAL.emerald });
+
+          /* Stylized Monopoly Square Board */
+          fr.g({ at: [1375, 430], rot: 0.04 * Math.sin(t * 1.5) }, () => {
+            fr.rect(-130, -85, 260, 170, { r: 10, fill: '#0F221C', color: PAL.emerald, w: 2.5 });
+            fr.rect(-92, -52, 184, 104, { r: 6, fill: '#081312', color: PAL.gold, w: 1.5 });
+            fr.text('MONOPOLY', 0, 0, { font: fMono, size: 24, color: PAL.gold });
+            /* Tiny emerald houses along edge */
+            for (let h = 0; h < 4; h++) {
+              const hx = -80 + h * 52;
+              fr.rect(hx - 10, -76, 20, 14, { r: 2, fill: PAL.emerald });
+            }
+          });
+          fr.text(L.depMonoBig, 1375, 575, { font: fNum, size: 94, color: PAL.emerald, glow: 12, glowColor: PAL.emerald });
+          fr.text(L.depMonoUnit, 1375, 650, { font: fMono, size: 21, color: PAL.sub });
+          fr.text(L.depMonoNote, 1375, 718, { font: fBody, size: 24, color: PAL.gold });
+        });
+      });
+    }
+
+    /* B10: Japan's Lost 30 Years */
+    const w10 = span('B10', 'B10');
+    if (t >= w10.a && t <= w10.b) {
+      const ka = fade(t, w10.a, w10.b, 0.4, 0.4);
+      const ck = E.out3(seg(t, w10.sa + 0.3, w10.sa + 2.2));
+      fr.g({ a: ka }, () => {
+        fr.text(L.jpHeader, W / 2, 168, { font: fHead, size: 32, color: PAL.ink });
+
+        /* Left: Luxury Depato Decline */
+        fr.rect(180, 238, 730, 550, { r: 22, fill: PAL.card, color: PAL.rose, w: 2.2 });
+        fr.text(L.jpLeftTitle, 545, 298, { font: fHead, size: 30, color: PAL.rose });
+        fr.text(L.jpLeftTag, 545, 348, { font: fMono, size: 22, color: PAL.sub });
+        const depPts = [[260, 420], [380, 455], [500, 510], [620, 580], [740, 625], [840, 665]];
+        fr.poly(depPts, { color: PAL.rose, w: 6, k: ck, glow: 10, glowColor: PAL.rose });
+        fr.text('¥10T', 265, 392, { font: fNum, size: 36, color: PAL.gold });
+        fr.text(L.jpLeftNote, 545, 732, { font: fBody, size: 24, color: PAL.mute });
+
+        /* Right: Uniqlo & Daiso Surge */
+        fr.rect(1010, 238, 730, 550, { r: 22, fill: PAL.cardHi, color: PAL.emerald, w: 2.6, glow: 12, glowColor: PAL.emerald });
+        fr.text(L.jpRightTitle, 1375, 298, { font: fHead, size: 30, color: PAL.emerald });
+        fr.text(L.jpRightTag, 1375, 348, { font: fMono, size: 22, color: PAL.gold });
+        const valPts = [[1090, 660], [1210, 610], [1330, 535], [1450, 470], [1570, 415], [1660, 385]];
+        fr.poly(valPts, { color: PAL.emerald, w: 6, k: ck, glow: 12, glowColor: PAL.emerald });
+        fr.circle(1610, 460, 42, { fill: '#1C160B', color: PAL.gold, w: 2.5 });
+        fr.text('¥100', 1610, 462, { font: fNum, size: 30, color: PAL.gold });
+        fr.text(L.jpRightNote, 1375, 732, { font: fBody, size: 24, color: PAL.ink });
+      });
+    }
+
+    /* B11: 2001 Lipstick Index (+11%) & Hill et al. (2012) JPSP */
+    const w11 = span('B11', 'B11');
+    if (t >= w11.a && t <= w11.b) {
+      const ka = fade(t, w11.a, w11.b, 0.4, 0.4);
+      const bk = E.out3(seg(t, w11.sa + 0.3, w11.sa + 2.0));
+      fr.g({ a: ka }, () => {
+        fr.text(L.lipHeader, W / 2, 168, { font: fHead, size: 32, color: PAL.gold });
+
+        /* Left: Lauder 2001 +11% */
+        fr.rect(180, 238, 680, 550, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.5 });
+        fr.text(L.lipLeftTitle, 520, 298, { font: fHead, size: 30, color: PAL.gold });
+        drawLipstick(fr, 345, 505, 1.85, 1, PAL.rose);
+        fr.text('+11%', 590, 470, { font: fNum, size: 112, color: PAL.gold, a: bk, glow: 16, glowColor: PAL.gold });
+        fr.text(L.lipLeftSub, 590, 556, { font: fHead, size: 24, color: PAL.ink });
+        fr.text(L.lipLeftNote, 520, 725, { font: fBody, size: 22, color: PAL.sub });
+
+        /* Right: Hill et al. (2012) JPSP */
+        fr.rect(920, 238, 820, 550, { r: 22, fill: PAL.card, color: PAL.ice, w: 2.4 });
+        fr.text(L.lipRightTitle, 1330, 298, { font: fHead, size: 30, color: PAL.ice });
+
+        /* Two Horizontal / Vertical Directional Comparison Bars */
+        fr.rect(1010, 380, 640, 120, { r: 16, fill: '#18101C', color: PAL.rose, w: 2 });
+        fr.text(L.lipRightBarA, 1050, 440, { font: fHead, size: 26, color: PAL.sub, align: 'l' });
+        fr.text(L.lipRightBarAVal, 1615, 440, { font: fHead, size: 30, color: PAL.rose, align: 'r', a: bk });
+
+        fr.rect(1010, 535, 640, 120, { r: 16, fill: '#1B160C', color: PAL.gold, w: 2.5, glow: 12 * bk, glowColor: PAL.gold });
+        fr.text(L.lipRightBarB, 1050, 595, { font: fHead, size: 26, color: PAL.gold, align: 'l' });
+        fr.text(L.lipRightBarBVal, 1615, 595, { font: fHead, size: 30, color: PAL.gold, align: 'r', a: bk });
+
+        fr.text(L.lipRightNote, 1330, 725, { font: fBody, size: 22, color: PAL.ice });
+      });
+    }
   }
 
-  /* ---------- Act I: Hook (Bars 0 - 8.5) ---------- */
-  function drawActOneHook(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      drawBlizzard(fr, t, 0.85, a);
+  /* ---------- Act IV: Blizzard Lighthouses & 3 Counter-Cyclical Tracks (B12 - B17) ---------- */
+  function drawActFourTracks(fr, t) {
+    /* B12: Metaphor 3 — Three Warm Lighthouses in a Blizzard */
+    const w12 = span('B12', 'B12');
+    if (t >= w12.a && t <= w12.b) {
+      const ka = fade(t, w12.a, w12.b, 0.4, 0.4);
+      const litK = E.out3(seg(t, w12.sa + 0.5, w12.sa + 2.2));
+      fr.g({ a: ka }, () => {
+        /* Deterministic blizzard snow streaks */
+        for (let i = 0; i < 42; i++) {
+          const sx = ((hash(i * 3.1) * 2200 - t * (320 + hash(i) * 180)) % 2100 + 2100) % 2100 - 90;
+          const sy = ((hash(i * 7.3) * 1100 + t * (210 + hash(i + 5) * 120)) % 1000) + 60;
+          fr.line(sx, sy, sx - 28, sy + 18, { color: PAL.ice, w: 1.8, a: 0.28 });
+        }
+        fr.text(L.lhHeader, W / 2, 164, { font: fHead, size: 32, color: PAL.gold });
 
-      // Beat 1 (0 - 4.3): Macro Freeze Thermometer + Alarm + Golden River
-      const b1 = fade(t, 0, bT(4.5), 0.35, 0.35);
-      if (b1 > 0.01) {
-        fr.g({ a: b1 }, () => {
-          // Thermometer on left
-          const dropK = E.out3(seg(t, 0.3, bT(3.0)));
-          const tempVal = Math.round(lerp(18, -8, dropK));
-          fr.rect(170, 250, 420, 480, { r: 22, fill: PAL.card, color: PAL.ice, w: 2.2 });
-          fr.text(L.hookThermo, 380, 298, { font: fMono, size: 22, color: PAL.ice });
-          // Tube
-          fr.rect(250, 355, 44, 290, { r: 22, fill: '#0A1628', color: PAL.border, w: 2 });
-          const fillH = lerp(220, 72, dropK);
-          fr.rect(258, 635 - fillH, 28, fillH, { r: 14, fill: mix(PAL.gold, PAL.ice, dropK), glow: 12, glowColor: PAL.ice });
-          fr.circle(272, 650, 34, { fill: PAL.ice, glow: 16, glowColor: PAL.ice });
-          fr.text(`${tempVal}°C`, 430, 480, { font: 'latinm', size: 84, color: PAL.ice, glow: 14, glowColor: PAL.ice });
-          // Panic headline card
-          const pPop = E.outBack(seg(t, bT(1.3), bT(2.1)));
-          fr.g({ at: [400, 610], s: pPop, a: ss(t, bT(1.3), bT(1.9)) }, () => {
-            fr.rect(-190, -40, 380, 80, { r: 14, fill: '#2A101B', color: PAL.rose, w: 2.4 });
-            fr.text(L.hookAlarm, 0, 0, { font: fHead, size: 26, color: PAL.rose });
-          });
-
-          // Right panel: Golden money river hitting frost gate (money pools, never vanishes)
-          fr.rect(650, 250, 1100, 480, { r: 22, fill: PAL.card, color: PAL.gold, w: 2 });
-          drawStreamParticles(fr, 710, 490, 1340, 490, 920, 430, 1140, 540, t, 28, PAL.gold, 0.9);
-          // Frost Gate barrier
-          const gateK = ss(t, bT(1.5), bT(2.8));
-          fr.rect(1340, 315, 24, 340 * gateK, { r: 8, fill: PAL.ice, color: '#BAE6FD', w: 2, glow: 18, glowColor: PAL.ice });
-          fr.text(L.hookGate, 1545, 490, { font: fHead, size: 26, color: PAL.ice, a: gateK });
+        /* Left: Hollow Neon Tower flickering out */
+        const flicker = t < w12.sa + 1.4 ? (Math.sin(t * 28) > 0 ? 0.85 : 0.15) : 0.12;
+        fr.poly([[320, 740], [342, 320], [378, 320], [400, 740]], {
+          fill: '#0A0D18', color: PAL.rose, w: 2.2, a: flicker, close: true,
         });
-      }
+        fr.text(L.lhBad, 360, 275, { font: fHead, size: 26, color: PAL.rose, a: Math.max(0.35, flicker) });
+        fr.text(L.lhBadSub, 360, 782, { font: fBody, size: 22, color: PAL.dim });
 
-      // Beat 2 (4.3 - 8.5): Money Migrates Preview (Rerouting into 3 hidden corners)
-      if (t >= bT(4.1)) {
-        const b2 = fade(t, bT(4.1), bT(8.5), 0.35, 0.25);
-        const splitK = ss(t, bT(4.5), bT(7.2));
-        fr.g({ a: b2 }, () => {
-          drawStageHeader(fr, L.hookGate, PAL.gold);
-          // Left: extinguished crystal fountain
-          drawCrystalFountain(fr, 440, 370, splitK, 1);
-          fr.text(L.hookFountain, 440, 505, { font: fHead, size: 26, color: PAL.mute });
-          // Three glowing channels splitting rightwards
-          const corners = [
-            { y: 290, label: L.hookCorner1, col: PAL.emerald },
-            { y: 485, label: L.hookCorner2, col: PAL.rose },
-            { y: 680, label: L.hookCorner3, col: PAL.ice },
-          ];
-          corners.forEach((c, idx) => {
-            fr.poly([
-              [620, 485],
-              [920, 485],
-              [1220, c.y],
-              [1420, c.y],
-            ], { color: c.col, w: 5, a: 0.35 + 0.5 * splitK, k: splitK });
-            drawStreamParticles(fr, 620, 485, 1420, c.y, 900, 485, 1080, c.y, t + idx * 0.4, 14, PAL.gold, splitK);
-            fr.rect(1430, c.y - 44, 310, 88, { r: 16, fill: PAL.cardHi, color: c.col, w: 2.4, a: ss(splitK, 0.3 + idx * 0.12, 0.8 + idx * 0.08), glow: 16, glowColor: c.col });
-            fr.text(c.label, 1585, c.y, { font: fHead, size: 30, color: c.col, a: ss(splitK, 0.3 + idx * 0.12, 0.8 + idx * 0.08) });
+        /* Right: 3 Warm Sturdy Lighthouses */
+        const houses = [
+          { x: 760,  col: PAL.emerald },
+          { x: 1180, col: PAL.gold },
+          { x: 1600, col: PAL.ice },
+        ];
+        houses.forEach((lh, idx) => {
+          const lk = clamp((litK - idx * 0.14) / 0.65);
+          /* Sweeping lighthouse beam */
+          if (lk > 0.1) {
+            const ang = Math.sin(t * 1.4 + idx * 1.1) * 0.32;
+            fr.g({ at: [lh.x, 385], rot: ang, a: 0.28 * lk, add: true }, () => {
+              fr.poly([[0, 0], [320, -110], [320, 110]], { fill: lh.col, close: true });
+              fr.poly([[0, 0], [-320, -110], [-320, 110]], { fill: lh.col, close: true });
+            });
+          }
+          fr.poly([[lh.x - 62, 740], [lh.x - 36, 420], [lh.x + 36, 420], [lh.x + 62, 740]], {
+            fill: PAL.cardHi, color: lh.col, w: 2.8, close: true,
+          });
+          fr.circle(lh.x, 385, 34, { fill: mix(lh.col, '#FFFFFF', 0.25), color: lh.col, w: 3, glow: 24 * lk, glowColor: lh.col, a: 0.3 + 0.7 * lk });
+          fr.rect(lh.x - 130, 752, 260, 52, { r: 12, fill: PAL.card, color: lh.col, w: 2 });
+          fr.text(L.lhGood[idx], lh.x, 778, { font: fHead, size: 25, color: lh.col });
+        });
+      });
+    }
+
+    /* B13: Track 1 — B2C Value Essentials */
+    const w13 = span('B13', 'B13');
+    if (t >= w13.a && t <= w13.b) {
+      const ka = fade(t, w13.a, w13.b, 0.4, 0.4);
+      fr.g({ a: ka }, () => {
+        fr.text(L.t1cHeader, W / 2, 168, { font: fHead, size: 32, color: PAL.emerald });
+        L.t1cCards.forEach((c, idx) => {
+          const cx = 420 + idx * 540;
+          const k = E.outBack(seg(t, w13.sa + idx * 0.25, w13.sa + 0.95 + idx * 0.25));
+          const col = [PAL.emerald, PAL.gold, PAL.ice][idx];
+          fr.g({ at: [cx, 520], s: clamp(k, 0.7, 1.02), a: clamp(k) }, () => {
+            fr.rect(-235, -260, 470, 520, { r: 22, fill: PAL.cardHi, color: col, w: 2.5 });
+            fr.circle(0, -135, 58, { fill: '#0A1220', color: col, w: 2.5 });
+            if (idx === 0) {
+              fr.poly([[-24, -155], [16, -155], [28, -135], [16, -115], [-24, -115]], { color: col, w: 3, close: true });
+            } else if (idx === 1) {
+              fr.arc(0, -135, 28, 0.3, Math.PI * 1.15, { color: col, w: 4 });
+              fr.arc(0, -135, 28, Math.PI + 0.3, Math.PI * 2.15, { color: col, w: 4 });
+            } else {
+              fr.line(-22, -115, 22, -158, { color: col, w: 6 });
+              fr.circle(20, -156, 12, { fill: PAL.cardHi, color: col, w: 3 });
+            }
+            fr.text(c.title, 0, -25, { font: fHead, size: 28, color: PAL.ink });
+            fr.text(c.metric, 0, 68, { font: fNum, size: 68, color: col, glow: 10, glowColor: col });
+            fr.text(c.sub, 0, 165, { font: fBody, size: 22, color: PAL.sub });
           });
         });
-      }
-    });
-  }
+      });
+    }
 
-  /* ---------- Act II: Certainty Value & Rerouting Channels (Bars 14 - 36) ---------- */
-  function drawActTwoLogic(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 4 (14 - 20.5): Expansion vs. Contraction Toggle
-      if (t < bT(20.6)) {
-        const k = fade(t, bT(14.0), bT(20.6), 0.3, 0.25);
-        const sw = E.io3(seg(t, bT(15.2), bT(18.0)));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.shiftHeader, PAL.gold);
-          // Left card: Boom / Expansion (fading/popping)
-          fr.rect(140, 240, 740, 560, { r: 22, fill: PAL.card, color: mix(PAL.rose, PAL.dim, sw), w: 2.2, a: 1 - sw * 0.35 });
-          fr.text(L.shiftLeft, 510, 298, { font: fHead, size: 32, color: PAL.rose, a: 1 - sw * 0.45 });
-          L.shiftBubbles.forEach((b, i) => {
-            const bx = 300 + i * 210;
-            const by = 520 + Math.sin(t * 2 + i) * 16;
-            const popA = clamp(1 - ss(sw, 0.2 + i * 0.2, 0.55 + i * 0.2));
-            fr.circle(bx, by, 76, { fill: PAL.rose, fa: 0.12 * popA, color: PAL.rose, w: 2, a: popA });
-            fr.text(b, bx, by, { font: fBody, size: 24, color: PAL.sub, a: popA });
-          });
+    /* B14: Track 1 — B2B Cost-Cutting SaaS */
+    const w14 = span('B14', 'B14');
+    if (t >= w14.a && t <= w14.b) {
+      const ka = fade(t, w14.a, w14.b, 0.4, 0.4);
+      const ck = E.out3(seg(t, w14.sa + 0.4, w14.sa + 2.2));
+      fr.g({ a: ka }, () => {
+        fr.text(L.t1bHeader, W / 2, 168, { font: fHead, size: 32, color: PAL.ice });
 
-          // Right card: Downturn / Pragmatic Certainty (locking solid gold)
-          fr.rect(1040, 240, 740, 560, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.6, glow: 22 * sw, glowColor: PAL.gold });
-          fr.text(L.shiftRight, 1410, 298, { font: fHead, size: 32, color: PAL.gold });
-          L.shiftPillars.forEach((p, i) => {
-            const py = 405 + i * 124;
-            const pk = ss(sw, 0.15 + i * 0.18, 0.55 + i * 0.18);
-            const col = [PAL.emerald, PAL.rose, PAL.ice][i];
-            fr.rect(1130, py - 42, 560, 84, { r: 16, fill: PAL.bg, color: col, w: 2.5, a: 0.25 + 0.75 * pk, glow: 12 * pk, glowColor: col });
-            fr.text(p, 1410, py, { font: fHead, size: 30, color: PAL.ink, a: 0.25 + 0.75 * pk });
-          });
-
-          // Center Arrow
-          fr.line(895, 520, 1020, 520, { color: PAL.gold, w: 5, glow: 14, glowColor: PAL.gold });
-          fr.poly([[1000, 504], [1026, 520], [1000, 536]], { fill: PAL.gold });
+        /* Left Modules */
+        L.t1bMods.forEach((m, i) => {
+          const my = 330 + i * 210;
+          fr.rect(200, my, 520, 150, { r: 20, fill: PAL.cardHi, color: PAL.ice, w: 2.4 });
+          fr.text(m, 460, my + 75, { font: fHead, size: 30, color: PAL.ink });
+          fr.line(720, my + 75, 860, 510, { color: PAL.ice, w: 3.5, dash: [8, 8], dashOff: -t * 36 });
         });
-      }
 
-      // Beat 5 (20.5 - 28.0): Live Certainty Density Calculation + Balance Scale
-      if (t >= bT(20.4) && t < bT(28.1)) {
-        const k = fade(t, bT(20.4), bT(28.1), 0.25, 0.25);
-        const calcK = ss(t, bT(21.2), bT(25.8));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.densHeader, PAL.ice);
-          // Formula Banner
-          fr.rect(240, 206, 1440, 68, { r: 14, fill: PAL.cardHi, color: PAL.ice, w: 2 });
-          fr.text(L.densFormula, W / 2, 240, { font: fMono, size: 24, color: PAL.ice });
+        /* Right Cost Compression Meter */
+        fr.rect(860, 260, 860, 490, { r: 22, fill: PAL.card, color: PAL.emerald, w: 2.5 });
+        fr.text(L.t1bMeterTitle, 1290, 325, { font: fMono, size: 22, color: PAL.gold });
 
-          // Physical Balance Beam at Bottom + Two Calculation Cards
-          const tilt = E.outBack(seg(t, bT(23.5), bT(26.2))) * 0.14;
-          fr.g({ at: [W / 2, 745] }, () => {
-            fr.poly([[-36, 54], [36, 54], [0, 0]], { fill: PAL.cardHi, color: PAL.gold, w: 2.5, close: true });
-            fr.g({ rot: tilt }, () => {
-              fr.line(-440, 0, 440, 0, { color: PAL.gold, w: 6, cap: 'round', glow: 10, glowColor: PAL.gold });
-              fr.circle(-440, 0, 10, { fill: PAL.rose });
-              fr.circle(440, 0, 10, { fill: PAL.emerald });
+        /* Before 100% */
+        fr.text(L.t1bBefore, 920, 415, { font: fHead, size: 24, color: PAL.rose, align: 'l' });
+        fr.rect(920, 445, 740, 46, { r: 10, fill: PAL.rose, fa: 0.48, color: PAL.rose, w: 2 });
+
+        /* After 58% */
+        const barW = lerp(740, 740 * 0.58, ck);
+        fr.text(L.t1bAfter, 920, 550, { font: fHead, size: 26, color: PAL.emerald, align: 'l' });
+        fr.rect(920, 580, 740, 48, { r: 10, fill: '#0A1220', color: PAL.border, w: 1.5 });
+        fr.rect(920, 580, barW, 48, { r: 10, fill: PAL.emerald, glow: 12, glowColor: PAL.emerald });
+        fr.text(L.t1bFoot, 1290, 695, { font: fHead, size: 24, color: PAL.gold });
+      });
+    }
+
+    /* B15 & B16: Metaphor 2 — Pocket Pressure Valve on Pressure Cooker + Punchline 2 */
+    const w15 = span('B15', 'B16');
+    if (t >= w15.a && t <= w15.b) {
+      const ka = fade(t, w15.a, w15.b, 0.4, 0.4);
+      const b16At = bt('B16').a;
+      const inB16 = t >= b16At;
+      const ventK = E.out3(seg(t, w15.sa + 0.6, w15.sa + 2.8));
+      const bgAlpha = inB16 ? 0.25 : 1.0;
+
+      fr.g({ a: ka }, () => {
+        fr.g({ a: bgAlpha }, () => {
+          fr.text(L.cookHeader, W / 2, 162, { font: fHead, size: 32, color: PAL.gold });
+
+          /* Pressure Cooker Body */
+          const cx = 640, cy = 560;
+          const shake = (1 - ventK) * Math.sin(t * 42) * 3;
+          fr.g({ at: [cx + shake, cy] }, () => {
+            fr.rect(-200, -120, 400, 270, { r: 28, fill: '#12192B', color: mix(PAL.rose, PAL.emerald, ventK), w: 3.5 });
+            fr.rect(-215, -145, 430, 38, { r: 12, fill: '#1E293B', color: PAL.mute, w: 2 });
+            fr.text(L.cookTitle, 0, 88, { font: fHead, size: 26, color: PAL.ink });
+
+            /* Pressure Dial Gauge */
+            fr.circle(0, -18, 62, { fill: '#060A14', color: PAL.border, w: 2.5 });
+            fr.arc(0, -18, 48, Math.PI, Math.PI * 1.4, { color: PAL.emerald, w: 8 });
+            fr.arc(0, -18, 48, Math.PI * 1.4, Math.PI * 2, { color: PAL.rose, w: 8 });
+            const needleAng = lerp(0.55, -0.85, ventK);
+            fr.g({ at: [0, -18], rot: needleAng }, () => {
+              fr.line(0, 8, 0, -40, { color: PAL.gold, w: 4 });
+            });
+            fr.circle(0, -18, 7, { fill: PAL.gold });
+
+            /* Top Giant Luxury Safety Valve (PADLOCKED) */
+            fr.rect(-46, -210, 92, 65, { r: 10, fill: '#28111D', color: PAL.rose, w: 2.4 });
+            drawPadlock(fr, 0, -185, 0.85, 1, PAL.rose);
+            fr.text(L.cookLock, 0, -242, { font: fHead, size: 23, color: PAL.rose });
+
+            /* Coin-sized Mini Relief Valve on Right Shoulder */
+            fr.g({ at: [195, -145] }, () => {
+              fr.circle(0, 0, 32, { fill: '#1E180B', color: PAL.gold, w: 3, glow: 14 * ventK, glowColor: PAL.gold });
+              fr.g({ rot: ventK * 2.4 }, () => {
+                fr.line(-18, 0, 18, 0, { color: PAL.gold, w: 5 });
+                fr.line(0, -18, 0, 18, { color: PAL.gold, w: 5 });
+              });
+              fr.text(L.cookMini, 22, 52, { font: fHead, size: 22, color: PAL.gold, align: 'l' });
+
+              /* Venting White/Ice Steam Plume */
+              if (ventK > 0.15) {
+                for (let s = 0; s < 10; s++) {
+                  const su = ((t * 1.2 + s * 0.1) % 1);
+                  const sx = su * 48 + Math.sin(s * 3 + t * 5) * 14;
+                  const sy = -36 - su * 155;
+                  fr.circle(sx, sy, 10 + su * 22, { fill: PAL.ice, a: (1 - su) * 0.35 * ventK });
+                }
+              }
             });
           });
 
-          // Left Card: Luxury Watch / Big-Ticket
-          fr.rect(150, 320, 740, 330, { r: 22, fill: PAL.card, color: PAL.rose, w: 2.2 });
-          fr.text(L.densLeftTitle, 520, 376, { font: fHead, size: 30, color: PAL.sub });
-          fr.text(L.densLeftMath, 520, 455, { font: fMono, size: 32, color: PAL.mute, a: ss(calcK, 0.05, 0.35) });
-          fr.rect(230, 515, 580, 82, { r: 14, fill: '#26111B', color: PAL.rose, w: 2, a: ss(calcK, 0.35, 0.65) });
-          fr.text(L.densLeftRes, 520, 556, { font: fHead, size: 26, color: PAL.rose, a: ss(calcK, 0.35, 0.65) });
-
-          // Right Card: Affordable Lipstick / Pocket Joy
-          fr.rect(1030, 320, 740, 330, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.8, glow: 22 * calcK, glowColor: PAL.gold });
-          fr.text(L.densRightTitle, 1400, 376, { font: fHead, size: 30, color: PAL.gold });
-          fr.text(L.densRightMath, 1400, 455, { font: fMono, size: 32, color: PAL.ink, a: ss(calcK, 0.15, 0.45) });
-          fr.rect(1110, 515, 580, 82, { r: 14, fill: '#12291F', color: PAL.emerald, w: 2.4, a: ss(calcK, 0.45, 0.75), glow: 16, glowColor: PAL.emerald });
-          fr.text(L.densRightRes, 1400, 556, { font: fHead, size: 28, color: PAL.emerald, a: ss(calcK, 0.45, 0.75) });
-        });
-      }
-
-      // Beat 6 (28.0 - 36.0): Metaphor 1 Full Panorama (Rerouting Water Channels)
-      if (t >= bT(27.9)) {
-        const k = fade(t, bT(27.9), bT(36.0), 0.25, 0.25);
-        const flowK = ss(t, bT(28.2), bT(33.2));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.chanHeader, PAL.gold);
-          // Top-left crystal fountain gone dry
-          drawCrystalFountain(fr, 340, 340, 0.95, 1);
-          fr.text(L.chanSource, 340, 470, { font: fHead, size: 24, color: PAL.mute });
-
-          // Cold Sluice Gate in center-left
-          fr.rect(600, 310, 150, 360, { r: 18, fill: PAL.cardHi, color: PAL.ice, w: 2.4 });
-          fr.text(L.chanGate, 675, 490, { font: fHead, size: 24, color: PAL.ice });
-
-          // Golden incoming stream into gate
-          drawStreamParticles(fr, 140, 580, 600, 490, 310, 580, 450, 490, t, 22, PAL.gold, 0.9);
-
-          // Three illuminated channels & rising reservoirs on the right
-          const ys = [295, 490, 685];
-          const cols = [PAL.emerald, PAL.rose, PAL.ice];
-          L.chanList.forEach((ch, i) => {
-            const cy = ys[i], col = cols[i];
-            const ck = ss(flowK, i * 0.14, 0.55 + i * 0.14);
-            fr.poly([
-              [750, 490],
-              [930, 490],
-              [1070, cy],
-              [1200, cy],
-            ], { color: col, w: 6, a: 0.45 + 0.5 * ck, k: ck, glow: 12, glowColor: col });
-            drawStreamParticles(fr, 750, 490, 1200, cy, 940, 490, 1020, cy, t + i * 0.35, 16, PAL.gold, ck);
-
-            // Reservoir card with filling water bar
-            fr.rect(1210, cy - 66, 560, 132, { r: 18, fill: PAL.cardHi, color: col, w: 2.4, glow: 14 * ck, glowColor: col });
-            fr.rect(1224, cy + 32, 532 * ck, 16, { r: 8, fill: col, glow: 10, glowColor: col });
-            fr.text(ch.title, 1246, cy - 26, { font: fHead, size: 28, color: col, align: 'l' });
-            fr.text(ch.sub, 1246, cy + 10, { font: fBody, size: 22, color: PAL.sub, align: 'l' });
+          /* Right Panel: 4 Pocket Emotional Relief Categories */
+          L.cookItems.forEach((item, idx) => {
+            const iy = 265 + idx * 130;
+            const ik = E.out3(seg(t, w15.sa + 0.3 + idx * 0.25, w15.sa + 0.9 + idx * 0.25));
+            fr.rect(1120, iy, 620, 102, { r: 18, fill: PAL.cardHi, color: PAL.gold, w: 2, a: ik });
+            fr.circle(1176, iy + 51, 20, { fill: '#221B0D', color: PAL.gold, w: 2, a: ik });
+            fr.text(String(idx + 1), 1176, iy + 52, { font: fNum, size: 24, color: PAL.gold, a: ik });
+            fr.text(item, 1222, iy + 52, { font: fHead, size: 27, color: PAL.ink, align: 'l', a: ik });
           });
         });
-      }
-    });
-  }
 
-  /* ---------- Act III: Century of Historical Proof (Bars 36 - 60) ---------- */
-  function drawActThreeHistory(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 7 (36.0 - 44.0): 1930s US Great Depression
-      if (t < bT(44.1)) {
-        const k = fade(t, bT(36.0), bT(44.1), 0.25, 0.25);
-        const popK = ss(t, bT(36.4), bT(41.5));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.usHeader, PAL.gold);
-          // Left card: 1930s Cinema Marquee
-          fr.rect(150, 235, 780, 570, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.5 });
-          // Glowing marquee sign
-          fr.rect(220, 275, 640, 96, { r: 14, fill: '#2B1F0E', color: PAL.gold, w: 3, glow: 18, glowColor: PAL.gold });
-          for (let b = 0; b < 12; b++) {
-            const bx = 248 + b * 53;
-            const blink = 0.5 + 0.5 * Math.sin(t * 8 + b);
-            fr.circle(bx, 286, 5, { fill: PAL.gold, fa: blink });
-            fr.circle(bx, 360, 5, { fill: PAL.gold, fa: blink });
-          }
-          fr.text(L.usCinemaTag, 540, 323, { font: fMono, size: 24, color: PAL.gold });
-          // Big attendance stat
-          fr.text(L.usCinemaStat, 540, 505, { font: fHead, size: 78, color: PAL.ink, glow: 16, glowColor: PAL.gold, a: ss(popK, 0.1, 0.5) });
-          fr.text(L.usCinemaSub, 540, 595, { font: fBody, size: 24, color: PAL.sub });
-          // Little cinema ticket queue silhouettes
-          for (let p = 0; p < 9; p++) {
-            const px = 270 + p * 68;
-            const pk = ss(popK, p * 0.06, 0.3 + p * 0.06);
-            fr.circle(px, 685, 13, { fill: PAL.gold, fa: pk });
-            fr.rect(px - 12, 702, 24, 42, { r: 6, fill: PAL.gold, fa: 0.75 * pk });
-          }
-
-          // Right card: 1935 Monopoly Board
-          fr.rect(990, 235, 780, 570, { r: 22, fill: PAL.cardHi, color: PAL.emerald, w: 2.5 });
-          fr.text(L.usMonoTitle, 1380, 295, { font: fHead, size: 30, color: PAL.emerald });
-          // Stylized Monopoly board square with rotating dice/deeds
-          fr.g({ at: [1380, 480], rot: lerp(-0.18, 0.04, E.out3(popK)) }, () => {
-            fr.rect(-135, -135, 270, 270, { r: 14, fill: '#122620', color: PAL.emerald, w: 3 });
-            fr.rect(-95, -95, 190, 190, { r: 8, fill: PAL.bg, color: PAL.gold, w: 1.5 });
-            fr.text('MONOPOLY', 0, -10, { font: fMono, size: 28, color: PAL.gold });
-            fr.text('1935', 0, 26, { font: fMono, size: 24, color: PAL.emerald });
-          });
-          fr.text(L.usMonoStat, 1380, 680, { font: fHead, size: 54, color: PAL.gold, glow: 12, glowColor: PAL.gold });
-          fr.text(L.usMonoSub, 1380, 745, { font: fBody, size: 22, color: PAL.sub });
-        });
-      }
-
-      // Beat 8 (44.0 - 52.0): Japan's Lost Decades
-      if (t >= bT(43.9) && t < bT(52.1)) {
-        const k = fade(t, bT(43.9), bT(52.1), 0.25, 0.25);
-        const shiftK = ss(t, bT(44.5), bT(49.5));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.jpHeader, PAL.gold);
-          // Left: Depato Shrinking
-          fr.rect(150, 235, 760, 570, { r: 22, fill: PAL.card, color: PAL.rose, w: 2.2 });
-          fr.text(L.jpLeftTitle, 530, 292, { font: fHead, size: 30, color: PAL.rose });
-          // Declining department store bars
-          const depHeights = [290, 245, 200, 165, 130];
-          depHeights.forEach((h, i) => {
-            const bx = 260 + i * 118;
-            const curH = lerp(290, h, shiftK);
-            fr.rect(bx, 630 - curH, 76, curH, { r: 8, fill: mix(PAL.gold, PAL.rose, shiftK), fa: 0.78, color: PAL.rose, w: 1.8 });
-          });
-          fr.text(L.jpLeftVal, 530, 690, { font: fHead, size: 28, color: PAL.rose });
-          fr.text(L.jpLeftNote, 530, 742, { font: fBody, size: 22, color: PAL.mute });
-
-          // Right: Daiso & Uniqlo Stacking Up
-          fr.rect(1010, 235, 760, 570, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.6, glow: 18 * shiftK, glowColor: PAL.gold });
-          fr.text(L.jpRightTitle, 1390, 292, { font: fHead, size: 30, color: PAL.gold });
-          for (let row = 0; row < 5; row++) {
-            const rk = ss(shiftK, row * 0.12, 0.35 + row * 0.12);
-            const ry = 580 - row * 58;
-            fr.rect(1160, ry, 460, 46, { r: 10, fill: '#1D293D', color: PAL.gold, w: 2, a: rk, glow: 8 * rk, glowColor: PAL.gold });
-            fr.text(row % 2 === 0 ? '¥100 VALUE CRATE' : 'LIFEWEAR BASICS', 1390, ry + 23, { font: fMono, size: 20, color: PAL.gold, a: rk });
-          }
-          fr.text(L.jpRightVal, 1390, 690, { font: fHead, size: 28, color: PAL.emerald });
-          fr.text(L.jpRightNote, 1390, 742, { font: fBody, size: 22, color: PAL.sub });
-        });
-      }
-
-      // Beat 9 (52.0 - 60.0): Lauder 2001 (+11%) & Hill et al. (2012, JPSP)
-      if (t >= bT(51.9)) {
-        const k = fade(t, bT(51.9), bT(60.0), 0.25, 0.25);
-        const barK = ss(t, bT(52.8), bT(57.5));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.lipHeader, PAL.rose);
-          // Left: 2001 Leonard Lauder +11%
-          fr.rect(150, 235, 700, 570, { r: 22, fill: PAL.cardHi, color: PAL.rose, w: 2.5 });
-          fr.text(L.lipLeftTitle, 500, 292, { font: fMono, size: 22, color: PAL.gold });
-          drawLipstickIcon(fr, 340, 520, 1.55, 1);
-          fr.text(L.lipLeftStat, 580, 480, { font: 'latinm', size: 118, color: PAL.rose, glow: 22, glowColor: PAL.rose, a: ss(barK, 0.05, 0.5) });
-          fr.text(L.lipLeftSub, 500, 690, { font: fBody, size: 24, color: PAL.sub });
-
-          // Right: Hill et al. (2012) JPSP Experimental Comparison
-          fr.rect(910, 235, 860, 570, { r: 22, fill: PAL.cardHi, color: PAL.ice, w: 2.5 });
-          fr.text(L.lipRightTitle, 1340, 292, { font: fMono, size: 22, color: PAL.ice });
-
-          // Bar 1: Electronics drops under recession cue
-          fr.rect(980, 370, 720, 145, { r: 16, fill: PAL.bg, color: PAL.dim, w: 1.8 });
-          fr.text(L.lipBar1, 1020, 412, { font: fHead, size: 26, color: PAL.mute, align: 'l' });
-          fr.rect(1020, 446, lerp(480, 210, barK), 32, { r: 8, fill: PAL.dim });
-          fr.text(L.lipBar1Tag, 1660, 462, { font: fHead, size: 26, color: PAL.mute, align: 'r', a: ss(barK, 0.3, 0.7) });
-
-          // Bar 2: Affordable Beauty rises under recession cue
-          fr.rect(980, 560, 720, 165, { r: 16, fill: PAL.bg, color: PAL.rose, w: 2.4, glow: 16 * barK, glowColor: PAL.rose });
-          fr.text(L.lipBar2, 1020, 606, { font: fHead, size: 28, color: PAL.gold, align: 'l' });
-          fr.rect(1020, 646, lerp(210, 510, barK), 36, { r: 8, fill: PAL.rose, glow: 12, glowColor: PAL.rose });
-          fr.text(L.lipBar2Tag, 1660, 664, { font: fHead, size: 26, color: PAL.rose, align: 'r', a: ss(barK, 0.35, 0.75) });
-        });
-      }
-    });
-  }
-
-  /* ---------- Act IV: 3 Counter-Cyclical Tracks & Metaphors (Bars 60 - 92.5) ---------- */
-  function drawActFourTracks(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 10 (60.0 - 68.0): Metaphor 3 — 3 Warm Lighthouses in a Blizzard
-      if (t < bT(68.1)) {
-        const k = fade(t, bT(60.0), bT(68.1), 0.25, 0.25);
-        const litK = ss(t, bT(61.0), bT(65.5));
-        fr.g({ a: k }, () => {
-          drawBlizzard(fr, t, 1.3, k);
-          drawStageHeader(fr, L.lightHeader, PAL.gold);
-
-          // Left tall hollow neon vanity tower flickers out
-          const flicker = t < bT(62.5) ? (Math.sin(t * 24) > 0 ? 0.8 : 0.2) : 0.15;
-          fr.poly([[230, 710], [370, 710], [340, 270], [260, 270]], { fill: PAL.card, color: PAL.rose, w: 2, a: flicker });
-          fr.text(L.lightVanity, 300, 760, { font: fBody, size: 22, color: PAL.dim });
-
-          // Three stout warm lighthouses shining brightly
-          const lxs = [720, 1140, 1560];
-          const cols = [PAL.emerald, PAL.gold, PAL.ice];
-          L.lightTowers.forEach((lt, i) => {
-            const lk = ss(litK, i * 0.18, 0.55 + i * 0.18);
-            const ang = Math.sin(t * 1.4 + i * 2.1) * 0.22;
-            drawLighthouse(fr, lxs[i], 705, 118, 340, ang, lk, cols[i], lt.no, lt.name, 1);
-          });
-        });
-      }
-
-      // Beat 11 (68.0 - 76.0): Track 1 — Value & Cost-Cutting (B2C + B2B)
-      if (t >= bT(67.9) && t < bT(76.1)) {
-        const k = fade(t, bT(67.9), bT(76.1), 0.25, 0.25);
-        const dropK = ss(t, bT(68.2), bT(71.8));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.t1Header, PAL.emerald);
-          // Left: B2C
-          fr.rect(150, 235, 780, 575, { r: 22, fill: PAL.cardHi, color: PAL.emerald, w: 2.5 });
-          fr.text(L.t1LeftTitle, 540, 294, { font: fHead, size: 30, color: PAL.emerald });
-          L.t1LeftTags.forEach((tag, i) => {
-            const ty = 378 + i * 102;
-            const tk = ss(dropK, i * 0.12, 0.35 + i * 0.12);
-            fr.rect(220, ty - 34, 640, 74, { r: 14, fill: PAL.bg, color: PAL.emerald, w: 2, a: tk });
-            fr.text(tag, 540, ty + 3, { font: fHead, size: 26, color: PAL.ink, a: tk });
-          });
-
-          // Right: B2B Cost-Saving SaaS & Lean Meter
-          fr.rect(990, 235, 780, 575, { r: 22, fill: PAL.cardHi, color: PAL.ice, w: 2.5 });
-          fr.text(L.t1RightTitle, 1380, 294, { font: fHead, size: 30, color: PAL.ice });
-          L.t1RightTags.forEach((tag, i) => {
-            const ty = 378 + i * 102;
-            const tk = ss(dropK, 0.15 + i * 0.15, 0.45 + i * 0.15);
-            fr.rect(1060, ty - 34, 640, 74, { r: 14, fill: PAL.bg, color: PAL.ice, w: 2, a: tk });
-            fr.text(tag, 1380, ty + 3, { font: fHead, size: 26, color: PAL.ink, a: tk });
-          });
-
-          // Expense Bar Compressing from 100% -> 58%
-          fr.text(L.t1MeterLabel, 1380, 580, { font: fMono, size: 20, color: PAL.mute });
-          fr.rect(1070, 622, 620, 44, { r: 10, fill: '#1E293B' });
-          const curPct = lerp(1.0, 0.58, dropK);
-          const barCol = mix(PAL.rose, PAL.emerald, dropK);
-          fr.rect(1070, 622, 620 * curPct, 44, { r: 10, fill: barCol, glow: 14, glowColor: barCol });
-          fr.text(dropK < 0.5 ? L.t1MeterBefore : L.t1MeterAfter, 1380, 712, { font: fHead, size: 28, color: barCol });
-        });
-      }
-
-      // Beat 12 (76.0 - 84.5): Metaphor 2 / Track 2 — Pressure Cooker Mini Valve
-      if (t >= bT(75.9) && t < bT(84.6)) {
-        const k = fade(t, bT(75.9), bT(84.6), 0.25, 0.25);
-        const valveOpenK = ss(t, bT(78.2), bT(82.0));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.t2Header, PAL.rose);
-          // Central Pressure Cooker
-          drawPressureCooker(fr, 740, 560, 0.92, valveOpenK, t, 1);
-
-          // Left Callout: Giant Locked Luxury Valve
-          fr.rect(105, 265, 440, 150, { r: 18, fill: PAL.card, color: PAL.dim, w: 2 });
-          fr.text(L.t2BigValve, 325, 318, { font: fHead, size: 24, color: PAL.rose });
-          fr.text(L.t2BigTag, 325, 368, { font: fBody, size: 22, color: PAL.mute });
-          fr.line(545, 340, 675, 420, { color: PAL.dim, w: 2.5, dash: [8, 6] });
-
-          // Right Panel: Mini Relief Valve Unlocked + 4 Relief Categories + Gauge Status
-          fr.rect(1120, 250, 660, 535, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.6, glow: 18 * valveOpenK, glowColor: PAL.gold });
-          fr.text(L.t2MiniValve, 1450, 308, { font: fHead, size: 30, color: PAL.gold });
-          L.t2MiniItems.forEach((item, i) => {
-            const iy = 386 + i * 76;
-            const ik = ss(valveOpenK, i * 0.12, 0.4 + i * 0.12);
-            fr.rect(1180, iy - 28, 540, 58, { r: 12, fill: PAL.bg, color: PAL.gold, w: 2, a: 0.35 + 0.65 * ik });
-            fr.text(item, 1450, iy, { font: fHead, size: 26, color: PAL.ink, a: 0.35 + 0.65 * ik });
-          });
-
-          const statusCol = valveOpenK < 0.45 ? PAL.rose : PAL.emerald;
-          fr.rect(1180, 688, 540, 68, { r: 14, fill: PAL.bg, color: statusCol, w: 2.4 });
-          fr.text(valveOpenK < 0.45 ? L.t2GaugeHigh : L.t2GaugeLow, 1450, 722, { font: fHead, size: 26, color: statusCol });
-        });
-      }
-
-      // Beat 13 (84.5 - 92.5): Track 3 — Countercyclical Upskilling Seesaw
-      if (t >= bT(84.4)) {
-        const k = fade(t, bT(84.4), bT(92.5), 0.25, 0.25);
-        const liftK = E.out3(seg(t, bT(85.2), bT(89.5)));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.t3Header, PAL.ice);
-          fr.text(L.t3Cite, W / 2, 212, { font: fMono, size: 20, color: PAL.mute });
-
-          // Fulcrum Seesaw tilting down on left (lower opportunity cost), up on right (upskilling surge)
-          const tilt = lerp(0.05, -0.18, liftK);
-          fr.g({ at: [W / 2, 575] }, () => {
-            fr.poly([[-55, 110], [55, 110], [0, 0]], { fill: PAL.cardHi, color: PAL.ice, w: 3, close: true });
-            fr.g({ rot: tilt }, () => {
-              fr.line(-640, 0, 640, 0, { color: PAL.gold, w: 8, cap: 'round', glow: 12, glowColor: PAL.gold });
-              // Left weight box: Falling opportunity cost
-              fr.rect(-630, -145, 500, 128, { r: 16, fill: PAL.card, color: PAL.rose, w: 2.5 });
-              fr.text(L.t3Left, -380, -81, { font: fHead, size: 23, color: PAL.rose });
-              // Right surge box: Skills & Productivity Tools
-              fr.rect(120, -175, 520, 158, { r: 16, fill: PAL.cardHi, color: PAL.ice, w: 2.8, glow: 20 * liftK, glowColor: PAL.ice });
-              fr.text(L.t3Right, 380, -96, { font: fHead, size: 24, color: PAL.ice });
-            });
-          });
-
-          // Bottom Shield Multiplier Badge
-          fr.rect(440, 725, 1040, 78, { r: 16, fill: PAL.cardHi, color: PAL.emerald, w: 2.5, glow: 16 * liftK, glowColor: PAL.emerald });
-          fr.text(L.t3Shield, W / 2, 764, { font: fHead, size: 28, color: PAL.emerald });
-        });
-      }
-    });
-  }
-
-  /* ---------- Act V: Punchline, Reforged Storm Boat & Loop Closure (Bars 92.5 - 120) ---------- */
-  function drawActFivePlaybook(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 14 (92.5 - 100.5): Punchline Contrast Card
-      if (t < bT(100.6)) {
-        const k = fade(t, bT(92.5), bT(100.6), 0.25, 0.25);
-        const triK = ss(t, bT(93.8), bT(97.5));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.punchHeader, PAL.gold);
-          // Top faded card: Boom
-          fr.rect(340, 240, 1240, 180, { r: 20, fill: PAL.card, color: PAL.dim, w: 2, a: 0.65 });
-          fr.text(L.punchBoomTag, W / 2, 290, { font: fMono, size: 20, color: PAL.mute });
-          fr.text(L.punchBoomText, W / 2, 355, { font: fHead, size: 42, color: PAL.mute });
-
-          // Bottom glowing triad: Downturn
-          fr.rect(220, 470, 1480, 320, { r: 24, fill: PAL.cardHi, color: PAL.gold, w: 3, glow: 24 * triK, glowColor: PAL.gold });
-          fr.text(L.punchBustTag, W / 2, 528, { font: fMono, size: 22, color: PAL.gold });
-          const xs = [510, 960, 1410];
-          const cols = [PAL.emerald, PAL.rose, PAL.ice];
-          L.punchBustTriad.forEach((word, i) => {
-            const wk = E.outBack(seg(triK, i * 0.2, 0.55 + i * 0.2));
-            fr.g({ at: [xs[i], 658], s: wk, a: ss(triK, i * 0.2, 0.4 + i * 0.2) }, () => {
-              fr.rect(-190, -64, 380, 128, { r: 18, fill: PAL.bg, color: cols[i], w: 2.8, glow: 16, glowColor: cols[i] });
-              fr.text(word, 0, 0, { font: fHead, size: 42, color: cols[i] });
-            });
-          });
-        });
-      }
-
-      // Beat 15 (100.5 - 108.5): Metaphor 4 — Reforging the Storm Boat (Taleb 2012)
-      if (t >= bT(100.4) && t < bT(108.6)) {
-        const k = fade(t, bT(100.4), bT(108.6), 0.25, 0.25);
-        const upK = ss(t, bT(100.8), bT(105.5));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.boatHeader, PAL.gold);
-          drawStormBoat(fr, W / 2, 540, upK, t, 1);
-
-          // Three concise callout badges around boat
-          fr.rect(120, 250, 470, 74, { r: 14, fill: PAL.card, color: PAL.rose, w: 2, a: 0.9 });
-          fr.text(L.boatStrip, 355, 287, { font: fHead, size: 24, color: PAL.rose });
-
-          fr.rect(1320, 250, 480, 74, { r: 14, fill: PAL.cardHi, color: PAL.gold, w: 2.2, a: 0.25 + 0.75 * ss(upK, 0.05, 0.5) });
-          fr.text(L.boatShield, 1560, 287, { font: fHead, size: 23, color: PAL.gold, a: 0.25 + 0.75 * ss(upK, 0.05, 0.5) });
-
-          fr.rect(1320, 346, 480, 74, { r: 14, fill: PAL.cardHi, color: PAL.ice, w: 2.2, a: 0.25 + 0.75 * ss(upK, 0.2, 0.65) });
-          fr.text(L.boatOars, 1560, 383, { font: fHead, size: 23, color: PAL.ice, a: 0.25 + 0.75 * ss(upK, 0.2, 0.65) });
-        });
-      }
-
-      // Beat 16 (108.5 - 115.0): Consumer & Builder Dual Playbook
-      if (t >= bT(108.4) && t < bT(115.1)) {
-        const k = fade(t, bT(108.4), bT(115.1), 0.25, 0.25);
-        const pK = ss(t, bT(108.5), bT(111.8));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.playHeader, PAL.gold);
-          // Left Card: Consumer
-          fr.rect(150, 240, 760, 560, { r: 22, fill: PAL.cardHi, color: PAL.ice, w: 2.5 });
-          fr.text(L.playLeftTitle, 530, 304, { font: fHead, size: 32, color: PAL.ice });
-          L.playLeftItems.forEach((it, i) => {
-            const iy = 420 + i * 118;
-            const ik = 0.2 + 0.8 * ss(pK, i * 0.12, 0.32 + i * 0.12);
-            fr.rect(220, iy - 40, 620, 84, { r: 14, fill: PAL.bg, color: PAL.ice, w: 2, a: ik });
-            fr.text(it, 530, iy + 2, { font: fHead, size: 26, color: PAL.ink, a: ik });
-          });
-
-          // Right Card: Builder 3 Pillars (9-Word Playbook)
-          fr.rect(1010, 240, 760, 560, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.8, glow: 20 * pK, glowColor: PAL.gold });
-          fr.text(L.playRightTitle, 1390, 304, { font: fHead, size: 32, color: PAL.gold });
-          const cols = [PAL.emerald, PAL.ice, PAL.rose];
-          L.playRightPillars.forEach((pil, i) => {
-            const py = 420 + i * 118;
-            const ik = 0.2 + 0.8 * ss(pK, 0.1 + i * 0.14, 0.38 + i * 0.14);
-            fr.rect(1080, py - 42, 620, 90, { r: 14, fill: PAL.bg, color: cols[i], w: 2.4, a: ik, glow: 12 * ik, glowColor: cols[i] });
-            fr.text(pil.k, 1110, py, { font: fHead, size: LANG === 'en' ? 24 : 30, color: cols[i], align: 'l', a: ik });
-            fr.text(pil.s, 1672, py, { font: fBody, size: 22, color: PAL.sub, align: 'r', a: ik });
-          });
-        });
-      }
-
-      // Beat 17 (115.0 - 120.0): Loop Closure Panorama + Final Rule Card
-      if (t >= bT(114.9)) {
-        const k = fade(t, bT(114.9), DUR, 0.25, 0.65);
-        const cardK = E.out3(seg(t, bT(115.4), bT(117.8)));
-        fr.g({ a: k }, () => {
-          // Subtle loop-closure background: 3 warm lighthouses & golden channels
-          fr.g({ a: 0.25 }, () => {
-            drawLighthouse(fr, 440, 740, 96, 290, 0.12, 0.8, PAL.emerald, '', '', 1);
-            drawLighthouse(fr, 960, 740, 96, 290, 0.0, 0.8, PAL.gold, '', '', 1);
-            drawLighthouse(fr, 1480, 740, 96, 290, -0.12, 0.8, PAL.ice, '', '', 1);
-            drawStreamParticles(fr, 160, 720, 1760, 720, 640, 660, 1280, 780, t, 24, PAL.gold, 0.9);
-          });
-
-          const pulse = mix(PAL.gold, PAL.ice, 0.35 + 0.35 * Math.sin((t * Math.PI) / BEAT));
-          K.ruleCard(fr, W / 2, 470, 1480, 275, L.endTitle, L.endSub, {
-            tag: L.endTag,
+        /* B16: Key Punchline 2 Rule Card */
+        if (inB16) {
+          const pk = E.out3(seg(t, b16At, b16At + 0.8));
+          K.ruleCard(fr, W / 2, 480, 1480, 270, L.punch2Title, L.punch2Body, {
+            tag: L.punch2Tag,
             bg: '#091020',
-            border: pulse,
+            border: PAL.gold,
             titleColor: PAL.gold,
-            titleSize: LANG === 'en' ? 38 : 44,
-            a: cardK,
+            titleSize: LANG === 'en' ? 38 : 42,
+            a: pk,
+          });
+        }
+      });
+    }
+
+    /* B17: Track 3 — Antifragile Upskilling & Opportunity Cost Seesaw */
+    const w17 = span('B17', 'B17');
+    if (t >= w17.a && t <= w17.b) {
+      const ka = fade(t, w17.a, w17.b, 0.4, 0.4);
+      const sk = E.out3(seg(t, w17.sa + 0.4, w17.sa + 2.2));
+      fr.g({ a: ka }, () => {
+        fr.text(L.t3Header, W / 2, 164, { font: fHead, size: 32, color: PAL.ice });
+        fr.text(L.t3Cite, W / 2, 214, { font: fMono, size: 20, color: PAL.mute });
+
+        /* Seesaw Left vs Right */
+        const ang = lerp(0, -0.22, sk);
+        fr.g({ at: [620, 540], rot: ang }, () => {
+          fr.line(-340, 0, 340, 0, { color: PAL.ice, w: 6 });
+          fr.rect(-360, -82, 280, 74, { r: 14, fill: PAL.card, color: PAL.rose, w: 2 });
+          fr.text(L.t3Left, -220, -45, { font: fHead, size: 22, color: PAL.rose });
+          fr.rect(80, -82, 280, 74, { r: 14, fill: PAL.cardHi, color: PAL.emerald, w: 2.4 });
+          fr.text(L.t3Right, 220, -45, { font: fHead, size: 22, color: PAL.emerald });
+        });
+        fr.poly([[620, 540], [592, 608], [648, 608]], { fill: PAL.border, color: PAL.ice, w: 2, close: true });
+
+        /* Right: Skill Shield Growth */
+        fr.rect(1110, 275, 630, 500, { r: 22, fill: PAL.cardHi, color: PAL.ice, w: 2.5 });
+        const sc = lerp(0.85, 1.18, sk);
+        fr.g({ at: [1425, 425], s: sc }, () => {
+          drawShield(fr, 0, 0, 92, PAL.ice, 1);
+          fr.text(lerp(1.0, 2.4, sk).toFixed(1) + 'x', 0, 4, { font: fNum, size: 54, color: PAL.gold });
+        });
+        fr.text(L.t3Shield, 1425, 560, { font: fMono, size: 21, color: PAL.gold });
+        L.t3Items.forEach((it, idx) => {
+          fr.rect(1160, 600 + idx * 72, 530, 56, { r: 12, fill: '#0A1220', color: PAL.emerald, w: 1.8 });
+          fr.text(it, 1425, 628 + idx * 72, { font: fHead, size: 23, color: PAL.ink });
+        });
+      });
+    }
+  }
+
+  /* ---------- Act V: Punchline 3, Storm Boat Metaphor 4 & Dual Playbook (B18 - B22) ---------- */
+  function drawActFiveAntifragile(fr, t) {
+    /* B18: Key Punchline 3 — Boom vs Downturn */
+    const w18 = span('B18', 'B18');
+    if (t >= w18.a && t <= w18.b) {
+      const ka = fade(t, w18.a, w18.b, 0.4, 0.4);
+      const pk = E.out3(seg(t, w18.sa + 0.3, w18.sa + 1.8));
+      fr.g({ a: ka }, () => {
+        /* Top Dimmed Boom Card */
+        fr.rect(310, 200, 1300, 165, { r: 22, fill: PAL.card, color: PAL.dim, w: 1.8, a: 0.72 });
+        fr.text(L.punch3Top, W / 2, 282, { font: fHead, size: 36, color: PAL.mute });
+
+        /* Downward Transition Arrow */
+        fr.line(W / 2, 378, W / 2, 435, { color: PAL.gold, w: 4, a: pk });
+        fr.poly([[W / 2 - 14, 422], [W / 2 + 14, 422], [W / 2, 444]], { fill: PAL.gold, a: pk, close: true });
+
+        /* Bottom Radiant Downturn Card */
+        fr.rect(220, 455, 1480, 320, { r: 24, fill: PAL.cardHi, color: PAL.gold, w: 3, glow: 16 * pk, glowColor: PAL.gold });
+        fr.text(L.punch3Bot, W / 2, 525, { font: fHead, size: 34, color: PAL.ink });
+
+        const cols = [PAL.emerald, PAL.gold, PAL.ice];
+        L.punch3Pills.forEach((pill, idx) => {
+          const px = 480 + idx * 480;
+          const k = E.outBack(seg(pk, idx * 0.16, 0.55 + idx * 0.16));
+          fr.g({ at: [px, 655], s: clamp(k, 0.7, 1.05), a: clamp(k) }, () => {
+            fr.rect(-190, -56, 380, 112, { r: 18, fill: '#0A1220', color: cols[idx], w: 2.8, glow: 14, glowColor: cols[idx] });
+            fr.text(pill, 0, 2, { font: fHead, size: 42, color: cols[idx] });
           });
         });
-      }
-    });
+      });
+    }
+
+    /* B19: Metaphor 4 — Storm Boat Reforging + Taleb (2012) */
+    const w19 = span('B19', 'B19');
+    if (t >= w19.a && t <= w19.b) {
+      const ka = fade(t, w19.a, w19.b, 0.4, 0.4);
+      const forgeK = E.out3(seg(t, w19.sa + 0.5, w19.sa + 2.6));
+      fr.g({ a: ka }, () => {
+        fr.text(L.boatHeader, W / 2, 166, { font: fHead, size: 32, color: PAL.gold });
+
+        /* Storm Waves */
+        const wavePts = [];
+        for (let i = 0; i <= 40; i++) {
+          const wx = lerp(120, 1800, i / 40);
+          const wy = 635 + Math.sin(i * 0.45 + t * 3.2) * 24 + Math.cos(i * 0.25 - t * 2.1) * 12;
+          wavePts.push([wx, wy]);
+        }
+        fr.poly(wavePts, { color: PAL.ice, w: 4, a: 0.72 });
+
+        /* Wooden Boat Hull */
+        const rock = Math.sin(t * 2.5) * 0.045;
+        fr.g({ at: [W / 2, 560], rot: rock }, () => {
+          fr.poly([[-250, -35], [270, -35], [210, 75], [-200, 75]], {
+            fill: '#1E1914', color: PAL.amber, w: 3.5, close: true,
+          });
+          fr.line(0, -35, 0, -210, { color: PAL.amber, w: 5 });
+          fr.poly([[0, -200], [160, -85], [0, -60]], { fill: '#142038', color: PAL.ice, w: 2.2, close: true });
+
+          /* Flashy Deck Ornaments being stripped off */
+          const stripK = clamp(1 - forgeK * 1.4);
+          if (stripK > 0.05) {
+            fr.rect(-180, -78 - (1 - stripK) * 80, 120, 38, { r: 8, fill: '#2D1422', color: PAL.rose, w: 2, a: stripK });
+            fr.text(L.boatStrip, -120, -108 - (1 - stripK) * 80, { font: fBody, size: 21, color: PAL.rose, a: stripK });
+          }
+
+          /* Forged Bow Skill Shield + Twin Efficiency Oars */
+          if (forgeK > 0.15) {
+            drawShield(fr, 255, 8, 56 * forgeK, PAL.gold, forgeK);
+            fr.text(L.boatShield, 375, 0, { font: fHead, size: 25, color: PAL.gold, align: 'l', a: forgeK });
+
+            const oarSweep = Math.sin(t * 4.5) * 0.22;
+            [-110, -20, 70].forEach((ox) => {
+              fr.g({ at: [ox, 45], rot: oarSweep }, () => {
+                fr.line(0, 0, -28, 92, { color: PAL.emerald, w: 5, a: forgeK });
+              });
+            });
+            fr.text(L.boatOars, -275, 0, { font: fHead, size: 25, color: PAL.emerald, align: 'r', a: forgeK });
+          }
+        });
+
+        fr.text(L.boatNote, W / 2, 765, { font: fHead, size: 26, color: PAL.sub });
+      });
+    }
+
+    /* B20 & B21: Dual Playbook (Consumer Left + Builder Right) */
+    const w20 = span('B20', 'B21');
+    if (t >= w20.a && t <= w20.b) {
+      const ka = fade(t, w20.a, w20.b, 0.4, 0.4);
+      const b21At = bt('B21').a;
+      const rightK = E.out3(seg(t, b21At, b21At + 1.4));
+      fr.g({ a: ka }, () => {
+        /* Left Card: Consumer */
+        fr.rect(160, 210, 760, 585, { r: 22, fill: PAL.cardHi, color: PAL.ice, w: 2.5 });
+        fr.text(L.playLeftSub, 540, 265, { font: fMono, size: 20, color: PAL.ice });
+        fr.text(L.playLeftTitle, 540, 315, { font: fHead, size: 34, color: PAL.ink });
+        L.playLeftItems.forEach((it, idx) => {
+          const iy = 385 + idx * 175;
+          fr.rect(210, iy, 660, 142, { r: 16, fill: '#0A1220', color: PAL.ice, w: 1.8 });
+          fr.text(it.k, 540, iy + 48, { font: fHead, size: 28, color: PAL.ice });
+          fr.text(it.d, 540, iy + 98, { font: fBody, size: 23, color: PAL.sub });
+        });
+
+        /* Right Card: Builder Nine-Char Pillars */
+        const ra = clamp(0.22 + 0.78 * rightK);
+        fr.g({ a: ra }, () => {
+          fr.rect(1000, 210, 760, 585, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.8, glow: 14 * rightK, glowColor: PAL.gold });
+          fr.text(L.playRightSub, 1380, 265, { font: fMono, size: 20, color: PAL.gold });
+          fr.text(L.playRightTitle, 1380, 315, { font: fHead, size: 34, color: PAL.gold });
+          const pCols = [PAL.emerald, PAL.ice, PAL.gold];
+          L.playPillars.forEach((pl, idx) => {
+            const py = 378 + idx * 126;
+            const pk = clamp(0.35 + 0.65 * seg(rightK, idx * 0.18, 0.55 + idx * 0.18));
+            fr.rect(1055, py, 650, 102, { r: 16, fill: '#0A1220', color: pCols[idx], w: 2.2, a: pk });
+            fr.text(pl.k, 1110, py + 52, { font: fHead, size: 32, color: pCols[idx], align: 'l', a: pk });
+            fr.text(pl.d, 1665, py + 52, { font: fBody, size: 23, color: PAL.ink, align: 'r', a: pk });
+          });
+        });
+      });
+    }
+
+    /* B22: Loop Closure — 3 Channels + 3 Warm Lighthouses + Final Rule Card */
+    const w22 = span('B22', 'B22', 0.25, 0.0);
+    if (t >= w22.a) {
+      const ka = fade(t, w22.a, DUR, 0.45, 0.65);
+      const cardK = E.out3(seg(t, w22.sa + 0.3, w22.sa + 2.2));
+      fr.g({ a: ka }, () => {
+        /* Subtle unified backdrop linking opening 3 channels & 3 lighthouses */
+        fr.g({ a: 0.26 }, () => {
+          [460, 960, 1460].forEach((cx, idx) => {
+            const col = [PAL.emerald, PAL.gold, PAL.ice][idx];
+            drawBezier(fr, [W / 2, 220], [W / 2, 340], [cx, 350], [cx, 540], { color: col, w: 6 });
+            fr.circle(cx, 570, 36, { fill: col, glow: 22, glowColor: col });
+          });
+        });
+
+        const pulse = mix(PAL.gold, PAL.ice, 0.35 + 0.35 * Math.sin((t * Math.PI) / BEAT));
+        K.ruleCard(fr, W / 2, 470, 1480, 285, L.endTitle, L.endSub, {
+          tag: L.endTag,
+          bg: '#091020',
+          border: pulse,
+          titleColor: PAL.gold,
+          titleSize: LANG === 'en' ? 38 : 42,
+          a: cardK,
+        });
+      });
+    }
   }
 
   /* ---------- Main Film Registration ---------- */
@@ -1197,81 +1219,45 @@
       drone: 1,
       bpm: BPM,
       bars: T.bars,
-      exportZh: '经济越冷这3类生意反而越火爆_百年口红效应底层规律',
-      exportEn: 'Why These 3 Businesses Boom in a Downturn - Shifting Demand',
+      exportZh: '经济越冷，这3类生意反而越火爆_看懂百年口红效应背后的底层消费规律',
+      exportEn: 'Why These 3 Businesses Boom in a Downturn - The Hidden Rules of Shifting Demand',
     },
     draw(fr, t) {
       VStyles.apply(fr, PROFILE, t);
 
-      /* Mandatory Dual-Corner Catpedia Watermark & Chapter HUD */
+      if (t <= bt('B03').b + 0.4) drawActOneHook(fr, t);
+      if (t >= bt('B04').a - 0.4 && t <= bt('B07').b + 0.4) drawActTwoLogic(fr, t);
+      if (t >= bt('B08').a - 0.4 && t <= bt('B11').b + 0.4) drawActThreeHistory(fr, t);
+      if (t >= bt('B12').a - 0.4 && t <= bt('B17').b + 0.4) drawActFourTracks(fr, t);
+      if (t >= bt('B18').a - 0.4) drawActFiveAntifragile(fr, t);
+
+      /* Mandatory Dual-Corner Catpedia Watermark & Chapter HUD (rendered cleanly above scene layers) */
       K.watermark(fr, null, 0.85, { lang: LANG });
       K.chapterMark(fr, t, L.marks, DUR);
 
-      /* Act I-A: Hook & Channels Preview (Bars 0 - 8.5) */
-      if (t < bT(8.5)) {
-        drawActOneHook(fr, t, fade(t, 0, bT(8.5), 0.3, 0.25));
-      }
-
-      /* Act I-B: Night Particle Title Card (Bars 8.5 - 14.0) */
-      if (t >= bT(8.5) && t < bT(14.0)) {
-        const lt = t - bT(8.5);
-        if (lt >= -0.05 && lt < 0.45) fr.flash(0.24 * (1 - Math.abs(lt) / 0.45), PAL.gold);
-        K.titleNight(fr, Math.max(0, lt), {
-          badge: L.titleBadge,
-          zh: L.titleMain,
-          size: L.titleSize,
-          track: L.titleTrack,
-          sub: L.titleSub,
-          en: L.titleCite,
-          cy: 430,
-          lineY: 565,
-          a: fade(t, bT(8.5), bT(14.0), 0.25, 0.25),
-        });
-      }
-
-      /* Act II: Certainty Value & Rerouting Channels (Bars 14 - 36) */
-      if (t >= bT(14.0) && t < bT(36.0)) {
-        drawActTwoLogic(fr, t, fade(t, bT(14.0), bT(36.0), 0.25, 0.25));
-      }
-
-      /* Act III: Century of Historical Proof (Bars 36 - 60) */
-      if (t >= bT(36.0) && t < bT(60.0)) {
-        drawActThreeHistory(fr, t, fade(t, bT(36.0), bT(60.0), 0.25, 0.25));
-      }
-
-      /* Act IV: 3 Counter-Cyclical Tracks & Metaphors (Bars 60 - 92.5) */
-      if (t >= bT(60.0) && t < bT(92.5)) {
-        drawActFourTracks(fr, t, fade(t, bT(60.0), bT(92.5), 0.25, 0.25));
-      }
-
-      /* Act V: Punchline, Antifragile Boat & Loop Closure (Bars 92.5 - 120) */
-      if (t >= bT(92.5)) {
-        drawActFivePlaybook(fr, t, fade(t, bT(92.5), DUR, 0.25, 0.7));
-      }
-
-      /* Beat-aligned Event SFX */
-      fr.sfx(bT(0.3), 'chord', { root: 0, gain: 0.65 });
-      fr.sfx(bT(4.3), 'tock', { pitch: 0, gain: 0.6 });
-      fr.sfx(bT(5.0), 'shimmer', { gain: 0.7 });
-      fr.sfx(bT(8.5), 'bloom', { root: 2, gain: 0.8 });
-      fr.sfx(bT(14.2), 'soft', { gain: 0.6 });
-      fr.sfx(bT(20.8), 'tick', { pitch: 1, gain: 0.6 });
-      fr.sfx(bT(24.0), 'shimmer', { gain: 0.7 });
-      fr.sfx(bT(28.2), 'rise', { gain: 0.7 });
-      fr.sfx(bT(32.5), 'bloom', { root: 1, gain: 0.75 });
-      fr.sfx(bT(36.2), 'tick', { pitch: 0, gain: 0.6 });
-      fr.sfx(bT(44.2), 'tock', { pitch: 1, gain: 0.65 });
-      fr.sfx(bT(52.2), 'shimmer', { gain: 0.75 });
-      fr.sfx(bT(60.2), 'rise', { gain: 0.7 });
-      fr.sfx(bT(64.0), 'bloom', { root: 2, gain: 0.75 });
-      fr.sfx(bT(68.2), 'tick', { pitch: 1, gain: 0.6 });
-      fr.sfx(bT(76.2), 'rise', { gain: 0.7 });
-      fr.sfx(bT(78.8), 'shimmer', { gain: 0.8 });
-      fr.sfx(bT(84.6), 'bloom', { root: 1, gain: 0.75 });
-      fr.sfx(bT(92.8), 'bloom', { root: 2, gain: 0.82 });
-      fr.sfx(bT(100.6), 'tock', { pitch: 1, gain: 0.65 });
-      fr.sfx(bT(108.6), 'tick', { pitch: 2, gain: 0.6 });
-      fr.sfx(bT(115.2), 'bloom', { root: 2, gain: 0.85 });
+      /* Timeline-locked Event SFX (automatically matches both ZH & EN durations) */
+      fr.sfx(0.4, 'chord', { root: 0, gain: 0.65 });
+      fr.sfx(bt('B02').a, 'tock', { pitch: 0, gain: 0.6 });
+      fr.sfx(bt('B03').a, 'bloom', { root: 2, gain: 0.82 });
+      fr.sfx(bt('B04').a, 'soft', { gain: 0.65 });
+      fr.sfx(bt('B05').a + 1.0, 'tock', { pitch: 1, gain: 0.6 });
+      fr.sfx(bt('B06').a + 0.8, 'shimmer', { gain: 0.72 });
+      fr.sfx(bt('B07').a, 'rise', { gain: 0.68 });
+      fr.sfx(bt('B08').a, 'tick', { pitch: 0, gain: 0.58 });
+      fr.sfx(bt('B09').a, 'shimmer', { gain: 0.7 });
+      fr.sfx(bt('B10').a, 'rise', { gain: 0.65 });
+      fr.sfx(bt('B11').a, 'bloom', { root: 2, gain: 0.78 });
+      fr.sfx(bt('B12').a, 'rise', { gain: 0.7 });
+      fr.sfx(bt('B13').a, 'tick', { pitch: 1, gain: 0.6 });
+      fr.sfx(bt('B14').a + 0.8, 'shimmer', { gain: 0.7 });
+      fr.sfx(bt('B15').a + 1.0, 'shimmer', { gain: 0.78 });
+      fr.sfx(bt('B16').a, 'bloom', { root: 2, gain: 0.8 });
+      fr.sfx(bt('B17').a, 'tick', { pitch: 2, gain: 0.62 });
+      fr.sfx(bt('B18').a, 'bloom', { root: 2, gain: 0.82 });
+      fr.sfx(bt('B19').a, 'rise', { gain: 0.68 });
+      fr.sfx(bt('B20').a, 'tick', { pitch: 0, gain: 0.58 });
+      fr.sfx(bt('B21').a, 'shimmer', { gain: 0.75 });
+      fr.sfx(bt('B22').a, 'bloom', { root: 2, gain: 0.85 });
 
       /* Bilingual Dual-Line Subtitles */
       K.subs(fr, t, SUBS, 'night', { lang: LANG });
