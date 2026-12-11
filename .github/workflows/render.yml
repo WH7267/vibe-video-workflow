@@ -134,10 +134,10 @@ jobs:
         if: steps.cfg.outputs.use_modal != 'true'
         run: |
           PROJ="${{ steps.cfg.outputs.project }}"
-          python engine/render.py "$PROJ" --det
           if [ -f "$PROJ/narration.json" ]; then
             python engine/tts.py "$PROJ"
           fi
+          python engine/render.py "$PROJ" --det
 
       - name: Fallback - Render & mix on GitHub Runner
         if: steps.cfg.outputs.use_modal != 'true'
@@ -145,22 +145,24 @@ jobs:
           PROJ="${{ steps.cfg.outputs.project }}"
           LANG="${{ steps.cfg.outputs.lang }}"
           BGM_ARG="${{ steps.cfg.outputs.bgm_arg }}"
-          TTS_ARG=""
-          if [ -f "$PROJ/audio/voice.wav" ]; then
-            TTS_ARG="--tts $PROJ/audio/voice.wav"
-          fi
 
           render_one() {
             local suffix="$1"
+            local tts_arg=""
+            if [ -n "$suffix" ] && [ -f "$PROJ/audio/voice_${suffix}.wav" ]; then
+              tts_arg="--tts $PROJ/audio/voice_${suffix}.wav"
+            elif [ -f "$PROJ/audio/voice.wav" ]; then
+              tts_arg="--tts $PROJ/audio/voice.wav"
+            fi
             if [ -n "$suffix" ]; then
               python engine/render.py "$PROJ" --lang "$suffix" --jobs 4
               python engine/render.py "$PROJ" --lang "$suffix" --events
-              python engine/audio.py "$PROJ" --lang "$suffix" $BGM_ARG $TTS_ARG
+              python engine/audio.py "$PROJ" --lang "$suffix" $BGM_ARG $tts_arg
               python engine/qa.py "$PROJ/renders/final_${suffix}.mp4"
             else
               python engine/render.py "$PROJ" --jobs 4
               python engine/render.py "$PROJ" --events
-              python engine/audio.py "$PROJ" $BGM_ARG $TTS_ARG
+              python engine/audio.py "$PROJ" $BGM_ARG $tts_arg
               python engine/qa.py "$PROJ/renders/final.mp4"
             fi
           }

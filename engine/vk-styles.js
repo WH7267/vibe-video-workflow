@@ -86,7 +86,7 @@
           let track = isEn ? 0.5 : size * 0.04;
           let width = fr.measure(text, { font, size, track });
           if (width > 1520) { const sc = 1520 / width; size *= sc; track *= sc; width = fr.measure(text, { font, size, track }); }
-          let secSize = 31; // entropy_demo 27px + 15%
+          let secSize = s.secSize || (isEn ? 31 : 34); // zh video EN sub +10% (31 -> 34px)
           const secFont = isEn ? 'serifr' : 'lora';
           let secWidth = secText ? fr.measure(secText, { font: secFont, size: secSize }) : 0;
           if (secWidth > 1340) { secSize *= 1340 / secWidth; secWidth = fr.measure(secText, { font: secFont, size: secSize }); }

@@ -119,31 +119,49 @@ def prepare_and_plan(project: str, lang_mode: str) -> dict:
     else:
         langs = [lang_mode]
 
+    if (proj / "narration.json").exists():
+        _run_checked(["python", str(REMOTE_ROOT / "engine/tts.py"), str(proj)])
+
     det_cmd = ["python", render_script, str(proj), "--det"]
     if langs[0]:
         det_cmd += ["--lang", langs[0]]
     _run_checked(det_cmd)
 
-    voice_wav = None
-    timeline_json = None
-    if (proj / "narration.json").exists():
-        _run_checked(["python", str(REMOTE_ROOT / "engine/tts.py"), str(proj)])
-        vw = proj / "audio/voice.wav"
-        tl = proj / "audio/timeline.json"
-        if vw.exists():
-            voice_wav = vw.read_bytes()
-        if tl.exists():
-            timeline_json = tl.read_bytes()
-
+    voice_by_lang: dict[str, bytes | None] = {}
+    timeline_by_lang: dict[str, bytes | None] = {}
+    end_by_lang: dict[str, float] = {}
     mod = _load_render()
-    end, fps = mod.with_page(proj, mod.timeline, lang=(langs[0] or None))
+    fps = 30
+    for lg in langs:
+        key = lg or "zh"
+        vw = proj / f"audio/voice_{key}.wav"
+        if not vw.exists():
+            vw = proj / "audio/voice.wav"
+        tl = proj / f"audio/timeline_{key}.json"
+        if not tl.exists():
+            tl = proj / "audio/timeline.json"
+        voice_by_lang[lg] = vw.read_bytes() if vw.exists() else None
+        timeline_by_lang[lg] = tl.read_bytes() if tl.exists() else None
+        end_val, fps_val = mod.with_page(proj, mod.timeline, lang=(lg or None))
+        end_by_lang[lg] = float(end_val)
+        fps = int(fps_val)
+
     return {
-        "end": float(end),
-        "fps": int(fps),
+        "end_by_lang": end_by_lang,
+        "fps": fps,
         "langs": langs,
-        "voice_wav": voice_wav,
-        "timeline_json": timeline_json,
+        "voice_by_lang": voice_by_lang,
+        "timeline_by_lang": timeline_by_lang,
     }
+
+
+def _write_lang_timeline(proj: Path, lang: str, timeline_json: bytes | None):
+    if timeline_json is None:
+        return
+    (proj / "audio").mkdir(parents=True, exist_ok=True)
+    if lang:
+        (proj / f"audio/timeline_{lang}.json").write_bytes(timeline_json)
+    (proj / "audio/timeline.json").write_bytes(timeline_json)
 
 
 @app.function(
@@ -152,10 +170,18 @@ def prepare_and_plan(project: str, lang_mode: str) -> dict:
     timeout=900,
     retries=modal.Retries(max_retries=1),
 )
-def render_clip(project: str, lang: str, idx: int, t0: float, t1: float) -> tuple[str, int, bytes]:
+def render_clip(
+    project: str,
+    lang: str,
+    idx: int,
+    t0: float,
+    t1: float,
+    timeline_json: bytes | None = None,
+) -> tuple[str, int, bytes]:
     os.chdir(REMOTE_ROOT)
     _ensure_fonts()
     proj = (REMOTE_ROOT / project).resolve()
+    _write_lang_timeline(proj, lang, timeline_json)
     (proj / "renders").mkdir(parents=True, exist_ok=True)
     tag = f"_{lang}" if lang else ""
     clip_name = f"_part{tag}_{idx:03d}"
@@ -198,11 +224,10 @@ def assemble_final(
 
     tts_arg = []
     if voice_wav is not None:
-        vw = proj / "audio/voice.wav"
+        vw = proj / (f"audio/voice_{lang}.wav" if lang else "audio/voice.wav")
         vw.write_bytes(voice_wav)
         tts_arg = ["--tts", str(vw)]
-    if timeline_json is not None:
-        (proj / "audio/timeline.json").write_bytes(timeline_json)
+    _write_lang_timeline(proj, lang, timeline_json)
 
     tag = f"_{lang}" if lang else ""
     parts = []
@@ -260,25 +285,26 @@ def main(
 
     print(f"[modal] Planning {project} (lang={lang}, bgm={bgm_preset}) ...")
     plan = prepare_and_plan.remote(project, lang)
-    end, fps, langs = plan["end"], plan["fps"], plan["langs"]
-
-    total_frames = round(end * fps)
-    approx_chunks = max(1, round(end / max(4.0, chunk_sec)))
-    num_chunks = min(16, approx_chunks)
-    cuts = [round(total_frames * i / num_chunks) for i in range(num_chunks + 1)]
+    end_by_lang, fps, langs = plan["end_by_lang"], plan["fps"], plan["langs"]
 
     clip_tasks = []
     for lg in langs:
+        end_lg = end_by_lang[lg]
+        total_frames = round(end_lg * fps)
+        approx_chunks = max(1, round(end_lg / max(4.0, chunk_sec)))
+        num_chunks = min(16, approx_chunks)
+        cuts = [round(total_frames * i / num_chunks) for i in range(num_chunks + 1)]
+        tl_bytes = plan["timeline_by_lang"].get(lg)
         for i in range(num_chunks):
-            clip_tasks.append((project, lg, i, cuts[i] / fps, cuts[i + 1] / fps))
+            clip_tasks.append((project, lg, i, cuts[i] / fps, cuts[i + 1] / fps, tl_bytes))
 
-    print(f"[modal] Fanning out {len(clip_tasks)} parallel clip workers ({num_chunks} chunks x {len(langs)} langs) ...")
+    print(f"[modal] Fanning out {len(clip_tasks)} parallel clip workers ({len(langs)} langs) ...")
     grouped: dict[str, list[tuple[int, bytes]]] = {lg: [] for lg in langs}
     for lg, idx, clip_bytes in render_clip.starmap(clip_tasks):
         grouped[lg].append((idx, clip_bytes))
 
     assemble_tasks = [
-        (project, lg, grouped[lg], bgm_preset, plan["voice_wav"], plan["timeline_json"])
+        (project, lg, grouped[lg], bgm_preset, plan["voice_by_lang"].get(lg), plan["timeline_by_lang"].get(lg))
         for lg in langs
     ]
     print(f"[modal] Assembling & QA for {len(assemble_tasks)} language track(s) in parallel ...")

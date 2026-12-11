@@ -99,11 +99,11 @@
         });
       }
 
-      /* Secondary translation line: entropy_demo base (27px) + 15% = 31px */
+      /* Secondary translation line: ZH video EN sub +10% (31 -> 34px); EN video ZH sub stays 31px */
       const secText = stripMarks(secRaw);
       if (secText) {
         const secFont = isEn ? 'serifr' : 'lora';
-        let secSize = s.secSize || st.secSize || st.enSize || 31;
+        let secSize = s.secSize || (!isEn ? 34 : (st.secSize || st.enSize || 31));
         const secTrack = isEn ? secSize * 0.05 : 0.4;
         const secW = fr.measure(secText, { font: secFont, size: secSize, track: secTrack });
         if (secW > 1360) secSize *= 1360 / secW;

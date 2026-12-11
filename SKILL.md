@@ -28,10 +28,13 @@ description: >
 4. **该画的画，该停的停**：提问、命名、结论、引文不硬配新动画——整片约五分之一的句子留白停住上一幕，让观众消化。
 5. **一个世界、一套道具用到底**：镜头只做推拉或从内容内部长出转场，结尾回到开头画面形成闭环。
 6. **纯函数 `seek(t)` 确定性渲染**：禁止 `Math.random()` 或跨帧保存状态；一切坐标与颜色只由时间 `t` 与固定种子 `VK.hash / VK.rng` 决定。
-7. **一屏一件事，颜色即语义，字卡与双语双行字幕清晰无遮挡**：成片固定 **`1920×1080 @ 30fps`**；中文版上方为中文主字幕（`42–48px`）、下方为英文第二翻译字幕（**`31px`**），英文版上方为英文主字幕（`lorab` 加粗 `43px`）、下方为中文第二翻译字幕（**`31px`**，基准即 `entropy_demo` 的 `27px` 再加大 `15%`）；中间主舞台字卡/图表核心文字须达到 `24–34px`（大数字 `50–122px`、最小标注不低于 `18–20px`）并同步加宽框体（详见 [visualization-design.md](references/visualization-design.md) 第五、六节）。
+7. **一屏一件事，颜色即语义，字卡与双语双行字幕清晰无遮挡**：成片固定 **`1920×1080 @ 30fps`**；中文版上方为中文主字幕（`42–48px`）、下方为英文第二翻译字幕（**`34px`**，较原 `31px` 再加大 10%），英文版上方为英文主字幕（`lorab` 加粗 `43px`）、下方为中文第二翻译字幕（**`31px`**）；中间主舞台字卡/图表核心文字须达到 `24–34px`（大数字 `50–122px`、最小标注不低于 `18–20px`）并同步加宽框体（详见 [visualization-design.md](references/visualization-design.md) 第五、六节）。
 8. **事实与示意明确标注**：年份、人名、论文出处写入 `facts.md` 并上屏；模拟或比例压缩处必须写明“示意”。
 9. **固定频道品牌双角水印**：所有成片必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（使用 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动绘制左上角 `30px` 标（中文 `猫知大赏 · Vibe Catpedia` / 英文 `Vibe Catpedia · @VibeCatpedia`）与右下角放大 10% 的 `46px` 半透明角标（中文 `猫知大赏` / 英文 `Vibe Catpedia`），禁止替换为其他频道名称。
-10. **活性时长卡点、双语独立成片与按主题归档**：不设死板小节上限——先按外行真正易懂的节奏写透剧本（含具体数字代入公式演示与生活案例），再用 `VK.snapBars(contentEnd, 112.9, 4)` 向上对齐 4 小节乐句并用 `bT(bar)` 规范卡拍（见 [visualization-design.md](references/visualization-design.md) 第七节）。每次默认同时制作中/英独立双版，默认配乐 `assets/music/vibe_doc_112_9_aggro.m4a`，`META` 配置 `exportZh` / `exportEn` 后 Windows 本机自动分别存至 **`F:\完整影片-CH\`** 与 **`F:\完整影片-EN\`**。
+10. **默认双语旁白（恒定低底音无闪避）+ 活性时长卡点 + 按主题归档**：
+   - **默认启用有旁白模式**：`new_film.py` 默认生成 `narration.json`（中文 `zh-CN-YunxiNeural`，英文 `en-US-AndrewNeural`），先跑 `tts.py` 得出双语 `timeline_<lang>.json` 再由 `VK.loadTimeline(LANG)` 驱动字幕时间，确保说话自然不被压缩，再用 `VK.snapBars(contentEnd, 112.9, 4)` 向上对齐 4 小节乐句（`bT(bar)` 卡拍）。
+   - **BGM 恒定底音不闪避**：混音时默认配乐为 `assets/music/vibe_doc_112_9_aggro.m4a`；挂载 `--tts` 时不使用会起起伏伏的 `sidechaincompress` 动态闪避，而是直接按 `--tts-bed-db -10.0` 将 BGM+音效恒定压在低底音水平。
+   - **双语成片自动归档**：每次默认同时制作中/英独立双版，`META` 配置 `exportZh` / `exportEn` 后 Windows 本机自动分别存至 **`F:\完整影片-CH\`** 与 **`F:\完整影片-EN\`**。
 
 ---
 
@@ -53,19 +56,19 @@ description: >
 ### 第 1 步：建工程与核查事实
 新专题目录统一采用 **`projects/<中文主题>_<英文简写>`**（如 `projects/最大化陷阱_maximizers_trap`），方便在目录中一眼识别主题：
 ```bash
-python scripts/new_film.py "projects/中文主题_english_slug" --style night --mode silent --title "片名"
+python scripts/new_film.py "projects/中文主题_english_slug" --style night --mode narrated --title "片名" --en-title "English Title"
 ```
-填写 `facts.md`：一句话论点、日常形象锚点、每个数字/年份/人名的出处。
+填写 `facts.md` 与 `narration.json`（中/英双语逐句文案）。
 
 ### 第 2 步：文案与 7 列分镜表
 填写 `storyboard.md`：`| # 时间 | 字幕/旁白 | 画法 | 屏上是什么，在干什么 | 屏上小字 | 观众明白了什么 | 声音 |`。
 自检：遮住字幕一列，只读“屏上是什么，在干什么”，能否看懂全片在讲什么？
 
-### 第 3 步：（若为有旁白模式）先生成配音与时间轴
+### 第 3 步：生成双语配音与时间轴（默认必走）
 ```bash
-python engine/tts.py examples/my_topic
+python engine/tts.py projects/my_topic
 ```
-输出 `audio/voice.wav` 和 `audio/timeline.json`（含每一拍精确的 `start` / `end` / `dur`）。
+输出 `audio/voice_zh.wav` / `audio/timeline_zh.json` 与 `audio/voice_en.wav` / `audio/timeline_en.json`（含每一拍精确的 `start` / `end` / `dur`）。若推给云端 Modal，会自动在 `prepare_and_plan` 第一步完成。
 
 ### 第 4 步：编写 `film.js` 并先检查关键帧
 先做最难的那一镜与开头 30 秒，使用看图命令检查构图与转场：
@@ -92,12 +95,11 @@ python engine/render.py projects/my_topic --lang en --jobs 3
 ### 第 6 步：导出事件并合成音频成片
 ```bash
 python engine/render.py examples/my_topic --events
-# 无旁白纯合成配乐：
-python engine/audio.py examples/my_topic
-# 或叠加外置 BGM：
-python engine/audio.py examples/my_topic --bgm bgm.mp3 --bgm-db -10
-# 或有旁白模式自动压低配乐：
-python engine/audio.py examples/my_topic --tts examples/my_topic/audio/voice.wav
+# 有旁白默认模式（恒定低底音 --tts-bed-db -10，无起伏闪避）：
+python engine/audio.py projects/my_topic --lang zh --tts projects/my_topic/audio/voice_zh.wav
+python engine/audio.py projects/my_topic --lang en --tts projects/my_topic/audio/voice_en.wav
+# 若为无旁白纯配乐版：
+python engine/audio.py projects/my_topic --lang zh
 ```
 
 ### 第 7 步：自动化质检与发布包

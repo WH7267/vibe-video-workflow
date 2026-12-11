@@ -4,14 +4,14 @@
 
 1. **阅读主流程与项目命名**：先读 [SKILL.md](SKILL.md)、[references/visualization-design.md](references/visualization-design.md) 与 [references/engine-api.md](references/engine-api.md)。新建专题目录统一采用 **`projects/<中文主题>_<英文简写>`** 格式（如 `projects/最大化陷阱_maximizers_trap`），禁止只用纯英文缩写。
 2. **双语独立成片、活性时长与双行字幕**：每次创作必须同时输出 **中文独立版（`--lang zh`）** 与 **英文独立版（`--lang en`）**，保持真实论文/文献考据，画面节奏稳重清晰。**采用“活性时长 + 照样规范卡点”**：严禁为了凑 2 分钟/56 小节而压缩公式或案例；先把主题、生活例子与公式代入演示完全讲透，再通过 `VK.snapBars(contentEnd, 112.9, 4)` **向上对齐最近的 4 小节乐句（`~8.5s` 整数倍）**并用 `bT(bar)` 卡拍转场（`audio.py` 自动循环配乐适配任意时长）：
-   - **中文版字幕**：上方中文主字幕（`42–48px`），下方英文第二翻译字幕（**`31px`**，即 `entropy_demo` 基准 `27px` 放大 15%）。
+   - **中文版字幕**：上方中文主字幕（`42–48px`），下方英文第二翻译字幕（**`34px`**，即原 `31px` 再放大 10%）。
    - **英文版字幕**：上方英文主字幕（`43px`、`lorab` 加粗），下方中文第二翻译字幕（**`31px`**，`serifr`）。
    - 统一调用 `K.subs(fr, t, SUBS, style, { lang: LANG })` 或 `VStyles.caption(fr, t, SUBS, PROFILE, { lang: LANG })`。
    - **黄金 8 秒大白话开场钩子（定稿铁律）**：① `0–3s` 只放 **1 个具体视觉焦点** + 1 句 `<=15` 字日常大白话（禁止一开局堆仪表盘/进度条/多组数字）；② **前 10 秒零专业术语**（禁“赔率/均值/内耗/最大化者”等行话）；③ 标题承诺什么，第 1 秒就演什么（音画同题）；④ 节奏可从第 4 小节（`~8.5s`）提前落片名卡破题，避免铺垫过慢；⑤ 本机必做 `--stills 2.5` **3 秒路人盲测**（外行 3 秒看懂问题才算过关）。
 3. **字卡与尺寸定稿参数**：成片固定 **`1920×1080 @ 30fps`**；中间主舞台字卡/图表/时间轴严格按 `references/visualization-design.md` 第五节大字号规范执行（标题 `30–34px`、行标签 `28–32px`、大数字 `50–122px`、正文 `24–28px`、注释不低于 `18–20px`），并同步加宽框体防裁切。
 4. **固定品牌水印与默认配乐**：
    - 水印已内置于 `K.watermark(fr, null, 0.85, { lang: LANG })`（基于 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动同时绘制左上角 `30px` 精简标与右下角放大 10% 的 `46px` 半透明角标（中文版显示 `猫知大赏`，英文版显示 `Vibe Catpedia`）；**所有新片必须调用 `K.watermark`，禁止写死其他频道水印文字**。
-   - `engine/audio.py` 默认使用 `assets/music/vibe_doc_112_9_aggro.m4a`（112.9 BPM 原创无版权曲）；必要时按 `references/google-flow-hybrid.md` 融入 1–2 个 Google Flow 电影镜头。
+   - **默认配乐 + 有旁白恒定底音**：`engine/audio.py` 默认使用 `assets/music/vibe_doc_112_9_aggro.m4a`（112.9 BPM 原创无版权曲）。**所有新片默认开启有旁白模式（`--mode narrated` + `narration.json`）**：中/英双语分别由 `tts.py`（`zh-CN-YunxiNeural` + `en-US-AndrewNeural`）先生成 `voice_zh.wav / timeline_zh.json` 与 `voice_en.wav / timeline_en.json`，`film.js` 通过 `VK.loadTimeline(LANG)` 对齐语速后再 `VK.snapBars(..., 112.9, 4)` 卡拍；**BGM 不做起伏闪避（禁用 `sidechaincompress`）**，而是通过 `--tts-bed-db -10.0` 恒定保持在闪避人声时的低底音音量；必要时按 `references/google-flow-hybrid.md` 融入 1–2 个 Google Flow 电影镜头。
 5. **渲染与云端 Modal 并发出片（默认只走云端，严禁本机重复全片渲染）**：
    - **唯一默认出片路径（电脑 AGY 与平板 Termux AGY 通用）**：完成 `facts.md`、`storyboard.md`、`film.js`（以及可选 `narration.json`）后，**只执行** `git pull --rebase origin main && git add projects/<topic> && git commit -m "feat: add <topic>" && git push origin main`——GitHub Actions（`.github/workflows/render.yml`）会自动调用 **`engine/modal_render.py`** 启动多容器切片并发渲染中/英双版，通过 `qa.py` 质检后同时上传 **Artifact** 并自动发布到 **GitHub Release（直链下载 `.mp4`，手机/平板无需解压）**。
    - **严禁本机默认跑全片渲染**：无论是 Windows 笔电还是平板 Termux，**除非用户明确指定“本地渲染 / 渲到 F 盘”，否则一律禁止在本机启动全片 `render.py` 渲染（也不得为了归档 `F:\完整影片-*` 而顺手在本地重渲）**，避免与云端 Modal 重复渲染拖慢笔电。本机仅可按需跑秒级轻检（`--det` / `--stills` / `--sheet` / `--serve`）。

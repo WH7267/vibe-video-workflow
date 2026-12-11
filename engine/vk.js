@@ -745,8 +745,39 @@
     };
   }
 
+  function loadTimeline(lang = 'zh') {
+    const tag = lang === 'en' ? 'en' : 'zh';
+    for (const url of [`audio/timeline_${tag}.json`, 'audio/timeline.json']) {
+      try {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url, false);
+        xhr.send(null);
+        if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText) {
+          return JSON.parse(xhr.responseText);
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function subsFromTimeline(tl, fallbackSubs = []) {
+    if (!tl || !Array.isArray(tl.beats) || !tl.beats.length) return fallbackSubs;
+    const byId = Object.fromEntries((fallbackSubs || []).filter(s => s && s.id).map(s => [s.id, s]));
+    return tl.beats.map((b, i) => {
+      const fb = byId[b.id] || fallbackSubs[i] || {};
+      return Object.assign({}, fb, {
+        id: b.id,
+        a: b.start,
+        b: b.end,
+        zh: fb.zh || b.zh || '',
+        en: fb.en || b.en || '',
+      });
+    });
+  }
+
   G.VK = {
     W, H, clamp, lerp, seg, smooth, ss, E, fade, hash, rng, noise1,
     hex, rgba, mix, FONTS, fontOf, BG, film, brandLogo, snapBars,
+    loadTimeline, subsFromTimeline,
   };
 })(window);

@@ -4,7 +4,7 @@
 Supports:
   python engine/audio.py <project>                     Synthesize score.wav -> mux renders/final.mp4
   python engine/audio.py <project> --bgm track.mp3 -8  Layer external BGM + event SFX -> final.mp4
-  python engine/audio.py <project> --tts audio/voice.wav  Mix TTS narration + ducked score/BGM -> final.mp4
+  python engine/audio.py <project> --tts audio/voice.wav  Mix TTS narration + steady low score/BGM -> final.mp4
   python engine/audio.py <project> --wav-only          Only generate audio/score.wav
 """
 import argparse
@@ -285,7 +285,8 @@ def main():
     parser.add_argument("--bgm", help="BGM audio file (defaults to assets/music/vibe_doc_112_9_aggro.m4a if present)")
     parser.add_argument("--no-bgm", action="store_true", help="Disable default BGM and use pure synthesized score only")
     parser.add_argument("--bgm-db", type=float, default=-7.0, help="BGM volume offset in dB")
-    parser.add_argument("--tts", help="Optional TTS voice WAV/MP3 track to mix with ducking")
+    parser.add_argument("--tts", help="Optional TTS voice WAV/MP3 track to mix over a steady low music bed")
+    parser.add_argument("--tts-bed-db", type=float, default=-10.0, help="Constant bed (score+BGM) attenuation in dB when --tts is set (no ducking/pumping)")
     parser.add_argument("--pulse", type=float, default=0.0, help="Procedural pulse BPM when no BGM is used")
     parser.add_argument("--wav-only", action="store_true")
     parser.add_argument("--lang", help="Suffix for bilingual renders (reads raw_<lang>.mp4 -> final_<lang>.mp4)")
@@ -323,15 +324,14 @@ def main():
         inputs += ["-stream_loop", "-1", "-i", args.bgm, "-i", args.tts]
         fc = (
             f"[2:a]atrim=0:{end},volume={args.bgm_db}dB,afade=t=in:d=0.4,afade=t=out:st={max(0, end - 1.5)}:d=1.5[bgm];"
-            f"[1:a][bgm]amix=inputs=2:normalize=0[bed];"
-            f"[bed][3:a]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=350[ducked];"
-            f"[ducked][3:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+            f"[1:a][bgm]amix=inputs=2:normalize=0,volume={args.tts_bed_db}dB[bed];"
+            f"[bed][3:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
         )
     elif args.tts:
         inputs += ["-i", args.tts]
         fc = (
-            f"[1:a][2:a]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=350[ducked];"
-            f"[ducked][2:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+            f"[1:a]volume={args.tts_bed_db}dB[bed];"
+            f"[bed][2:a]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
         )
     elif args.bgm:
         inputs += ["-stream_loop", "-1", "-i", args.bgm]

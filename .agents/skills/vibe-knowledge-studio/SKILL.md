@@ -12,7 +12,8 @@ description: >
    - **固定画幅**：`1920×1080 @ 30fps`。
    - **活性时长 + 照样规范卡点**：不设固定小节上限（禁硬压缩成 2 分钟）；先按外行易懂节奏写透剧本（含具体数字代算公式与生活案例），再调 `VK.snapBars(contentEnd, 112.9, 4)` 向上对齐 4 小节乐句并用 `bT(bar)` 卡拍。
    - **黄金 8 秒大白话开场钩子 + 3 秒路人盲测**：`0–3s` 单视觉焦点 + `<=15` 字大白话；前 10 秒零行话；片名与前 5 秒画面强绑定；可在 `~8.5s`（`bT(4)`）落片名卡提速破题；必跑 `--stills 2.5` 确认外行 3 秒能懂。
-   - **中/英独立双语成片 + 双语双行字幕**：中文版上方中文（`42–48px`）、下方英文（`31px`）；英文版上方英文（`lorab` `43px`）、下方中文（`31px`）。统一调用 `K.subs` / `VStyles.caption`。
+   - **中/英独立双语成片 + 双语双行字幕**：中文版上方中文（`42–48px`）、下方英文（**`34px`**，较 `31px` +10%）；英文版上方英文（`lorab` `43px`）、下方中文（`31px`）。统一调用 `K.subs` / `VStyles.caption`。
+   - **默认有旁白模式 + 恒定低底音 BGM**：默认启用 `--mode narrated`（`narration.json`，中文 `zh-CN-YunxiNeural` + 英文 `en-US-AndrewNeural`），`tts.py` 先生成时间轴后由 `VK.loadTimeline(LANG)` 驱动字幕；`audio.py` 对 BGM 不做起伏闪避，直接使用 `--tts-bed-db -10.0` 恒定保持在闪避时的低底音音量。
    - **中间字卡大字号**：标题 `30–34px`、标签 `28–32px`、大数字 `50–122px`、正文 `24–28px`、注释 `>= 18–20px`。
    - **固定双角猫水印（方案 1 鎏金坐猫星辉）**：必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（左上 `30px` 图标 + `猫知大赏 · Vibe Catpedia` / `Vibe Catpedia · @VibeCatpedia`；右下放大 10% 为 `46px` 图标 + `20px` `猫知大赏` / `Vibe Catpedia`）。
    - **默认配乐**：`assets/music/vibe_doc_112_9_aggro.m4a`。

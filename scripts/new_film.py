@@ -26,7 +26,7 @@ def main():
     parser = argparse.ArgumentParser(description="Scaffold a Vibe Knowledge Studio project")
     parser.add_argument("project", nargs="?", help="Target project directory")
     parser.add_argument("--style", default="night", help="Style ID (see --list-styles)")
-    parser.add_argument("--mode", default="silent", choices=("silent", "narrated"), help="Silent subtitle film or Edge-TTS narrated film")
+    parser.add_argument("--mode", default="narrated", choices=("narrated", "silent"), help="Edge-TTS narrated film (default) or silent subtitle film")
     parser.add_argument("--title", default="未命名专题", help="Film Chinese title")
     parser.add_argument("--en-title", default="Untitled Topic", help="Film English title")
     parser.add_argument("--duration", type=float, default=0.0, help="Min duration in seconds (0 = adaptive content duration snapped to 4-bar phrase)")
@@ -95,11 +95,13 @@ def main():
         nar = {
             "voice": "zh-CN-YunxiNeural",
             "rate": "+8%",
-            "lead": 0.35,
-            "gap": 0.25,
+            "en_voice": "en-US-AndrewNeural",
+            "en_rate": "+5%",
+            "lead": 0.40,
+            "gap": 0.30,
             "beats": [
-                {"id": "B01", "text": "先让观众看到一个反直觉的现象。", "en": "Start with a counterintuitive phenomenon."},
-                {"id": "B02", "text": "接下来，我们用最简单的模型拆解它的底层机制。", "en": "Let us unpack its core mechanism."},
+                {"id": "B01", "text": "把这里换成一眼看懂的一句大白话钩子。", "en": "Open with one plain concrete hook sentence."},
+                {"id": "B02", "text": "为什么看起来很划算，结果却恰恰相反？", "en": "Why does the obvious choice backfire completely?"},
             ],
         }
         (proj / "narration.json").write_text(json.dumps(nar, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -118,16 +120,20 @@ def main():
             "  const QS = new URLSearchParams(location.search);\n"
             "  const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';\n"
             f"  const PROFILE = {profile_json};\n"
-            "  const SUBS = [\n"
-            "    // 黄金8秒钩子：<=15字大白话、0行话、单焦点动作、与片名同题；随后在 bT(4) (~8.5s) 落片名卡\n"
-            "    { a: 0.4, b: 4.15, zh: '把这里换成一眼看懂的一句{大白话钩子}。', en: 'Open with one {plain concrete action}.' },\n"
-            "    { a: 4.25, b: 8.4, zh: '为什么看起来划算，结果却{反直觉}？', en: 'Why does the obvious choice {backfire}?' },\n"
+            "  const FALLBACK_SUBS = [\n"
+            "    // 黄金8秒钩子：<=15字大白话、0行话、单焦点动作、与片名同题；随后在片名卡破题\n"
+            "    { id: 'B01', a: 0.4, b: 4.15, zh: '把这里换成一眼看懂的一句{大白话钩子}。', en: 'Open with one {plain concrete action}.' },\n"
+            "    { id: 'B02', a: 4.25, b: 8.4, zh: '为什么看起来划算，结果却{反直觉}？', en: 'Why does the obvious choice {backfire}?' },\n"
             "  ];\n"
+            "  // 有旁白模式自动加载 tts.py 生成的 audio/timeline_<lang>.json 对齐每句真实起止时间\n"
+            "  const TL = VK.loadTimeline(LANG);\n"
+            "  const SUBS = VK.subsFromTimeline(TL, FALLBACK_SUBS);\n"
+            "  const TITLE_AT = (SUBS[1] ? SUBS[1].b + 0.15 : 8.5);\n"
             "  const MARKS = [\n"
             "    { t: 0.4, no: '01', zh: '引', en: 'HOOK' },\n"
             "  ];\n"
-            "  /* Content-driven adaptive timing: write all scenes first, then snap UP to 4-bar phrase @ 112.9 BPM */\n"
-            f"  const CONTENT_END = Math.max({args.duration}, ...SUBS.map(s => s.b), 12) + 2.0;\n"
+            "  /* Content-driven adaptive timing: aligned to narration timeline + snapped UP to 4-bar phrase @ 112.9 BPM */\n"
+            f"  const CONTENT_END = Math.max({args.duration}, (TL && TL.total_dur) || 0, ...SUBS.map(s => s.b), 12) + 1.5;\n"
             "  const T = VK.snapBars(CONTENT_END, 112.9, 4);\n"
             "  const { bpm: BPM, beat: BEAT, bar: BAR, dur: DUR, bT } = T;\n\n"
             "  VK.film({\n"
@@ -139,12 +145,12 @@ def main():
             "      VStyles.apply(fr, PROFILE, t);\n"
             "      K.watermark(fr, null, 0.85, { lang: LANG });\n"
             "      K.chapterMark(fr, t, MARKS, DUR);\n\n"
-            "      // Use bT(bar) to lock key scene cuts & SFX onto 112.9 BPM musical beats (bar 4 ≈ 8.5s after 8s hook)\n"
-            "      if (t >= bT(4) && t <= bT(6.5)) {\n"
-            f"        K.titleNight(fr, t - bT(4), {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, bT(4), bT(6.5), 0.5, 0.6) }});\n"
+            "      // Lock key scene cuts & SFX onto narration beats / 112.9 BPM\n"
+            "      if (t >= TITLE_AT && t <= TITLE_AT + BAR * 2.5) {\n"
+            f"        K.titleNight(fr, t - TITLE_AT, {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, TITLE_AT, TITLE_AT + BAR * 2.5, 0.5, 0.6) }});\n"
             "      }\n"
             "      fr.sfx(0.4, 'chord', {});\n"
-            "      fr.sfx(bT(4), 'bloom', {});\n\n"
+            "      fr.sfx(TITLE_AT, 'bloom', {});\n\n"
             "      VStyles.caption(fr, t, SUBS, PROFILE, { lang: LANG });\n"
             "    },\n"
             "  });\n"
