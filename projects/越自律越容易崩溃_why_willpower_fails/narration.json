@@ -1,0 +1,130 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+8%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+5%",
+  "lead": 0.4,
+  "gap": 0.28,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "写满计划表，却总是撑不过三天？",
+      "en": "Made a flawless plan, then crashed by day four?"
+    },
+    {
+      "id": "B02",
+      "text": "咬牙撑三天就摆烂，还内疚骂自己三分钟热度？",
+      "en": "Grind through three grueling days, crash, and blame yourself?"
+    },
+    {
+      "id": "B03",
+      "text": "停下！心理学发现：凡是靠硬扛的自律，第一天就注定失败。",
+      "en": "Stop. Psychology proves any habit built on brute force fails from day one."
+    },
+    {
+      "id": "B04",
+      "text": "越自律，越容易崩溃？芝加哥大学实验揭秘：靠意志力硬扛，正在毁掉你的行动力。",
+      "en": "Why willpower fails: the University of Chicago study exposing toxic self-discipline."
+    },
+    {
+      "id": "B05",
+      "text": "靠意志力硬扛的自律，就像用手机仅剩百分之一的电量去跑大型游戏，注定随时关机。",
+      "en": "Willpower-driven discipline is like running a heavy game on one percent battery—it is guaranteed to crash."
+    },
+    {
+      "id": "B06",
+      "text": "意志力本就是有限的消耗品，大众却常把痛苦程度误当成努力程度。",
+      "en": "Willpower is a finite resource, yet most people mistake suffering for real effort."
+    },
+    {
+      "id": "B07",
+      "text": "越煎熬越觉得自己自律。强迫用最枯燥的方式硬熬，只会透支你的内在动力。",
+      "en": "Equating pain with progress, we force the dullest grind and drain our intrinsic motivation."
+    },
+    {
+      "id": "B08",
+      "text": "大脑会把目标和痛苦死死焊接在一起，最终触发保护性的逃避与崩溃。",
+      "en": "Your brain welds the goal directly to pain, inevitably triggering burnout and avoidance."
+    },
+    {
+      "id": "B09",
+      "text": "就像咬牙把巨石推上陡坡，每一步都在对抗惰性，一松手就滑回原点。",
+      "en": "Like pushing a boulder uphill—fighting inertia drains your tank, and one slip rolls it back."
+    },
+    {
+      "id": "B10",
+      "text": "真正能长期坚持的行为靠什么？芝加哥大学的菲什巴赫与伍利团队做了追踪实验。",
+      "en": "What actually sustains long-term habits? Ayelet Fishbach and Kaitlin Woolley at Chicago Booth tested this."
+    },
+    {
+      "id": "B11",
+      "text": "他们对比了两类人：一组盯着长远多重要硬撑，另一组只选当下最享受的做法。",
+      "en": "They compared people chasing long-term importance against those choosing immediate enjoyment."
+    },
+    {
+      "id": "B12",
+      "text": "连续追踪两个月后，真正完成计划的人群里，靠过程开心坚持的远超硬撑派。",
+      "en": "Two months later, long-term achievers were overwhelmingly those who genuinely enjoyed the process."
+    },
+    {
+      "id": "B13",
+      "text": "因为大脑需要即时正反馈来维持回路：没有快乐和获得感，系统就会自动停摆。",
+      "en": "Your brain relies on immediate reward to sustain behavior—without instant payoff, the circuit shuts down."
+    },
+    {
+      "id": "B14",
+      "text": "靠硬扛就像百分之一电量跑两公里就熄火；而愉悦感就像光能自循环引擎，越跑越满电。",
+      "en": "Brute force stalls at mile two; enjoyment works like a solar self-charging engine, recharging as it runs."
+    },
+    {
+      "id": "B15",
+      "text": "真正能让你走完十公里的，从来不是终点的奖杯，而是脚下每一步的轻快。",
+      "en": "What carries you ten miles is never the trophy at the finish line, but the lightness of each step along the way."
+    },
+    {
+      "id": "B16",
+      "text": "别再用重锤砸锁震伤自己！在目标里切出一小块定制钥匙，就像冲浪一样顺势前行。",
+      "en": "Stop smashing a lock with a hammer—turn a tailored key and surf the wave of active willingness."
+    },
+    {
+      "id": "B17",
+      "text": "第一招，愉悦感嫁接：只在运动时听最爱的播客，沃顿实验让健身频率暴涨百分之五十一！",
+      "en": "Tool one, Temptation Bundling: pair a dull task with a favorite podcast—Wharton boosted gym visits by fifty-one percent."
+    },
+    {
+      "id": "B18",
+      "text": "第二招，微缩颗粒度：别上来挑战高难度，先用顺手的一小步拿稳我做到了的获得感。",
+      "en": "Tool two, Micro-Wins: skip high-friction starts and take one easy win to spark an immediate sense of pride."
+    },
+    {
+      "id": "B19",
+      "text": "第三招，替换枯燥入口：练字先写喜欢的句子，从自带爽感的部分切入，留住好奇心。",
+      "en": "Tool three, Gamify the Entry: write your favorite quotes first instead of grinding dry drills."
+    },
+    {
+      "id": "B20",
+      "text": "一旦有了期待感、获得感和好奇心，行动就不再是苦差，而是主动想做的意愿。",
+      "en": "With anticipation, micro-wins, and curiosity, discipline stops feeling forced and turns into active willingness."
+    },
+    {
+      "id": "B21",
+      "text": "撕掉三分钟热度的标签吧！那不是你性格有缺陷，是大脑在反抗反人性的系统。",
+      "en": "Peel off the three-minute passion label—it is not a character flaw, just your brain protesting a joyless system."
+    },
+    {
+      "id": "B22",
+      "text": "别再用自我否定惩罚自己，那只是你的大脑，在拒绝一场没有回报的苦役。",
+      "en": "Stop shaming yourself—that is just your brain refusing unpaid, joyless labor."
+    },
+    {
+      "id": "B23",
+      "text": "顶级自律的秘密，从来不是学会忍受痛苦，而是学会在目标里制造快乐。",
+      "en": "The secret to elite discipline is not tolerating pain; it is engineering joy into the process."
+    },
+    {
+      "id": "B24",
+      "text": "顺着愉悦与成就感去行动，坚持不再是痛苦的消耗，而是水到渠成的主动意愿。",
+      "en": "Driven by joy and reward, consistency stops feeling like punishment and becomes effortless willingness."
+    }
+  ]
+}
