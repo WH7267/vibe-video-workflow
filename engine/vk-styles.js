@@ -21,14 +21,8 @@
   function apply(fr, profile, t) {
     if (!profile) return;
     const p = profile.palette;
-    if (profile.id === 'night') {
-      fr.look.bg = 'night';
-      fr.look.bloom = profile.look.bloom;
-      fr.look.grain = profile.look.grain;
-      return;
-    }
-    if (profile.id === 'gilt') {
-      fr.look.bg = 'gilt';
+    if (profile.id === 'obsidian' || profile.id === 'night' || profile.id === 'gilt') {
+      fr.look.bg = profile.id;
       fr.look.bloom = profile.look.bloom;
       fr.look.grain = profile.look.grain;
       return;
@@ -60,8 +54,8 @@
   }
 
   function caption(fr, t, list, profile, opts = {}) {
-    if (!profile || profile.id === 'night' || profile.id === 'gilt' || profile.id === 'flat') {
-      G.VKit.subs(fr, t, list, profile ? profile.id : 'night', opts);
+    if (!profile || profile.id === 'obsidian' || profile.id === 'night' || profile.id === 'gilt' || profile.id === 'flat') {
+      G.VKit.subs(fr, t, list, profile ? profile.id : 'obsidian', opts);
       return;
     }
     const active = list.filter(s => t >= s.a && t <= s.b);

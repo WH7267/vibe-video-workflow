@@ -501,6 +501,19 @@
   }
 
   const BG = {
+    obsidian(x, t, o = {}) {
+      x.fillStyle = '#060403';
+      x.fillRect(0, 0, W, H);
+      const cy = o.cy == null ? 0.44 : o.cy;
+      const g = x.createRadialGradient(W * 0.5, H * cy, 0, W * 0.5, H * cy, W * 0.56);
+      g.addColorStop(0, rgba('#1F150C', 0.78 * (o.pool == null ? 1 : o.pool)));
+      g.addColorStop(0.55, rgba('#140D07', 0.28 * (o.pool == null ? 1 : o.pool)));
+      g.addColorStop(1, rgba('#060403', 0));
+      x.fillStyle = g;
+      x.fillRect(0, 0, W, H);
+      dust(x, t, 28, o.dustColor || '#DFC79A', o.dust == null ? 0.65 : o.dust);
+      vignette(x, 0.68);
+    },
     gilt(x, t, o = {}) {
       const warm = o.warm == null ? 1 : o.warm;
       const base = mix('#030306', '#070401', warm), mid = mix('#10131C', '#271B10', warm);
@@ -733,10 +746,10 @@
     });
   }
 
-  function snapBars(contentSec, bpm = 112.9, unitBars = 4) {
+  function snapBars(contentSec, bpm = 112.9, unitBars = 1) {
     const beat = 60 / bpm;
     const bar = beat * 4;
-    const step = Math.max(1, unitBars || 4);
+    const step = Math.max(1, unitBars || 1);
     const bars = Math.max(step, Math.ceil(Math.max(1, contentSec) / bar / step) * step);
     return {
       bpm, beat, bar, bars,

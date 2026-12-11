@@ -1,6 +1,26 @@
 {
   "styles": [
     {
+      "id": "obsidian",
+      "name": "黑金丝绒",
+      "en_name": "Obsidian Gold",
+      "world": "A",
+      "font": "serif",
+      "palette": {
+        "bg": "#060403",
+        "ink": "#F2ECE1",
+        "accent": "#E5C67E",
+        "secondary": "#D9583C",
+        "muted": "#8F8579"
+      },
+      "look": { "bloom": 0.28, "grain": 0.035 },
+      "motion": { "duration": 2.0, "fps": 30, "easing": "out3" },
+      "signature": ["深黑褐炭底与暗琥珀中心微光", "70%+克制留白", "香槟金细线演化", "朱红转折警示"],
+      "use_cases": ["频道默认主风格", "认知心理", "人生选择", "商业财经", "科学史与科普"],
+      "recipe": ["保持黑/金/褐统一基调禁止掺入冷蓝底", "主线用1.5-2px象牙金发光细线", "负面转折才点亮朱红"],
+      "avoid": ["大面积亮蓝色发光", "高饱和赛博光斑", "花哨星点背景"]
+    },
+    {
       "id": "night",
       "name": "夜曲",
       "en_name": "Night Cinema",

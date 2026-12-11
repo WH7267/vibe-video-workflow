@@ -4,7 +4,7 @@
 Usage:
   python scripts/new_film.py --list-styles
   python scripts/new_film.py --describe-style night
-  python scripts/new_film.py projects/my_topic --style night --mode silent --title "片名" --duration 90
+  python scripts/new_film.py projects/my_topic --style obsidian --mode narrated --title "片名" --duration 90
   python scripts/new_film.py projects/my_topic --style hud --mode narrated --title "片名" --duration 60
 """
 import argparse
@@ -25,7 +25,7 @@ def load_styles():
 def main():
     parser = argparse.ArgumentParser(description="Scaffold a Vibe Knowledge Studio project")
     parser.add_argument("project", nargs="?", help="Target project directory")
-    parser.add_argument("--style", default="night", help="Style ID (see --list-styles)")
+    parser.add_argument("--style", default="obsidian", help="Style ID (default: obsidian black/gold/amber; see --list-styles)")
     parser.add_argument("--mode", default="narrated", choices=("narrated", "silent"), help="Edge-TTS narrated film (default) or silent subtitle film")
     parser.add_argument("--title", default="未命名专题", help="Film Chinese title")
     parser.add_argument("--en-title", default="Untitled Topic", help="Film English title")
@@ -73,7 +73,7 @@ def main():
             f"# 《{args.title}》分镜表\n\n"
             f"- **模式**：{args.mode}\n"
             f"- **风格**：{args.style}（{prof['name']}）\n"
-            f"- **时长**：{f'{args.duration:g}s+' if args.duration > 0 else '活性时长（按讲透内容自动向上对齐 4 小节乐句）'} · 112.9 BPM 卡点 · {args.fps} fps\n\n"
+            f"- **时长**：{f'{args.duration:g}s+' if args.duration > 0 else '活性时长（结尾仅留 3–5 秒收束，按 1 小节 2.13s 对齐）'} · 112.9 BPM 卡点 · {args.fps} fps\n\n"
             "| # 时间 | 字幕 / 旁白 | 画法（六选一/不画） | 屏上是什么，在干什么 | 屏上小字 | 观众明白了什么 | 声音 |\n"
             "|---|---|---|---|---|---|---|\n"
             "| 1 · 0.4-4.2 | （黄金开场钩子 <=15字：零行话、只画1个单焦点动作且必须与片名同题） | 亲自试 | | | （外行3秒能看懂的问题） | chord + tick |\n"
@@ -132,9 +132,10 @@ def main():
             "  const MARKS = [\n"
             "    { t: 0.4, no: '01', zh: '引', en: 'HOOK' },\n"
             "  ];\n"
-            "  /* Content-driven adaptive timing: aligned to narration timeline + snapped UP to 4-bar phrase @ 112.9 BPM */\n"
-            f"  const CONTENT_END = Math.max({args.duration}, (TL && TL.total_dur) || 0, ...SUBS.map(s => s.b), 12) + 1.5;\n"
-            "  const T = VK.snapBars(CONTENT_END, 112.9, 4);\n"
+            "  /* Content-driven adaptive timing: aligned to narration + 3-5s outro, snapped UP to 1-bar beat @ 112.9 BPM */\n"
+            "  const LAST_SUB_END = SUBS.length ? SUBS[SUBS.length - 1].b : 12;\n"
+            f"  const CONTENT_END = Math.max({args.duration}, (TL && TL.total_dur ? TL.total_dur + 1.8 : 0), LAST_SUB_END + 3.0, 12);\n"
+            "  const T = VK.snapBars(CONTENT_END, 112.9, 1);\n"
             "  const { bpm: BPM, beat: BEAT, bar: BAR, dur: DUR, bT } = T;\n\n"
             "  VK.film({\n"
             "    dur: DUR,\n"
@@ -144,10 +145,10 @@ def main():
             "    draw(fr, t) {\n"
             "      VStyles.apply(fr, PROFILE, t);\n"
             "      K.watermark(fr, null, 0.85, { lang: LANG });\n"
-            "      K.chapterMark(fr, t, MARKS, DUR);\n\n"
-            "      // Lock key scene cuts & SFX onto narration beats / 112.9 BPM\n"
+            "      K.chapterMark(fr, t, MARKS, DUR, { theme: PROFILE.id });\n\n"
+            "      // Lock key scene cuts & SFX onto narration beats / 112.9 BPM (black-gold gilt title card)\n"
             "      if (t >= TITLE_AT && t <= TITLE_AT + BAR * 2.5) {\n"
-            f"        K.titleNight(fr, t - TITLE_AT, {{ badge: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, sub: LANG === 'en' ? 'SUBTITLE' : '副标题', en: LANG === 'en' ? {json.dumps(args.title, ensure_ascii=False)} : {json.dumps(args.en_title, ensure_ascii=False)}, a: fade(t, TITLE_AT, TITLE_AT + BAR * 2.5, 0.5, 0.6) }});\n"
+            f"        K.titleGilt(fr, t - TITLE_AT, {{ la: LANG === 'en' ? 'VIBE CATPEDIA' : '猫知大赏 · VIBE CATPEDIA', zh: LANG === 'en' ? {json.dumps(args.en_title, ensure_ascii=False)} : {json.dumps(args.title, ensure_ascii=False)}, tag: LANG === 'en' ? 'CORE QUESTION' : '副标题', tagDy: 190, size: LANG === 'en' ? 104 : 132, track: LANG === 'en' ? 6 : 16, a: fade(t, TITLE_AT, TITLE_AT + BAR * 2.5, 0.45, 0.55) }});\n"
             "      }\n"
             "      fr.sfx(0.4, 'chord', {});\n"
             "      fr.sfx(TITLE_AT, 'bloom', {});\n\n"

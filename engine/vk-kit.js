@@ -8,6 +8,10 @@
   const { W, H, clamp, lerp, seg, smooth, ss, E, fade, hash, rng, rgba, mix } = G.VK;
 
   const PAL = {
+    obsidian: {
+      ink: '#F2ECE1', gold: '#E5C67E', goldHi: '#F7E7BD', goldLo: '#B38C45',
+      red: '#D9583C', seal: '#C94027', dim: '#BFB5A7', mute: '#8F8579', faint: '#524A42', ivory: '#F5EFE4',
+    },
     gilt: {
       ink: '#E8E3D9', gold: '#DDBD74', goldHi: '#F4E0B7', goldLo: '#B98A3E',
       red: '#D9583C', seal: '#C94027', dim: '#C4BBB1', mute: '#94908B', faint: '#5D5D5F', ivory: '#F1E8D6',
@@ -43,6 +47,7 @@
   }
 
   const SUB = {
+    obsidian: { font: 'serif', size: 48, big: 62, huge: 76, enBase: 43, enBig: 50, track: 0.08, y: 914, secY: 984, secSize: 31, stagger: 0.05, rise: 0.24, shadow: 0.90 },
     gilt:  { font: 'serif',  size: 48, big: 62, huge: 76, enBase: 43, enBig: 50, track: 0.08, y: 914, secY: 984, secSize: 31, stagger: 0.05, rise: 0.26, shadow: 0.90 },
     flat:  { font: 'sans',   size: 48, big: 56, huge: 64, enBase: 42, enBig: 48, track: 0.07, y: 916, secY: 984, secSize: 31, stagger: 0.05, rise: 0.20, shadow: 0.80 },
     night: { font: 'serifr', size: 42, big: 48, huge: 54, enBase: 40, enBig: 46, track: 0.10, y: 918, secY: 984, secSize: 31, enY: 984, enSize: 31 },
@@ -108,7 +113,7 @@
         const secW = fr.measure(secText, { font: secFont, size: secSize, track: secTrack });
         if (secW > 1360) secSize *= 1360 / secW;
         const secY = s.secY || s.enY || st.secY || st.enY || 984;
-        const secCol = style === 'gilt' ? '#B9B0A4' : style === 'flat' ? '#D8CFBF' : pal.en;
+        const secCol = (style === 'gilt' || style === 'obsidian') ? '#B5AAA0' : style === 'flat' ? '#D8CFBF' : pal.en;
         fr.text(secText, W / 2, secY, {
           font: secFont, size: secSize, track: secTrack, color: secCol,
           a: fade(t, s.a + 0.14, s.b, 0.36, 0.36), shadow: 0.78, shadowBlur: 10, shadowY: 2,
@@ -167,18 +172,22 @@
     });
   }
 
-  function chapterMark(fr, t, marks, end = 1e9) {
+  function chapterMark(fr, t, marks, end = 1e9, opts = {}) {
     let i = -1;
     for (let j = 0; j < marks.length; j++) if (t >= marks[j].t) i = j;
     if (i < 0) return;
     const m = marks[i], nx = marks[i + 1] ? marks[i + 1].t : end;
     const k = fade(t, m.t, nx, 0.7, 0.5) * 0.92;
     if (k <= 0) return;
+    const warm = !opts.theme || opts.theme === 'obsidian' || opts.theme === 'gilt';
+    const subCol = warm ? '#8F8579' : '#64748B';
+    const titleCol = warm ? '#E8DFD1' : '#CBD5E1';
+    const lineCol = warm ? '#B98A3E' : '#8FA3B5';
     let x = 100;
-    x += fr.text(m.no, x, 88, { font: 'mono', size: 15, track: 3, color: '#64748B', align: 'l', a: k }) + 18;
-    x += fr.text(m.zh, x, 87, { font: 'serifr', size: 22, track: 3, color: '#CBD5E1', align: 'l', a: k }) + 16;
-    fr.text(m.en, x, 88, { font: 'mono', size: 13, track: 4, color: '#64748B', align: 'l', a: k });
-    fr.line(100, 110, 100 + 260 * ss(t, m.t, m.t + 0.9), 110, { w: 1, color: '#8FA3B5', a: 0.26 * k, cap: 'butt' });
+    x += fr.text(m.no, x, 88, { font: 'mono', size: 15, track: 3, color: subCol, align: 'l', a: k }) + 18;
+    x += fr.text(m.zh, x, 87, { font: 'serifr', size: 22, track: 3, color: titleCol, align: 'l', a: k }) + 16;
+    fr.text(m.en, x, 88, { font: 'mono', size: 13, track: 4, color: subCol, align: 'l', a: k });
+    fr.line(100, 110, 100 + 260 * ss(t, m.t, m.t + 0.9), 110, { w: 1, color: lineCol, a: 0.28 * k, cap: 'butt' });
   }
 
   function seal(fr, cx, cy, hw, chs, a = 1, o = {}) {

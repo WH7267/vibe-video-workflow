@@ -31,9 +31,10 @@ description: >
 7. **一屏一件事，颜色即语义，字卡与双语双行字幕清晰无遮挡**：成片固定 **`1920×1080 @ 30fps`**；中文版上方为中文主字幕（`42–48px`）、下方为英文第二翻译字幕（**`34px`**，较原 `31px` 再加大 10%），英文版上方为英文主字幕（`lorab` 加粗 `43px`）、下方为中文第二翻译字幕（**`31px`**）；中间主舞台字卡/图表核心文字须达到 `24–34px`（大数字 `50–122px`、最小标注不低于 `18–20px`）并同步加宽框体（详见 [visualization-design.md](references/visualization-design.md) 第五、六节）。
 8. **事实与示意明确标注**：年份、人名、论文出处写入 `facts.md` 并上屏；模拟或比例压缩处必须写明“示意”。
 9. **固定频道品牌双角水印**：所有成片必须调用 `K.watermark(fr, null, 0.85, { lang: LANG })`（使用 `engine/brand/cat_logo.png` 鎏金坐猫星辉图标），自动绘制左上角 `30px` 标（中文 `猫知大赏 · Vibe Catpedia` / 英文 `Vibe Catpedia · @VibeCatpedia`）与右下角放大 10% 的 `46px` 半透明角标（中文 `猫知大赏` / 英文 `Vibe Catpedia`），禁止替换为其他频道名称。
-10. **默认双语旁白（恒定低底音无闪避）+ 活性时长卡点 + 按主题归档**：
-   - **默认启用有旁白模式**：`new_film.py` 默认生成 `narration.json`（中文 `zh-CN-YunxiNeural`，英文 `en-US-AndrewNeural`），先跑 `tts.py` 得出双语 `timeline_<lang>.json` 再由 `VK.loadTimeline(LANG)` 驱动字幕时间，确保说话自然不被压缩，再用 `VK.snapBars(contentEnd, 112.9, 4)` 向上对齐 4 小节乐句（`bT(bar)` 卡拍）。
-   - **BGM 恒定底音不闪避**：混音时默认配乐为 `assets/music/vibe_doc_112_9_aggro.m4a`；挂载 `--tts` 时不使用会起起伏伏的 `sidechaincompress` 动态闪避，而是直接按 `--tts-bed-db -10.0` 将 BGM+音效恒定压在低底音水平。
+10. **默认黑金褐质感 `obsidian` + 双语旁白（恒定低底音无闪避）+ 3–5 秒收束结尾 + 按主题归档**：
+   - **唯一固定主风格 `obsidian`**：默认锁定“黑金丝绒”（深黑褐炭底 `#060403` + 微暖琥珀光池 + 70% 留白 + 香槟金细线 + 朱红点缀），配合 `K.titleGilt` 与 `{ theme: 'obsidian' }`，严禁再默认出偏蓝 `night` 风格。
+   - **默认启用有旁白模式**：`new_film.py` 默认生成 `narration.json`（中文 `zh-CN-YunxiNeural`，英文 `en-US-AndrewNeural`），先跑 `tts.py` 得出双语 `timeline_<lang>.json` 再由 `VK.loadTimeline(LANG)` 驱动字幕时间，确保说话自然不被压缩，再用 **`VK.snapBars(CONTENT_END, 112.9, 1)` 按单小节（`2.13s`）收尾**，让片尾仅留 **3–5 秒**余韵即结束（禁止对齐 4 小节干等 ~10 秒）。
+   - **BGM 恒定更低底音不闪避（再调低 15%）**：混音时默认配乐为 `assets/music/vibe_doc_112_9_aggro.m4a`（纯配乐 `--bgm-db -8.5`）；挂载 `--tts` 时不使用会起起伏伏的 `sidechaincompress` 动态闪避，而是直接按 **`--tts-bed-db -12.0`** 将 BGM+音效恒定压在柔和背景底音水平。
    - **双语成片自动归档**：每次默认同时制作中/英独立双版，`META` 配置 `exportZh` / `exportEn` 后 Windows 本机自动分别存至 **`F:\完整影片-CH\`** 与 **`F:\完整影片-EN\`**。
 
 ---
@@ -56,7 +57,7 @@ description: >
 ### 第 1 步：建工程与核查事实
 新专题目录统一采用 **`projects/<中文主题>_<英文简写>`**（如 `projects/最大化陷阱_maximizers_trap`），方便在目录中一眼识别主题：
 ```bash
-python scripts/new_film.py "projects/中文主题_english_slug" --style night --mode narrated --title "片名" --en-title "English Title"
+python scripts/new_film.py "projects/中文主题_english_slug" --style obsidian --mode narrated --title "片名" --en-title "English Title"
 ```
 填写 `facts.md` 与 `narration.json`（中/英双语逐句文案）。
 
