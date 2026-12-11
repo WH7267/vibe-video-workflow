@@ -1,16 +1,15 @@
 /* 《别再向外寻找安全感了！唤醒你身体里的“全盛姿态”，去拿下真正想做的事》
  * Stop Doubting Yourself: How to Unlock Your "Prime State" From Past Wins
  *
- * Style: night (夜曲 · 深空暗场 #060A14 · 全盛琥珀金 #F8D893 · 冰青 #64E3F6 · 焦虑警示红 #E84B75 · 心锚绿 #34D399)
- * Mode: silent bilingual (?lang=zh | ?lang=en), dual-line subtitles via K.subs
- * Duration: snapped to 4-bar phrases @ 112.9 BPM via VK.snapBars (112 bars = 238.09s)
+ * Style: night (夜曲 · 深空暗场 #060A14 · 全盛暖金 #F8D893 · 聚焦冰青 #64E3F6 · 焦虑警红 #E84B75 · 行动翠绿 #34D399)
+ * Mode: narrated bilingual (?lang=zh | ?lang=en), Edge-TTS timeline-driven + dual-line subtitles via K.subs
+ * Duration: synced to audio/timeline_<lang>.json and snapped UP to 4-bar phrases @ 112.9 BPM via VK.snapBars
  * Verified primary sources:
- * - Coates, J. M., & Herbert, J. (2008), PNAS 105(16), 6167–6172: Winner effect (+74% testosterone) & uncertainty cortisol
- * - Fuxjager, M. J., & Marler, C. A. (2010), PNAS 107(27), 12393–12398 & Robertson, I. H. (2012): Androgen receptor upregulation
- * - Bandura, A. (1977), Psychological Review 84(2), 191–215: Self-Efficacy & Mastery Experiences
- * - Speer, M. E., & Delgado, M. R. (2017), Nature Human Behaviour 1, 0093: Positive memory recall buffers acute cortisol
- * - Sheldon, K. M., & Elliot, A. J. (1999), JPSP 76(3), 482–497: Self-Concordance Model
- * Pure deterministic seek(t) — uses VK.hash only, zero cross-frame mutable state.
+ * - Coates, J. M., & Herbert, J. (2008), PNAS 105(16), 6167–6172 (17 London traders; testosterone & cortisol)
+ * - Oyegbile, T. O., & Marler, C. A. (2005), Hormones & Behavior 48(3), 259–267 (Winner Effect)
+ * - Fuxjager, M. J., et al. (2010), PNAS 107(27), 12393–12398 (Androgen receptor sensitization)
+ * - Bandura, A. (1977), Psychological Review 84(2), 191–215 (Self-Efficacy & Mastery Experiences #1)
+ * Pure deterministic seek(t) — uses VK.hash only, zero cross-frame mutable state, pure vector icons (no emojis).
  */
 (function () {
   'use strict';
@@ -22,13 +21,6 @@
 
   const BPM = 112.9;
   const BEAT = 60 / BPM;
-  const BAR = BEAT * 4;
-  const bT = bar => bar * BAR;
-
-  /* Content-driven adaptive timing snapped up to 4-bar phrase */
-  const CONTENT_END = bT(110.8);
-  const T = VK.snapBars(CONTENT_END, BPM, 4);
-  const DUR = T.dur; // 112 bars = 238.09s (~3m 58s)
 
   const PAL = {
     bg: '#060A14',
@@ -63,1018 +55,1170 @@
     look: { bloom: 0.72, grain: 0.04 },
   };
 
-  /* ---------- Bilingual Dual-Line Subtitles ---------- */
-  const SUBS = [
-    /* Act I: Hook & Title Card (Bars 0 - 12) */
-    {
-      a: 0.25, b: bT(3.9) - 0.08,
-      zh: '面对未知的未来，你是不是总觉得自己{!“还没准备好”}、{!“能力还不够”}？',
-      en: 'Facing an uncertain future, do you feel {!unprepared}—or {!not good enough}?',
-    },
-    {
-      a: bT(3.9), b: bT(6.95),
-      zh: '其实你怕的从不是能力不足，而是忘了那个{咬紧牙关、死磕到底}的自己。',
-      en: 'Truth is, you don’t lack ability—you’ve forgotten the version of you that {conquered hard odds}.',
-    },
-    {
-      a: bT(7.05), b: bT(11.9),
-      zh: '别再向外寻找安全感了！唤醒你的{“全盛姿态”}，去拿下真正想做的事。',
-      en: 'Stop doubting yourself: unlock your {“prime state”} from past wins.',
-      big: 1,
-    },
-    /* Act II: Outward Anxiety vs. Inward Reserve & Direction Calibration (Bars 12 - 35) */
-    {
-      a: bT(12.1), b: bT(17.6) - 0.08,
-      zh: '现代人最大的盲区，是{!向外求认可}、向未来借焦虑，却忘了{向内唤醒储备}。',
-      en: 'Our blind spot is {!chasing validation} and borrowing future anxiety—ignoring our {inner reserve}.',
-    },
-    {
-      a: bT(17.6), b: bT(23.5) - 0.08,
-      zh: '越盯着未知的困难，{!皮质醇}飙升越快，大脑算力就被内耗彻底占满。',
-      en: 'The more you stare at unknown hurdles, {!cortisol} spikes—crowding out mental bandwidth.',
-    },
-    {
-      a: bT(23.5), b: bT(29.5) - 0.08,
-      zh: '没有方向地盲目自律只会更累；行动必须始于一件{“真正想做的事”}。',
-      en: 'Aimless self-improvement breeds stress; drive begins with a goal you {genuinely care about}.',
-    },
-    {
-      a: bT(29.5), b: bT(34.9),
-      zh: '先校准航向，再点燃引擎——只有找准{北极星}，潜能才有地方释放。',
-      en: 'Lock onto your {North Star} first—once direction is clear, your engine finally ignites.',
-    },
-    /* Act III: The Psychology & Neuroscience Behind Your Prime State (Bars 35 - 68) */
-    {
-      a: bT(35.1), b: bT(41.0) - 0.08,
-      zh: '所谓“全盛姿态”，不是过去的纪念品，而是可随时调用的{神经潜能库}。',
-      en: 'Your “prime state” isn’t a dusty souvenir—it’s a {live neural database} ready anytime.',
-    },
-    {
-      a: bT(41.0), b: bT(47.5) - 0.08,
-      zh: '从记忆库抽出一段“微全盛画面”，就能瞬间接通地底那台{全盛发电机}。',
-      en: 'Pull one micro-win reel from memory, and you plug straight into your {prime generator}.',
-    },
-    {
-      a: bT(47.5), b: bT(54.5) - 0.08,
-      zh: '生物学的{胜利者效应}证实：过往胜仗会重塑激素与回路，连胜期睾酮飙升 {+74%}。',
-      en: 'The {Winner Effect} is biological: winning streaks reshape neural circuits and surge testosterone {+74%}.',
-    },
-    {
-      a: bT(54.5), b: bT(61.5) - 0.08,
-      zh: '班杜拉也证明：{“我能做到”的自我效能感}，比客观能力更能决定实战发挥。',
-      en: 'Bandura proved {self-efficacy}—believing “I can do it”—shapes outcomes more than raw talent.',
-      big: 1,
-    },
-    {
-      a: bT(61.5), b: bT(67.9),
-      zh: '主动提取胜仗记忆作{“心锚”}，大脑会直接压低皮质醇，瞬间重建笃定感。',
-      en: 'Recalling past wins as an {“anchor”} buffers acute cortisol and restores calm certainty.',
-    },
-    /* Act IV: The 3-Step Reboot Loop (Bars 68 - 94) */
-    {
-      a: bT(68.1), b: bT(74.5) - 0.08,
-      zh: '重启只需极简三步——第一步：放下空想，锁定一件此刻{真正想做的事}。',
-      en: 'Reboot in three simple steps—First: drop overthinking and {lock one true goal}.',
-    },
-    {
-      a: bT(74.5), b: bT(81.5) - 0.08,
-      zh: '第二步：调出记忆里最拼命的一帧{“微全盛画面”}，把当时的体感拉回此刻。',
-      en: 'Second: pull your grittiest {micro-prime frame} from memory and bring that physical grit back.',
-    },
-    {
-      a: bT(81.5), b: bT(88.5) - 0.08,
-      zh: '第三步：带着“我早就征服过困境”的{笃定感}迈出第一步，推倒第一块骨牌。',
-      en: 'Third: step forward with {certainty} that you’ve beaten tough odds—topple domino one.',
-    },
-    {
-      a: bT(88.5), b: bT(93.9),
-      zh: '自我提升不是痛苦地扮演别人，而是先找准方向，再{唤醒最好的自己}。',
-      en: 'Self-improvement isn’t imitating others—it’s finding what matters and {waking your best self}.',
-      big: 1,
-    },
-    /* Act V: Unlocking the Myth & Loop Closure (Bars 94 - 112) */
-    {
-      a: bT(94.1), b: bT(100.0) - 0.08,
-      zh: '你缺的从不是重头再来的本事，只是需要一个开关，把{强者意识}重新接通。',
-      en: 'You never lacked what it takes—you just needed a switch to {reconnect dormant strength}.',
-    },
-    {
-      a: bT(100.0), b: bT(105.5) - 0.08,
-      zh: '罗盘定好方向、记忆接通电源，曾经赢过的你，随时都能在当下{重现全盛}。',
-      en: 'Compass locked, memory plugged in—the version of you that won before is {ready on command}.',
-    },
-    {
-      a: bT(105.5), b: bT(111.5),
-      zh: '别再向未知讨要安全感了——你本来就赢过，现在，去拿下{真正想做的事}！',
-      en: 'Stop begging the future for certainty—you’ve won before. Now go {claim what matters}!',
-      big: 1,
-    },
+  /* ---------- Fallback Subtitles (timings overridden automatically by audio/timeline_<lang>.json) ---------- */
+  const FALLBACK_SUBS = [
+    { id: 'B01', a: 0.40, b: 3.10, zh: '面对大事，总觉得{!还没准备好}？', en: 'Facing a big leap, do you feel {!unready}?' },
+    { id: 'B02', a: 3.38, b: 8.10, zh: '总盯着未知的困难打转，你却忘了，曾经那个{咬牙死磕到底}的自己。', en: 'Fixating on unknown hurdles, you forget the version of you that {pushed through}.' },
+    { id: 'B03', a: 8.38, b: 13.80, zh: '别再向外寻找安全感了！唤醒身体里的{全盛姿态}，去拿下真正想做的事。', en: 'Stop doubting yourself: unlock your {prime state} from past wins.', big: 1 },
+    { id: 'B04', a: 14.08, b: 19.30, zh: '你怕的从来不是能力不足，今天教你用心理学开关，{几秒重连}最强状态。', en: 'You don’t lack ability—psychology shows how to {reactivate your peak} in seconds.' },
+    { id: 'B05', a: 19.58, b: 25.40, zh: '现代人最大的消耗，就是一边向外找认可，一边提前向未知的未来{!借焦虑}。', en: 'Our biggest drain is chasing approval while {!borrowing anxiety} from the future.' },
+    { id: 'B06', a: 25.68, b: 31.40, zh: '大脑越盯着未发生的高墙，压力激素{!皮质醇}就越高，把人死死冻在原地。', en: 'Staring at future walls spikes {!cortisol}—freezing you in place.' },
+    { id: 'B07', a: 31.68, b: 37.60, zh: '真正的成长从不是痛苦地扮演别人，而是停下盲目折腾，{向内挖出原有储备}。', en: 'Real growth isn’t forcing a mask—it’s {tapping the power} already inside.' },
+    { id: 'B08', a: 37.88, b: 44.00, zh: '但在点火之前必须先看清方向：没有真正渴望的目标，{!盲目努力}只会越跑越累。', en: 'Before igniting that power, check your aim—{!aimless effort} only drains you.' },
+    { id: 'B09', a: 44.28, b: 50.00, zh: '唯有先锁定一件{真正想拿下的事}，大脑分散的能量才会瞬间收束成激光。', en: 'Lock onto one {goal that truly matters}, and scattered energy sharpens into a laser.' },
+    { id: 'B10', a: 50.28, b: 56.20, zh: '方向定好了，能量从哪来？答案就埋在你脚下——那台沉睡的{全盛发电机}。', en: 'Direction is set. Where does the drive come from? Your dormant {prime generator}.' },
+    { id: 'B11', a: 56.48, b: 62.40, zh: '你巅峰时的果断与专注，不是封在过去的纪念品，而是{可随时调用的神经资源}。', en: 'Your past grit isn’t a locked souvenir—it is {live neural fuel} ready on demand.', big: 1 },
+    { id: 'B12', a: 62.68, b: 69.00, zh: '神经科学称之为{胜利者效应}：剑桥与威斯康星大学研究揭开了它的生理密码。', en: 'Neuroscience calls it the {Winner Effect}—Cambridge and Wisconsin reveal its biology.' },
+    { id: 'B13', a: 69.28, b: 75.80, zh: '一次胜利会推高{多巴胺与睾酮}，并重塑动机脑区受体，让你在下一关更敢出手。', en: 'A win boosts {dopamine & testosterone} while priming motivation circuits for the next battle.' },
+    { id: 'B14', a: 76.08, b: 82.40, zh: '就像一颗微小胜利的金石推倒骨牌，触发{成功、自信、更大突破}的连锁波纹。', en: 'Like a tiny golden stone toppling dominoes: {success fuels confidence}, sparking bigger wins.' },
+    { id: 'B15', a: 82.68, b: 89.20, zh: '心理学家班杜拉在 1977 年指出，{“我能做到”的自我效能感}，远比天赋更关键。', en: 'In 1977, Albert Bandura proved believing {“I can do this”} outweighs raw talent.', big: 1 },
+    { id: 'B16', a: 89.48, b: 96.00, zh: '在他总结的四大信心来源里，排第一的不是别人夸奖，而是你{亲身赢过的铁证}。', en: 'Of his four confidence sources, nothing beats {Mastery Experiences}—battles you won.' },
+    { id: 'B17', a: 96.28, b: 103.00, zh: '不管是考前三十天死磕，还是练腿力竭顶起最后一组，都在你的{微全盛胶片库}里。', en: 'Exam sprints or that final gym rep—every triumph lives in your {micro-prime archive}.' },
+    { id: 'B18', a: 103.28, b: 110.00, zh: '主动抽出一卷高光胶片回放，把功劳归因于自己的韧性，就是最强的{积极心锚}。', en: 'Cueing one vivid reel—and crediting your own grit—fires a {behavioral anchor}.' },
+    { id: 'B19', a: 110.28, b: 116.80, zh: '一根记忆导线瞬间接通地下发电机，大脑立刻从恐惧退缩切换为{全速迎战状态}。', en: 'One memory cable plugs in, flipping your brain from threat mode into {prime drive}.' },
+    { id: 'B20', a: 117.08, b: 123.50, zh: '你从不缺重头再来的本事，只需要{三步开关}，低成本重启咬住不松口的自己。', en: 'You never lacked strength—just a {three-step switch} to reboot your fiercest self.' },
+    { id: 'B21', a: 123.78, b: 130.00, zh: '第一步·{定航向}：推开对未来的空想，只锁定眼前一件你真正想拿下的事。', en: 'Step 1 · {Lock Aim}: clear future noise and commit to one goal you truly want.' },
+    { id: 'B22', a: 130.28, b: 136.80, zh: '第二步·{调胶片}：闭眼十秒复现一次最拼命的胜利瞬间，重温呼吸与笃定。', en: 'Step 2 · {Cue the Win}: replay ten seconds of peak grit and feel that certainty again.' },
+    { id: 'B23', a: 137.08, b: 144.00, zh: '第三步·{带电迈步}：把罗盘插进点火锁孔，带着我早就征服过困境的底气出发。', en: 'Step 3 · {Ignite & Move}: turn the key and step forward knowing you’ve beaten hard odds.' },
+    { id: 'B24', a: 144.28, b: 150.80, zh: '请记住：全盛姿态不是过去式的纪念品，而是你随时可以提取的{随身武器库}。', en: 'Your prime state isn’t a past souvenir—it is a {live arsenal} ready on call.', big: 1 },
+    { id: 'B25', a: 151.08, b: 158.00, zh: '别再向外界乞讨安全感了。找准热爱并接通内在电源，{整片迷雾都会为你让路}。', en: 'Stop begging the world for certainty. Plug inward, and {watch the fog clear}.' },
+    { id: 'B26', a: 158.28, b: 164.50, zh: '找到真正想做的事，唤醒身体里的{全盛姿态}——现在，直接去拿下它。', en: 'Lock onto what truly matters, wake your {prime self}—and go claim it now.', big: 1 },
   ];
 
-  /* ---------- Bilingual Dictionary ---------- */
+  /* Load exact Edge-TTS spoken timeline for active language (?lang=zh or ?lang=en) */
+  const TL = VK.loadTimeline(LANG);
+  const SUBS = VK.subsFromTimeline(TL, FALLBACK_SUBS);
+  const BEAT_MAP = Object.fromEntries(SUBS.map((s, idx) => [s.id || `B${String(idx + 1).padStart(2, '0')}`, s]));
+  const bt = id => BEAT_MAP[id] || SUBS[0];
+  const span = (idA, idB, padA = 0.25, padB = 0.25) => {
+    const sA = bt(idA), sB = bt(idB || idA);
+    return { a: Math.max(0, sA.a - padA), b: sB.b + padB, sa: sA.a, sb: sB.b };
+  };
+
+  /* Snap total film duration UP to nearest 4-bar phrase @ 112.9 BPM */
+  const LAST_BEAT_END = Math.max(0, ...SUBS.map(s => s.b), (TL && TL.total_dur) || 0);
+  const CONTENT_END = LAST_BEAT_END + 2.4;
+  const T = VK.snapBars(CONTENT_END, BPM, 4);
+  const DUR = T.dur;
+
+  /* ---------- Bilingual Dictionary (Large Typography >= 18-20px) ---------- */
   const I18N = {
     zh: {
       marks: [
-        { t: 0,         no: '00', zh: '未知与怀疑', en: 'THE DOUBT HOOK' },
-        { t: bT(12.0),  no: '01', zh: '向内与定航', en: 'INWARD RESERVE & NORTH STAR' },
-        { t: bT(35.0),  no: '02', zh: '全盛神经机制', en: 'WINNER EFFECT & ANCHORING' },
-        { t: bT(68.0),  no: '03', zh: '三步唤醒闭环', en: '3-STEP REBOOT LOOP' },
-        { t: bT(94.0),  no: '04', zh: '全盛出征闭环', en: 'CLAIM WHAT MATTERS' },
+        { t: 0,              no: '00', zh: '门前迟疑', en: 'THE THRESHOLD' },
+        { t: bt('B05').a,    no: '01', zh: '借焦虑与定航向', en: 'ANXIETY & COMPASS' },
+        { t: bt('B11').a,    no: '02', zh: '胜利者与胶片心锚', en: 'WINNER EFFECT & ARCHIVE' },
+        { t: bt('B20').a,    no: '03', zh: '三步唤醒开关', en: '3-STEP IGNITION' },
+        { t: bt('B24').a,    no: '04', zh: '破雾出击闭环', en: 'PRIME UNLOCKED' },
       ],
-      hookCliff: '未知峡谷 · UNCERTAINTY',
-      hookPop1: '还没准备好',
-      hookPop2: '万一失败？',
-      hookPop3: '能力还不够',
-      hookBat: '当前电量 · 12%（模型示意）',
-      hookEcho: 'DORMANT PRIME · 沉睡的全盛残影',
-      titleBadge: 'VIBE CATPEDIA · 行为心理学与神经科学实证',
-      titleMain: '全盛姿态',
-      titleSize: 156,
-      titleTrack: 30,
-      titleSub: '别再向外寻找安全感 · 从过往胜仗唤醒最好的自己',
-      titleCite: 'COATES (2008) · BANDURA (1977) · SPEER & DELGADO (2017)',
-      trapHeader: '认知盲区：向外透支安全感 vs. 向内唤醒力量储备',
-      trapLeftTitle: '向外求认可 · 向未来借焦虑',
-      trapLeftBubbles: ['别人怎么看？', '万一搞砸？', '还没完美'],
-      trapLeftDrain: '能量倒扣 -40%（内耗）',
-      trapRightTitle: '向内唤醒 · 地底力量储备',
-      trapRightSub: '过往咬牙赢过的每一次，都已沉淀在脚下',
-      cortHeader: '紧盯未知的神经代价 · COATES & HERBERT (2008) PNAS',
-      cortGauge: '应激激素：皮质醇 CORTISOL',
-      cortZone: '未知波动引发飙升',
-      cortCpuTitle: '前额叶当下算力分配（模型示意）',
-      cortWaste: '灾难预演 & 自我怀疑 · 78%',
-      cortLeft: '行动力 · 22%',
-      dirHeader: '方向校准：先找到“真正想做的事” · SHELDON & ELLIOT (1999) JPSP',
-      dirLeftTitle: '外控目标：觉得“应该做”',
-      dirLeftSub: '焦虑内卷 · 齿轮空转耗能',
-      dirRightTitle: '自主目标：我真正想做的事',
-      dirRightSub: '自我协调 · 注意力收束成激光',
-      compHeader: '隐喻一：罗盘先锁定北极星，再变形为点火钥匙',
-      compStar: '真正想做的事 · NORTH STAR',
-      compKeyTag: '方向明确 → 点火钥匙就位',
-      archHeader: '隐喻二：大脑深处的“微全盛胶片库”（自我效能数据库）',
-      archReels: [
-        { title: '考前最后 30 天', sub: '凌晨刷题死磕到底' },
-        { title: '练腿力竭最后一组', sub: '咬牙顶起绝不松手' },
-        { title: '通宵修好崩溃方案', sub: '绝境翻盘独立交付' },
+      hookDoorTag: '人生起点 · THE THRESHOLD',
+      hookBattery: '当前自信读数（示意）',
+      titleBadge: 'VIBE CATPEDIA · 行为心理学与神经内分泌实证',
+      titleMain: '唤醒全盛姿态',
+      titleSize: 146,
+      titleTrack: 26,
+      titleSub: '别再向外寻找安全感 · 去拿下真正想做的事',
+      titleCite: 'COATES (2008) · FUXJAGER (2010) · BANDURA (1977)',
+      swHeader: '不是能力不足 · 只是内在“状态开关”尚未接通',
+      swOldTitle: '常见误解',
+      swOldBody: '“我能力不够 / 还没准备好”',
+      swNewTitle: '心理学真相',
+      swNewBody: '最强姿态早已在库 · 几秒即可重连',
+      anxHeader: '隐喻 1A：向外界乞讨认可 · 向未来预支焦虑（MODEL）',
+      anxWall1: '外界认可？',
+      anxWall2: '未知未来高墙？',
+      anxDrain: '当下精力电量',
+      cortHeader: '生理代价：紧盯未发生的高墙 → 皮质醇飙升冻结行动',
+      cortSource: 'Coates & Herbert (2008, PNAS)：风险与不确定性显著推高皮质醇',
+      cortGauge: '皮质醇警戒度（示意）',
+      cortFreeze: 'FREEZE · 原地冻结',
+      inwHeader: '自我提升不是痛苦地扮演别人 · 而是向内挖出原有储备',
+      inwLeftTitle: '向外扮演他人',
+      inwLeftSub: '套上面具 · 高耗能内耗',
+      inwRightTitle: '向内挖掘储备',
+      inwRightSub: '原本就有的最强状态',
+      aimHeader: '方向校准：没有真正渴望的目标 · 盲目努力只会越跑越累',
+      aimSpin: '盲目空转',
+      aimStrays: ['盲目跟风', '焦虑打卡', '讨好他人', '无效内卷'],
+      compHeader: '隐喻 4A：罗盘锁定北极星 · 分散注意力瞬间收束成激光',
+      compStar: '真正想拿下的事 · TRUE GOAL',
+      compLaser: '注意力收束成激光！',
+      genSetupHeader: '隐喻 1B：方向已锁定 · 唤醒脚下沉睡的“地下全盛发电机”',
+      genFloor: '日常表层意识',
+      genCore: '全盛发电机 · PRIME GENERATOR',
+      genWait: '等待记忆导线接入（MODEL）',
+      resTag: 'LIVE NEURAL RESOURCE',
+      resLeft: '过去式纪念品',
+      resRight: '可随时调用的随身潜能库',
+      winDosHeader: '机制一：胜利者效应（WINNER EFFECT）· 跨物种神经科学实证',
+      winCard1Title: '剑桥大学 · 伦敦交易员追踪',
+      winCard1Sub: 'Coates & Herbert (2008, PNAS) · 17 名交易员 / 8 工作日',
+      winCard1Body: '清晨睾酮显著正向预测当日盈利 · 波动推高皮质醇',
+      winCard2Title: '威斯康星大学 · 神经可塑性实验',
+      winCard2Sub: 'Oyegbile & Marler (2005) · Fuxjager et al. (2010, PNAS)',
+      winCard2Body: '连续获胜上调动机脑区雄激素受体（AR）敏感性',
+      bioHeader: '一次胜利的神经化学回路：多巴胺与睾酮同步重塑迎战状态',
+      bioPulse: 'WIN · 胜利脉冲',
+      bioDopa: '多巴胺 · 行动驱力',
+      bioTest: '睾酮 · 自信迎战',
+      bioAr: '动机脑区 AR 受体敏化（Fuxjager 2010）',
+      domHeader: '隐喻 3：微小胜利引爆骨牌 · 成功 → 自信 → 更大突破',
+      domSteps: ['微小胜利', '自信重建', '果断出手', '更大突破'],
+      banYear: '1977 · ALBERT BANDURA · PSYCHOLOGICAL REVIEW',
+      banTitle: '“我能做到”的自我效能感，远比天赋更能决定最终表现',
+      banLeft: '“我能做到”自我效能感',
+      banRight: '单纯客观天赋',
+      srcHeader: 'Bandura（1977）自我效能感四大来源排序：亲历胜仗居首',
+      srcBars: [
+        { label: '#1 亲历成功经验（Mastery Experiences）', val: 0.96, note: '最强铁证', win: 1 },
+        { label: '#2 榜样示范（Vicarious Modeling）', val: 0.56, note: '间接参考' },
+        { label: '#3 生理情绪状态（Physiological States）', val: 0.46, note: '状态调节' },
+        { label: '#4 他人言语鼓励（Verbal Persuasion）', val: 0.38, note: '易被现实击碎' },
       ],
-      archNote: '不是封存的旧照片，而是随时能抽取放映的神经燃料',
-      genHeader: '隐喻三：记忆导线刺破迷雾，接通地下“全盛发电机”',
-      genTopLabel: '地表当下状态',
-      genWireLabel: '记忆心锚导线 · MEMORY WIRE',
-      genBotTitle: '地下全盛发电机 · PRIME GENERATOR',
-      genPowerLabel: '瞬间充能：12% → 100%',
-      winHeader: '隐喻四：胜利者效应 · 连锁引爆的正向骨牌（PNAS 2008 / 2010）',
-      winStone: '微小胜利',
-      winDoms: ['小胜实感', '睾酮/多巴胺↑', '受体敏感度↑', '更大突破'],
-      winStat: '+74%',
-      winStatSub: '连胜期睾酮实测最高增幅 (Coates 2008)',
-      effHeader: '班杜拉自我效能感（1977）：“我能做到”是能力的乘数',
-      effBarsTitle: '自我效能感四大来源强度对比（Bandura 1977）',
-      effSources: [
-        { name: '亲历掌握经验 (Mastery)', val: 0.94, best: true },
-        { name: '观察他人榜样 (Vicarious)', val: 0.58, best: false },
-        { name: '生理情绪平复 (Somatic)', val: 0.52, best: false },
-        { name: '旁人口头鼓励 (Verbal)', val: 0.34, best: false },
+      archHeader: '隐喻 2A：大脑深处的“微全盛胶片库”（CONFIDENCE ARCHIVE）',
+      reels: [
+        { code: 'REEL-01', title: '考前 30 天冲刺', sub: '凌晨背完核心考点' },
+        { code: 'REEL-02', title: '练腿力竭最后一组', sub: '咬牙顶起最后一下' },
+        { code: 'REEL-03', title: '啃下最难项目', sub: '顶住压力交付成功' },
       ],
-      effCalcTitle: '实战发挥模型算式（模型示意）',
-      effCalcA: '能力 80 × 自我怀疑 0.6 = 实战发挥 48',
-      effCalcB: '能力 70 × 全盛效能 1.3 = 实战发挥 91',
-      speerHeader: '神经心锚机制 · SPEER & DELGADO (2017) NATURE HUMAN BEHAVIOUR',
-      speerSub: '面对急性压力冲击：积极胜仗回忆 vs. 中性平淡回忆',
-      speerRed: '中性回忆组：皮质醇急剧飙升',
-      speerGreen: '积极回忆心锚组：皮质醇被明显缓冲压低',
-      speerBrain: '激活纹状体奖赏 + 前额叶调控网络',
-      s1Header: '极简重启 · STEP 1：清空焦虑噪音，锁定一件真正想做的事',
-      s1Noise: ['怕被评价', '还没完美', '万一失败', '别人进度', '过度计划', '未来迷茫'],
-      s1Target: '此刻真正想拿下的事',
-      s1Status: 'STEP 1 · TARGET LOCKED',
-      s2Header: '极简重启 · STEP 2：抽取“微全盛胶片”，10 秒拉回体感心锚',
-      s2ReelTitle: '已选中胶片：练腿力竭顶起最后一组 / 考前死磕',
-      s2Cues: ['挺直脊背姿势', '沉稳深呼吸节奏', '咬住不松口眼神'],
-      s2Status: 'ANCHOR LOCKED · 100%',
-      s3Header: '极简重启 · STEP 3：带着笃定感迈出第一步，推倒第一块骨牌',
-      s3Line: 'DAY 1 · 起跑门槛',
-      s3Badge: '“我早就赢过” → 第一块骨牌倒下！',
-      quoteLeft: '痛苦地扮演别人（内耗）',
-      quoteRight: '找到想做的事 × 唤醒最好的自己',
-      quoteTag: 'CORE INSIGHT · 高传播核心金句',
-      unlockHeader: '一把全盛钥匙，拧碎“我还没准备好”的灰铁锁链',
-      unlockChain: '还没准备好 · NOT READY',
-      ensembleHeader: '四重回路合奏：定航向 → 抽胶片 → 接电源 → 滚骨牌',
-      ensembleNodes: ['1. 北极星罗盘', '2. 微全盛胶片库', '3. 地下发电机', '4. 胜利者骨牌'],
-      endTag: 'COATES (2008) · BANDURA (1977) · SPEER & DELGADO (2017) · 猫知大赏',
-      endTitle: '别再向外讨要安全感，唤醒你身体里的全盛姿态',
-      endSub: '先锚定真正想做的事 · 用过往微胜利点亮今天的第一步',
+      anchHeader: '隐喻 2B：抽出高光胶片 + 归因自身韧性 = 最强积极心锚',
+      anchAttrBad: '外部运气',
+      anchAttrGood: '自身韧性归因 ✓',
+      anchPower: '自我效能感瞬间回充（MODEL）',
+      plugHeader: '隐喻 1B：记忆导线接通地下发电机 · 从冻结瞬间切入迎战态',
+      plugThreat: '威胁冻结模式',
+      plugPrime: '全速迎战状态 · 100%',
+      loopHeader: '极简三步唤醒开关：低成本重启那个“咬住不松口”的自己',
+      steps: [
+        { no: '01', title: '定航向', sub: '锁定一件真想拿下的事' },
+        { no: '02', title: '调胶片', sub: '10 秒复现微全盛记忆' },
+        { no: '03', title: '带电迈步', sub: '罗盘变钥匙直接点火' },
+      ],
+      s1Header: '第一步 · 定航向：清零未来空想噪音 · 锁定唯一真目标',
+      s1Noise: ['万一失败?', '别人怎么看?', '还没准备好?'],
+      s1Goal: 'TRUE GOAL · 真正想拿下的事',
+      s2Header: '第二步 · 调胶片：闭眼 10 秒复现胜利瞬间 · 稳住呼吸与笃定',
+      s2Breath: '深呼吸与感官笃定同步归位',
+      s3Header: '隐喻 4B · 第三步：罗盘变钥匙插入锁孔 · 带着胜者底气出发！',
+      s3Quote: '“我早就征服过硬仗” → 迈出第一步',
+      punchTag: 'LIVE ARSENAL · 随时调用',
+      punchTitle: '全盛姿态不是过去式的纪念品，而是随身武器库',
+      punchSub: '每一次咬紧牙关赢过的微胜利，都在为你此刻蓄能',
+      closeHeader: '找准热爱并接通内在电源 · 整片迷雾都会为你让路',
+      closeDoor: 'PRIME STATE UNLOCKED · 破雾而出',
+      endTag: 'BANDURA (1977) · COATES (2008) · FUXJAGER (2010) · 猫知大赏',
+      endTitle: '先锁定真正想做的事，再唤醒你身体里的全盛姿态',
+      endSub: '停止向外界乞讨安全感 · 带着过去赢过的底气，现在就去拿下它',
     },
     en: {
       marks: [
-        { t: 0,         no: '00', zh: 'DOUBT & FOG',     en: 'THE HOOK' },
-        { t: bT(12.0),  no: '01', zh: 'INWARD RESERVE',  en: 'DIRECTION FIRST' },
-        { t: bT(35.0),  no: '02', zh: 'PRIME SCIENCE',   en: 'WINNER EFFECT & ANCHOR' },
-        { t: bT(68.0),  no: '03', zh: '3-STEP REBOOT',   en: 'BEHAVIORAL ANCHORING' },
-        { t: bT(94.0),  no: '04', zh: 'PRIME CLOSURE',   en: 'CLAIM WHAT MATTERS' },
+        { t: 0,              no: '00', zh: 'THE THRESHOLD',     en: 'SELF-DOUBT HOOK' },
+        { t: bt('B05').a,    no: '01', zh: 'ANXIETY & COMPASS', en: 'LOCK AIM FIRST' },
+        { t: bt('B11').a,    no: '02', zh: 'WINNER EFFECT',     en: 'ARCHIVE & ANCHOR' },
+        { t: bt('B20').a,    no: '03', zh: '3-STEP IGNITION',   en: 'LOW-COST REBOOT' },
+        { t: bt('B24').a,    no: '04', zh: 'PRIME UNLOCKED',    en: 'CLAIM YOUR GOAL' },
       ],
-      hookCliff: 'UNCERTAINTY CANYON',
-      hookPop1: 'Not ready yet',
-      hookPop2: 'What if I fail?',
-      hookPop3: 'Not good enough',
-      hookBat: 'CURRENT CHARGE · 12% (MODEL)',
-      hookEcho: 'DORMANT PRIME · PAST GRIT ECHO',
-      titleBadge: 'VIBE CATPEDIA · BEHAVIORAL PSYCHOLOGY & NEUROSCIENCE',
+      hookDoorTag: 'THE THRESHOLD',
+      hookBattery: 'CONFIDENCE LEVEL (MODEL)',
+      titleBadge: 'VIBE CATPEDIA · BEHAVIORAL NEUROSCIENCE',
       titleMain: 'PRIME STATE',
-      titleSize: 132,
+      titleSize: 126,
       titleTrack: 14,
-      titleSub: 'UNLOCK YOUR BEST SELF FROM PAST WINS',
-      titleCite: 'COATES (2008) · BANDURA (1977) · SPEER & DELGADO (2017)',
-      trapHeader: 'BLIND SPOT: BORROWING ANXIETY vs. AWAKENING INNER RESERVE',
-      trapLeftTitle: 'Chasing Validation & Future Fear',
-      trapLeftBubbles: ['Approval?', 'What if?', 'Not perfect'],
-      trapLeftDrain: 'ENERGY DRAIN -40%',
-      trapRightTitle: 'Inward Awakening · Deep Reserve',
-      trapRightSub: 'Every battle you already fought lives beneath your feet',
-      cortHeader: 'THE NEURAL COST OF UNCERTAINTY · COATES & HERBERT (2008) PNAS',
-      cortGauge: 'STRESS HORMONE: CORTISOL',
-      cortZone: 'Spikes under uncertainty',
-      cortCpuTitle: 'PREFRONTAL BANDWIDTH ALLOCATION (MODEL)',
-      cortWaste: 'Catastrophizing & Doubt · 78%',
-      cortLeft: 'Action · 22%',
-      dirHeader: 'CALIBRATION: PICK WHAT YOU TRULY WANT · SHELDON & ELLIOT (1999)',
-      dirLeftTitle: 'Controlled Goal: "I Should"',
-      dirLeftSub: 'Spinning gears · Burnout & scatter',
-      dirRightTitle: 'Self-Concordant Goal: "I Want"',
-      dirRightSub: 'Aligned focus · Laser beam drive',
-      compHeader: 'METAPHOR 1: COMPASS LOCKS THE NORTH STAR, THEN MORPHS INTO A KEY',
-      compStar: 'WHAT YOU TRULY WANT',
-      compKeyTag: 'DIRECTION SET → IGNITION KEY READY',
-      archHeader: 'METAPHOR 2: THE MICRO-PRIME FILM ARCHIVE INSIDE YOUR MIND',
-      archReels: [
-        { title: 'Final Exam Sprint', sub: 'Late-night grit to the finish' },
-        { title: 'Last Rep on Leg Day', sub: 'Refusing to drop the weight' },
-        { title: 'All-Night Crisis Fix', sub: 'Delivered under pressure' },
+      titleSub: 'STOP DOUBTING YOURSELF · UNLOCK YOUR PRIME FROM PAST WINS',
+      titleCite: 'COATES (2008) · FUXJAGER (2010) · BANDURA (1977)',
+      swHeader: 'NOT A LACK OF ABILITY — YOUR INTERNAL SWITCH IS JUST UNPLUGGED',
+      swOldTitle: 'COMMON MYTH',
+      swOldBody: '“I am not ready / not good enough”',
+      swNewTitle: 'PSYCHOLOGICAL TRUTH',
+      swNewBody: 'Peak state already exists · Reconnect in seconds',
+      anxHeader: 'METAPHOR 1A: CHASING APPROVAL & BORROWING ANXIETY (MODEL)',
+      anxWall1: 'OUTSIDE APPROVAL?',
+      anxWall2: 'UNSEEN HURDLES?',
+      anxDrain: 'PRESENT ENERGY RESERVE',
+      cortHeader: 'THE COST: FIXATING ON FUTURE WALLS SPIKES CORTISOL & FREEZES ACTION',
+      cortSource: 'Coates & Herbert (2008, PNAS): market variance elevates cortisol & caution',
+      cortGauge: 'CORTISOL ALARM (MODEL)',
+      cortFreeze: 'FREEZE RESPONSE',
+      inwHeader: 'GROWTH IS NOT WEARING SOMEONE ELSE’S MASK — TURN INWARD',
+      inwLeftTitle: 'Forcing a Mask',
+      inwLeftSub: 'Exhausting imitation',
+      inwRightTitle: 'Tapping Inner Reserves',
+      inwRightSub: 'Strength you already forged',
+      aimHeader: 'CHECK YOUR AIM: AIMLESS SELF-IMPROVEMENT ONLY SCATTERS ENERGY',
+      aimSpin: 'AIMLESS SPIN',
+      aimStrays: ['Blind Hustle', 'Empty Checklists', 'People-Pleasing', 'Burnout'],
+      compHeader: 'METAPHOR 4A: COMPASS LOCKS NORTH STAR · SCATTER BECOMES A LASER',
+      compStar: 'WHAT YOU TRULY WANT · TRUE GOAL',
+      compLaser: 'ATTENTION FOCUSED INTO A LASER!',
+      genSetupHeader: 'METAPHOR 1B: AIM LOCKED — MEET YOUR UNDERGROUND PRIME GENERATOR',
+      genFloor: 'SURFACE AWARENESS',
+      genCore: 'UNDERGROUND PRIME GENERATOR',
+      genWait: 'AWAITING MEMORY CABLE (MODEL)',
+      resTag: 'LIVE NEURAL RESOURCE',
+      resLeft: 'Past Souvenir',
+      resRight: 'Live Neural Fuel On Demand',
+      winDosHeader: 'MECHANISM 1: THE WINNER EFFECT · CAMBRIDGE & WISCONSIN EVIDENCE',
+      winCard1Title: 'Cambridge · London Trading Floor',
+      winCard1Sub: 'Coates & Herbert (2008, PNAS) · 17 Traders / 8 Days',
+      winCard1Body: 'Morning testosterone predicted profit; risk spiked cortisol',
+      winCard2Title: 'Wisconsin · Neural Plasticity',
+      winCard2Sub: 'Oyegbile & Marler (2005) · Fuxjager et al. (2010, PNAS)',
+      winCard2Body: 'Prior wins upregulate androgen receptors in motivation circuits',
+      bioHeader: 'NEUROCHEMISTRY OF A WIN: DOPAMINE & TESTOSTERONE PRIME ACTION',
+      bioPulse: 'WIN SIGNAL',
+      bioDopa: 'Dopamine · Drive',
+      bioTest: 'Testosterone · Boldness',
+      bioAr: 'AR Sensitization in Reward Circuits (Fuxjager 2010)',
+      domHeader: 'METAPHOR 3: WINNER-EFFECT DOMINOES — SUCCESS → CONFIDENCE → BREAKTHROUGH',
+      domSteps: ['Micro-Win', 'Confidence', 'Bold Action', 'Bigger Win'],
+      banYear: '1977 · ALBERT BANDURA · PSYCHOLOGICAL REVIEW',
+      banTitle: 'BELIEVING “I CAN DO THIS” OUTWEIGHS RAW TALENT',
+      banLeft: 'Self-Efficacy (“I Can Do This”)',
+      banRight: 'Raw Talent Alone',
+      srcHeader: 'BANDURA (1977) FOUR SOURCES OF SELF-EFFICACY: MASTERY RANKS #1',
+      srcBars: [
+        { label: '#1 Mastery Experiences (Battles You Won)', val: 0.96, note: 'Strongest Proof', win: 1 },
+        { label: '#2 Vicarious Modeling (Seeing Peers)', val: 0.56, note: 'Indirect Cue' },
+        { label: '#3 Physiological & Emotional States', val: 0.46, note: 'Arousal Read' },
+        { label: '#4 Verbal Persuasion (Pep Talks)', val: 0.38, note: 'Fragile Alone' },
       ],
-      archNote: 'Not dusty souvenirs—live neural fuel ready to replay on demand',
-      genHeader: 'METAPHOR 3: MEMORY WIRE PLUGGING INTO THE UNDERGROUND GENERATOR',
-      genTopLabel: 'SURFACE STATE',
-      genWireLabel: 'MEMORY ANCHOR CABLE',
-      genBotTitle: 'UNDERGROUND PRIME GENERATOR',
-      genPowerLabel: 'INSTANT SURGE: 12% → 100%',
-      winHeader: 'METAPHOR 4: THE WINNER EFFECT CHAIN REACTION (PNAS 2008 / 2010)',
-      winStone: 'Micro-Win',
-      winDoms: ['Small Win', 'Testosterone↑', 'Receptor Gain↑', 'Bigger Win'],
-      winStat: '+74%',
-      winStatSub: 'Peak testosterone surge during winning streaks (Coates 2008)',
-      effHeader: 'BANDURA SELF-EFFICACY (1977): BELIEF MULTIPLIES RAW ABILITY',
-      effBarsTitle: '4 SOURCES OF SELF-EFFICACY (BANDURA 1977)',
-      effSources: [
-        { name: 'Mastery Experiences', val: 0.94, best: true },
-        { name: 'Vicarious Modeling', val: 0.58, best: false },
-        { name: 'Somatic Calm', val: 0.52, best: false },
-        { name: 'Verbal Pep Talks', val: 0.34, best: false },
+      archHeader: 'METAPHOR 2A: THE MICRO-PRIME FILM ARCHIVE IN YOUR MIND',
+      reels: [
+        { code: 'REEL-01', title: 'Final Exam Sprint', sub: 'Late-night grit & focus' },
+        { code: 'REEL-02', title: 'Last Gym Rep', sub: 'Refusing to drop the bar' },
+        { code: 'REEL-03', title: 'Hardest Project', sub: 'Delivered under pressure' },
       ],
-      effCalcTitle: 'REAL-WORLD OUTPUT FORMULA (MODEL)',
-      effCalcA: 'Skill 80 × Doubt 0.6 = Output 48',
-      effCalcB: 'Skill 70 × Prime Efficacy 1.3 = Output 91',
-      speerHeader: 'NEURAL ANCHORING · SPEER & DELGADO (2017) NATURE HUMAN BEHAVIOUR',
-      speerSub: 'Under acute stress: Positive Win Recall vs. Neutral Memory',
-      speerRed: 'Neutral Memory: Acute Cortisol Spike',
-      speerGreen: 'Positive Win Anchor: Cortisol Buffered Down',
-      speerBrain: 'Activates Striatal Reward & Prefrontal Regulation',
-      s1Header: 'REBOOT STEP 1: SILENCE NOISE & LOCK ONE TRUE GOAL',
-      s1Noise: ['Judgment', 'Perfection', 'Failure', 'Peers', 'Overplan', 'Fog'],
-      s1Target: 'THE ONE GOAL YOU TRULY WANT',
-      s1Status: 'STEP 1 · TARGET LOCKED',
-      s2Header: 'REBOOT STEP 2: PULL ONE MICRO-PRIME REEL & REPLAY ITS GRIT',
-      s2ReelTitle: 'ACTIVE REEL: Final Gym Rep / Exam Sprint Grit',
-      s2Cues: ['Upright Posture', 'Steady Breath', 'Locked-In Gaze'],
-      s2Status: 'ANCHOR LOCKED · 100%',
-      s3Header: 'REBOOT STEP 3: STEP IN WITH CERTAINTY & TOPPLE DOMINO ONE',
-      s3Line: 'DAY 1 · STARTING LINE',
-      s3Badge: '"I HAVE BEATEN THIS BEFORE" → DOMINO 1 FALLS',
-      quoteLeft: 'Pretending to be someone else',
-      quoteRight: 'What Matters × Your Best Self',
-      quoteTag: 'CORE INSIGHT · AWAKEN, DON’T IMITATE',
-      unlockHeader: 'ONE PRIME KEY SHATTERS THE "NOT READY YET" CHAIN',
-      unlockChain: 'NOT READY YET',
-      ensembleHeader: 'FULL LOOP: COMPASS → FILM ARCHIVE → GENERATOR → DOMINOES',
-      ensembleNodes: ['1. North Star Key', '2. Micro-Prime Reel', '3. Prime Generator', '4. Winner Chain'],
-      endTag: 'COATES (2008) · BANDURA (1977) · SPEER & DELGADO (2017) · VIBE CATPEDIA',
-      endTitle: 'Stop Begging the Future for Certainty — Unlock Your Prime State',
-      endSub: 'Lock onto what truly matters · Let past wins power your very first step today',
+      anchHeader: 'METAPHOR 2B: CUE ONE VIVID REEL + OWN YOUR GRIT = ANCHOR FIRED',
+      anchAttrBad: 'Pure Luck',
+      anchAttrGood: 'My Own Grit ✓',
+      anchPower: 'SELF-EFFICACY RECHARGED (MODEL)',
+      plugHeader: 'METAPHOR 1B: MEMORY CABLE PLUGS IN — THREAT FREEZE → PRIME DRIVE',
+      plugThreat: 'THREAT FREEZE',
+      plugPrime: 'PRIME DRIVE · 100%',
+      loopHeader: 'THE 3-STEP SWITCH: LOW-COST REBOOT FOR YOUR FIERCEST SELF',
+      steps: [
+        { no: '01', title: 'Lock Aim', sub: 'One goal you truly want' },
+        { no: '02', title: 'Cue the Win', sub: '10s micro-prime recall' },
+        { no: '03', title: 'Ignite & Move', sub: 'Turn key & step out' },
+      ],
+      s1Header: 'STEP 1 · LOCK AIM: CLEAR FUTURE NOISE · COMMIT TO ONE TRUE GOAL',
+      s1Noise: ['What if I fail?', 'Others’ opinions?', 'Not ready yet?'],
+      s1Goal: 'TRUE GOAL · WHAT MATTERS MOST',
+      s2Header: 'STEP 2 · CUE THE WIN: 10 SECONDS TO REPLAY PEAK GRIT & STEADY BREATH',
+      s2Breath: 'Breath & grounded certainty synchronized',
+      s3Header: 'METAPHOR 4B · STEP 3: COMPASS BECOMES IGNITION KEY — STEP INTO ACTION!',
+      s3Quote: '“I have conquered tough odds before” → Step One',
+      punchTag: 'LIVE ARSENAL · ACCESS ANYTIME',
+      punchTitle: 'Your Prime State Is Not a Souvenir — It’s a Live Arsenal',
+      punchSub: 'Every micro-win you fought for is stored voltage waiting on call',
+      closeHeader: 'LOCK WHAT YOU LOVE & PLUG INWARD — WATCH THE FOG CLEAR',
+      closeDoor: 'PRIME STATE UNLOCKED · STEP THROUGH',
+      endTag: 'BANDURA (1977) · COATES (2008) · FUXJAGER (2010) · VIBE CATPEDIA',
+      endTitle: 'Find What Truly Matters, Then Wake Your Prime State',
+      endSub: 'Stop seeking outside certainty · Carry past wins into step one today',
     },
   };
+
   const L = I18N[LANG];
-  const fHead = LANG === 'en' ? 'lorab' : 'serif';
-  const fBody = LANG === 'en' ? 'lorar' : 'serifr';
-  const fSans = LANG === 'en' ? 'mono' : 'sansm';
+  const fHead = LANG === 'en' ? 'lorab' : 'serifm';
+  const fBody = LANG === 'en' ? 'sansr' : 'serifr';
   const fMono = 'mono';
 
-  /* ---------- Reusable Visual Primitives ---------- */
-  function drawStageHeader(fr, text, accent = PAL.gold, a = 1) {
-    if (a <= 0.01) return;
-    fr.text(text, W / 2, 152, {
-      font: fMono, size: 22, track: LANG === 'en' ? 3 : 2, color: accent, a: 0.94 * a,
-      glow: 8, glowColor: accent, glowA: 0.25,
-    });
-    fr.line(W / 2 - 420, 178, W / 2 + 420, 178, { color: accent, w: 1.2, a: 0.26 * a });
+  /* ---------- Safe Text & Vector Icon Primitives (Zero Emojis) ---------- */
+  function fitText(fr, text, x, y, opts, maxW) {
+    const sz = opts.size || 24;
+    const tw = fr.measure(text, opts);
+    const useSz = maxW && tw > maxW ? sz * (maxW / tw) : sz;
+    fr.text(text, x, y, Object.assign({}, opts, { size: useSz }));
   }
 
-  function drawPerson(fr, cx, cy, scale = 1, o = {}) {
-    const a = o.a == null ? 1 : o.a;
+  function drawStageHeader(fr, text, a = 1, color = PAL.gold) {
     if (a <= 0.01) return;
-    const col = o.color || PAL.ice;
-    const core = o.core == null ? 0.2 : o.core;
-    const lean = o.lean || 0;
-    const stride = o.stride || 0;
-    fr.g({ at: [cx, cy], s: scale, a }, () => {
-      if (core > 0.05) {
-        fr.glow(0, -18, 95 * (0.6 + core * 0.6), o.coreColor || PAL.gold, 0.36 * core);
-      }
-      // Head
-      fr.circle(lean * 12, -92, 22, { fill: PAL.cardHi, color: col, w: 2.6, glow: core > 0.5 ? 12 : 4, glowColor: col });
-      // Torso
-      fr.poly([
-        [-28 + lean * 8, -62],
-        [28 + lean * 8, -62],
-        [22, 16],
-        [-22, 16],
-      ], { fill: PAL.card, color: col, w: 2.6, close: true });
-      // Chest core energy orb
-      if (core > 0.02) {
-        fr.circle(lean * 4, -26, 9 + 5 * core, {
-          fill: o.coreColor || PAL.gold, fa: 0.25 + 0.75 * core,
-          color: o.coreColor || PAL.gold, w: 1.8, glow: 14 * core, glowColor: o.coreColor || PAL.gold,
-        });
-      }
-      // Arms
-      fr.line(-28 + lean * 8, -56, -42 - stride * 12, 8, { color: col, w: 4, cap: 'round' });
-      fr.line(28 + lean * 8, -56, 42 + stride * 18, -10 * stride + 6, { color: col, w: 4, cap: 'round' });
-      // Legs
-      fr.line(-14, 16, -24 - stride * 26, 92, { color: col, w: 4.5, cap: 'round' });
-      fr.line(14, 16, 24 + stride * 28, 92 - stride * 8, { color: col, w: 4.5, cap: 'round' });
+    const sz = LANG === 'en' ? 30 : 34;
+    const tr = LANG === 'en' ? 1.3 : 2.2;
+    fitText(fr, text, W / 2, 158, {
+      font: fHead, size: sz, track: tr, color, a, glow: 8, glowColor: color, glowA: 0.22,
+    }, 1640);
+    fr.line(W / 2 - 480, 192, W / 2 + 480, 192, { w: 1.4, color, a: 0.28 * a });
+  }
+
+  function drawCheck(fr, cx, cy, r, color, k = 1, w = 4.5) {
+    if (k <= 0.02) return;
+    fr.poly([[cx - r * 0.65, cy + r * 0.05], [cx - r * 0.15, cy + r * 0.55], [cx + r * 0.72, cy - r * 0.55]], {
+      color, w, k, glow: 8, glowColor: color,
     });
   }
 
-  function drawBattery(fr, x, y, w, h, pct, label, o = {}) {
-    const a = o.a == null ? 1 : o.a;
+  function drawCross(fr, cx, cy, r, color, k = 1, w = 4) {
+    if (k <= 0.02) return;
+    fr.line(cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55, { color, w, a: k });
+    fr.line(cx + r * 0.55, cy - r * 0.55, cx - r * 0.55, cy + r * 0.55, { color, w, a: k });
+  }
+
+  function drawStar(fr, cx, cy, r, color, a = 1, glow = 12) {
     if (a <= 0.01) return;
-    const p = clamp(pct);
-    const col = p <= 0.22 ? PAL.rose : p >= 0.75 ? PAL.emerald : PAL.gold;
-    fr.g({ a }, () => {
-      fr.rect(x, y, w, h, { r: 10, fill: PAL.card, color: col, w: 2 });
-      fr.rect(x + w, y + h * 0.28, 8, h * 0.44, { r: 3, fill: col, fa: 0.8 });
-      const innerW = Math.max(8, (w - 14) * p);
-      fr.rect(x + 7, y + 7, innerW, h - 14, { r: 6, fill: col, fa: 0.88, glow: 12, glowColor: col });
-      fr.text(`${Math.round(p * 100)}%`, x + w / 2, y + h / 2, {
-        font: fMono, size: 22, color: PAL.ink, glow: 6, glowColor: '#000',
-      });
-      if (label) {
-        fr.text(label, x + w / 2, y + h + 26, { font: fMono, size: 18, color: col });
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rr = i % 2 === 0 ? r : r * 0.42;
+      pts.push([cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr]);
+    }
+    fr.poly(pts, { fill: color, fa: 0.94 * a, color, w: 1.5, close: true, glow, glowColor: color, a });
+  }
+
+  function drawPerson(fr, x, y, scale, col, pose = 'stand', t = 0, a = 1, aura = 0) {
+    if (a <= 0.01) return;
+    fr.g({ at: [x, y], s: scale, a }, () => {
+      if (aura > 0.05) {
+        fr.glow(0, -14, 72 * aura, col, 0.34 * aura);
+        fr.circle(0, -12, 48 + Math.sin(t * 4) * 4, { color: col, w: 1.8, a: 0.35 * aura });
+      }
+      fr.circle(0, -58, 15, { fill: col, glow: aura > 0.2 ? 14 : 6, glowColor: col });
+      if (pose === 'hunched') {
+        fr.line(-2, -42, 6, -4, { w: 7.5, color: col });
+        fr.line(6, -4, -12, 36, { w: 7, color: col });
+        fr.line(6, -4, 16, 36, { w: 7, color: col });
+        fr.line(2, -28, 30, -24, { w: 6, color: col });
+        fr.line(0, -22, 26, -16, { w: 5.5, color: col });
+      } else if (pose === 'stride') {
+        fr.line(0, -42, 4, -2, { w: 8, color: col, glow: 10, glowColor: col });
+        fr.line(4, -2, -20, 38, { w: 7.5, color: col });
+        fr.line(4, -2, 24, 34, { w: 7.5, color: col });
+        fr.line(2, -30, -22, -8, { w: 6, color: col });
+        fr.line(2, -30, 30, -24, { w: 6, color: col });
+      } else {
+        fr.line(0, -42, 0, -2, { w: 8, color: col, glow: aura > 0.2 ? 12 : 4, glowColor: col });
+        fr.line(0, -2, -16, 38, { w: 7, color: col });
+        fr.line(0, -2, 16, 38, { w: 7, color: col });
+        fr.line(0, -30, -24, -6, { w: 6, color: col });
+        fr.line(0, -30, 24, -6, { w: 6, color: col });
       }
     });
   }
 
-  function drawCompassKey(fr, cx, cy, lockK, morphK, t, a = 1) {
+  function drawDoorway(fr, cx, cy, w, h, openK = 0, glowCol = PAL.gold, a = 1) {
     if (a <= 0.01) return;
-    const m = smooth(morphK);
     fr.g({ at: [cx, cy], a }, () => {
-      // Outer ring morphing into key bow
-      const bowX = lerp(0, -135, m);
-      const bowR = lerp(110, 56, m);
-      fr.circle(bowX, 0, bowR, {
-        fill: PAL.card, fa: 0.85, color: PAL.gold, w: 3.5,
-        glow: 16, glowColor: PAL.gold,
+      if (openK > 0.05) {
+        fr.glow(0, 0, w * 0.9, glowCol, 0.35 * openK);
+        fr.rect(-w * 0.42 * openK, -h * 0.48, w * 0.84 * openK, h * 0.96, {
+          r: 8, fill: glowCol, fa: 0.22 * openK, glow: 22, glowColor: glowCol,
+        });
+      }
+      fr.rect(-w / 2, -h / 2, w, h, { r: 16, fill: '#080D1B', fa: 0.92, color: mix(PAL.border, glowCol, openK), w: 3 });
+      const leafW = (w - 28) / 2;
+      const swing = openK * leafW * 0.86;
+      fr.rect(-w / 2 + 12, -h / 2 + 14, Math.max(12, leafW - swing), h - 28, {
+        r: 8, fill: '#0E172D', fa: 0.95, color: mix('#334155', glowCol, openK * 0.8), w: 2,
       });
-      fr.circle(bowX, 0, bowR * 0.72, { color: PAL.ice, w: 1.5, a: 0.65 * (1 - m * 0.5) });
-
-      // Compass ticks fade out during morph
-      if (m < 0.95) {
-        fr.g({ a: 1 - m }, () => {
-          for (let i = 0; i < 12; i++) {
-            const ang = (i / 12) * Math.PI * 2;
-            fr.line(Math.cos(ang) * 86, Math.sin(ang) * 86, Math.cos(ang) * 102, Math.sin(ang) * 102, {
-              color: i === 9 ? PAL.gold : PAL.mute, w: i % 3 === 0 ? 2.5 : 1.2,
-            });
-          }
-          // Spinning compass needle locking north (-PI/2)
-          const spin = lerp((1 - lockK) * 10.5, -Math.PI / 2, E.out3(lockK));
-          fr.g({ rot: spin }, () => {
-            fr.poly([[68, 0], [-14, -13], [-14, 13]], { fill: PAL.gold, color: PAL.ink, w: 1.2, close: true });
-            fr.poly([[-52, 0], [-14, -10], [-14, 10]], { fill: PAL.ice, fa: 0.5, close: true });
-          });
-        });
-      }
-
-      // Key blade extending right during morph
-      if (m > 0.05) {
-        const bladeLen = lerp(0, 210, m);
-        fr.g({ a: m }, () => {
-          fr.rect(bowX + bowR - 4, -10, bladeLen, 20, { r: 4, fill: PAL.gold, color: PAL.ink, w: 1.5, glow: 14, glowColor: PAL.gold });
-          // Key teeth
-          const tx = bowX + bowR + bladeLen - 64;
-          fr.rect(tx, 10, 16, 26, { r: 2, fill: PAL.gold });
-          fr.rect(tx + 28, 10, 18, 34, { r: 2, fill: PAL.gold });
-          fr.spark(bowX + bowR + bladeLen, 0, 14 + 4 * Math.sin(t * 6), PAL.ice, 0.9);
-        });
-      }
+      fr.rect(w / 2 - 12 - Math.max(12, leafW - swing), -h / 2 + 14, Math.max(12, leafW - swing), h - 28, {
+        r: 8, fill: '#0E172D', fa: 0.95, color: mix('#334155', glowCol, openK * 0.8), w: 2,
+      });
     });
   }
 
-  function drawFilmReel(fr, cx, cy, w, h, title, sub, activeK, a = 1) {
+  function drawGenerator(fr, cx, cy, r, power, t, a = 1) {
+    if (a <= 0.01) return;
+    const col = power > 0.5 ? PAL.gold : PAL.ice;
+    fr.g({ at: [cx, cy], a }, () => {
+      fr.glow(0, 0, r * 1.45, col, 0.14 + 0.32 * power);
+      fr.circle(0, 0, r + 14, { color: PAL.border, w: 2.5 });
+      // Rotating turbine blades
+      const spin = t * (0.6 + power * 6.5);
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2 + spin;
+        fr.line(Math.cos(ang) * (r * 0.35), Math.sin(ang) * (r * 0.35), Math.cos(ang) * (r - 6), Math.sin(ang) * (r - 6), {
+          w: 4, color: mix(PAL.dim, PAL.gold, power), a: 0.4 + 0.6 * power,
+        });
+      }
+      fr.circle(0, 0, r - 8, { fill: PAL.cardHi, fa: 0.92, color: col, w: 3, glow: 14 * power, glowColor: col });
+      const sweep = Math.PI * 2 * clamp(power);
+      if (power > 0.02) {
+        fr.arc(0, 0, r + 4, -Math.PI / 2, -Math.PI / 2 + sweep, { color: PAL.gold, w: 7, glow: 14, glowColor: PAL.gold });
+      }
+      fr.text(`${Math.round(clamp(power) * 100)}%`, 0, -4, {
+        font: 'latinm', size: r * 0.54, color: power > 0.5 ? PAL.gold : PAL.sub, glow: 10 * power, glowColor: PAL.gold,
+      });
+      fr.text('PRIME CORE', 0, r * 0.44, { font: fMono, size: Math.max(18, r * 0.2), track: 2, color: col });
+    });
+  }
+
+  function drawCompass(fr, cx, cy, r, needleAng, locked = 0, a = 1) {
+    if (a <= 0.01) return;
+    const rimCol = mix(PAL.ice, PAL.gold, locked);
+    fr.g({ at: [cx, cy], a }, () => {
+      fr.circle(0, 0, r, { fill: PAL.card, fa: 0.94, color: rimCol, w: 3.5, glow: 12 * locked, glowColor: PAL.gold });
+      fr.circle(0, 0, r - 14, { color: PAL.border, w: 1.5, dash: [6, 8] });
+      ['N', 'E', 'S', 'W'].forEach((dir, idx) => {
+        const ang = -Math.PI / 2 + idx * Math.PI / 2;
+        fr.text(dir, Math.cos(ang) * (r - 28), Math.sin(ang) * (r - 28), {
+          font: fMono, size: 19, color: idx === 0 ? PAL.gold : PAL.mute,
+        });
+      });
+      fr.g({ rot: needleAng }, () => {
+        fr.poly([[0, -r * 0.68], [13, 0], [0, 14], [-13, 0]], { fill: PAL.gold, color: PAL.ink, w: 1.5, close: true, glow: 12, glowColor: PAL.gold });
+        fr.poly([[0, r * 0.62], [10, 0], [-10, 0]], { fill: PAL.dim, close: true });
+      });
+      fr.circle(0, 0, 8, { fill: PAL.ink });
+    });
+  }
+
+  function drawKey(fr, cx, cy, scale, rot = 0, col = PAL.gold, a = 1) {
+    if (a <= 0.01) return;
+    fr.g({ at: [cx, cy], s: scale, rot, a }, () => {
+      fr.circle(-38, 0, 22, { fill: PAL.cardHi, fa: 0.9, color: col, w: 5, glow: 14, glowColor: col });
+      fr.circle(-38, 0, 9, { color: col, w: 2 });
+      fr.line(-16, 0, 56, 0, { w: 7, color: col, glow: 12, glowColor: col });
+      fr.line(28, 0, 28, 18, { w: 6, color: col });
+      fr.line(48, 0, 48, 22, { w: 6, color: col });
+    });
+  }
+
+  function drawFilmReel(fr, cx, cy, w, h, code, title, sub, activeK = 0, spinT = 0, a = 1) {
     if (a <= 0.01) return;
     const col = mix(PAL.border, PAL.gold, activeK);
     fr.g({ at: [cx, cy], a }, () => {
       fr.rect(-w / 2, -h / 2, w, h, {
-        r: 14, fill: activeK > 0.4 ? PAL.cardHi : PAL.card, fa: 0.94,
-        color: col, w: 1.6 + activeK * 1.4, glow: 18 * activeK, glowColor: PAL.gold,
+        r: 18, fill: mix(PAL.card, '#1D180E', activeK * 0.55), fa: 0.95,
+        color: col, w: 2 + activeK * 2, glow: activeK * 18, glowColor: PAL.gold,
       });
-      // Sprocket holes top and bottom
-      const holes = 7;
-      for (let i = 0; i < holes; i++) {
-        const hx = lerp(-w / 2 + 26, w / 2 - 26, i / (holes - 1));
-        fr.rect(hx - 8, -h / 2 + 10, 16, 10, { r: 2, fill: col, fa: 0.3 + 0.5 * activeK });
-        fr.rect(hx - 8, h / 2 - 20, 16, 10, { r: 2, fill: col, fa: 0.3 + 0.5 * activeK });
+      // Sprocket holes along top & bottom edges
+      for (let i = -3; i <= 3; i++) {
+        fr.rect(i * (w / 8) - 8, -h / 2 + 12, 16, 10, { r: 2, fill: mix('#1E293B', PAL.gold, activeK * 0.7) });
+        fr.rect(i * (w / 8) - 8, h / 2 - 22, 16, 10, { r: 2, fill: mix('#1E293B', PAL.gold, activeK * 0.7) });
       }
-      // Inner frame
-      fr.rect(-w / 2 + 20, -h / 2 + 30, w - 40, h - 60, { r: 8, fill: '#070C17', color: col, w: 1, a: 0.65 });
-      fr.text(title, 0, -14, { font: fHead, size: 26, color: activeK > 0.4 ? PAL.gold : PAL.ink });
-      fr.text(sub, 0, 24, { font: fBody, size: 20, color: activeK > 0.4 ? PAL.sub : PAL.mute });
-    });
-  }
-
-  function drawGenerator(fr, cx, cy, r, powerK, t, a = 1) {
-    if (a <= 0.01) return;
-    const p = clamp(powerK);
-    fr.g({ at: [cx, cy], a }, () => {
-      fr.glow(0, 0, r * (1.4 + 0.6 * p), PAL.gold, 0.14 + 0.42 * p);
-      // Outer heavy housing
-      fr.circle(0, 0, r, { fill: '#091020', color: mix(PAL.dim, PAL.gold, p), w: 3.5, glow: 18 * p, glowColor: PAL.gold });
-      fr.circle(0, 0, r * 0.82, { color: mix(PAL.border, PAL.ice, p), w: 1.5, a: 0.7 });
-      // Rotating turbine coils
-      const spin = t * (0.4 + 3.6 * p);
-      fr.g({ rot: spin }, () => {
-        for (let i = 0; i < 8; i++) {
-          const ang = (i / 8) * Math.PI * 2;
-          fr.line(Math.cos(ang) * r * 0.25, Math.sin(ang) * r * 0.25, Math.cos(ang) * r * 0.74, Math.sin(ang) * r * 0.74, {
-            color: mix(PAL.dim, PAL.gold, p), w: 5, cap: 'round',
-          });
+      // Spinning film spool icon
+      fr.g({ at: [0, -34], rot: spinT * (0.4 + activeK * 2.5) }, () => {
+        fr.circle(0, 0, 34, { color: mix(PAL.mute, PAL.gold, activeK), w: 3 });
+        fr.circle(0, 0, 9, { fill: mix(PAL.mute, PAL.gold, activeK) });
+        for (let k = 0; k < 3; k++) {
+          const ang = k * (Math.PI * 2 / 3);
+          fr.circle(Math.cos(ang) * 19, Math.sin(ang) * 19, 6, { fill: PAL.bg, color: mix(PAL.mute, PAL.gold, activeK), w: 1.5 });
         }
       });
-      // Pulsing energy rings when active
-      if (p > 0.2) {
-        const wave = (t * 0.9) % 1;
-        fr.circle(0, 0, r * (0.9 + wave * 0.55), { color: PAL.gold, w: 2, a: (1 - wave) * 0.55 * p });
-      }
-      fr.circle(0, 0, r * 0.28, { fill: mix(PAL.cardHi, PAL.gold, p), color: PAL.ink, w: 2, glow: 22 * p, glowColor: PAL.gold });
-      fr.text(`${Math.round(lerp(12, 100, p))}%`, 0, 0, { font: fMono, size: 22, color: p > 0.5 ? '#060A14' : PAL.ink });
+      fr.text(code, 0, 26, { font: fMono, size: 20, track: 2, color: mix(PAL.ice, PAL.gold, activeK) });
+      fitText(fr, title, 0, 62, { font: fHead, size: 26, color: PAL.ink }, w - 36);
+      fitText(fr, sub, 0, 96, { font: fBody, size: 20, color: PAL.sub }, w - 36);
     });
   }
 
-  function drawDominoChain(fr, x0, yBase, labels, k, a = 1) {
-    if (a <= 0.01) return;
-    const n = labels.length;
-    fr.g({ a }, () => {
-      for (let i = 0; i < n; i++) {
-        const dx = x0 + i * 240;
-        const dw = 54 + i * 10;
-        const dh = 135 + i * 30;
-        const hitAt = i / n;
-        const fall = smooth(seg(k, hitAt, hitAt + 0.22));
-        const ang = fall * 1.08;
-        const lit = fall > 0.1;
-        fr.g({ at: [dx, yBase], rot: ang }, () => {
-          fr.rect(-dw / 2, -dh, dw, dh, {
-            r: 8, fill: lit ? PAL.cardHi : PAL.card,
-            color: lit ? PAL.gold : PAL.border, w: 2.2,
-            glow: lit ? 16 : 0, glowColor: PAL.gold,
+  /* ---------- Act I: Golden 8s Single-Focus Hook + Early Title Card (B01 - B04) ---------- */
+  function drawActOneHook(fr, t) {
+    /* B01 (0 - B01.b): SINGLE VISUAL FOCUS ONLY — Lone hesitant silhouette before huge threshold door */
+    const w1 = span('B01', 'B01', 0.4, 0.25);
+    if (t <= w1.b + 0.25) {
+      const a1 = fade(t, 0, w1.b + 0.25, 0.3, 0.35);
+      const tremble = Math.sin(t * 26) * 2.2;
+      fr.g({ a: a1 }, () => {
+        // Subtle horizon line & single doorway in deep mist
+        fr.line(240, 705, 1680, 705, { w: 2, color: PAL.border, a: 0.6 });
+        drawDoorway(fr, 1140, 445, 340, 520, 0, PAL.ice, 0.92);
+        fr.text(L.hookDoorTag, 1140, 155, { font: fMono, size: 22, track: 3, color: PAL.mute });
+
+        // Lone hesitant figure holding dim outward flashlight cone
+        const px = 620 + tremble;
+        drawPerson(fr, px, 645, 1.45, '#94A3B8', 'hunched', t, 0.95, 0);
+        // Weak flickering searchlight cone pointing outward toward door
+        const beamFlick = 0.22 + 0.08 * Math.sin(t * 17);
+        fr.poly([[px + 44, 608], [970, 390], [970, 565]], {
+          fill: PAL.ice, fa: beamFlick, a: 0.6,
+        });
+      });
+    }
+
+    /* B02: Still zero jargon — mist & '?' shadows pull outward, while dormant golden core pulses inside chest/underground */
+    const w2 = span('B02', 'B02', 0.22, 0.25);
+    if (t >= w2.a && t <= w2.b) {
+      const ka = fade(t, w2.a, w2.b, 0.3, 0.32);
+      const sparkK = ss(t, w2.sa + 0.6, w2.sb - 0.3);
+      fr.g({ a: ka }, () => {
+        fr.line(240, 705, 1680, 705, { w: 2, color: PAL.border, a: 0.6 });
+        drawDoorway(fr, 1140, 445, 340, 520, 0, PAL.ice, 0.55);
+
+        // Looming unknown '?' silhouettes in front of door
+        [940, 1080, 1250].forEach((qx, i) => {
+          const qy = 360 + (i % 2) * 85;
+          fr.text('?', qx, qy, { font: 'latinm', size: 84, color: PAL.rose, a: 0.32 + 0.15 * Math.sin(t * 4 + i) });
+        });
+
+        drawPerson(fr, 620, 645, 1.45, mix('#94A3B8', PAL.gold, sparkK * 0.45), 'hunched', t, 0.95, 0);
+        // Forgotten golden spark pulsing inside chest & underground
+        const pulse = 0.5 + 0.5 * Math.sin(t * 8);
+        fr.glow(620, 610, 64 * sparkK, PAL.gold, 0.45 * sparkK * pulse);
+        fr.spark(620, 610, 18 * sparkK, PAL.gold, sparkK);
+        fr.line(620, 635, 620, 745, { w: 2.5, dash: [6, 8], color: PAL.gold, a: sparkK * 0.7 });
+        fr.circle(620, 765, 34, { color: PAL.gold, w: 2, a: sparkK * (0.4 + 0.4 * pulse), glow: 14, glowColor: PAL.gold });
+      });
+    }
+
+    /* B03 (~8.5s / bT(4)): Title Card Break-in */
+    const w3 = span('B03', 'B03', 0.23, 0.25);
+    if (t >= w3.a && t <= w3.b) {
+      const lt = Math.max(0, t - w3.a);
+      if (lt < 0.45) fr.flash(0.22 * (1 - lt / 0.45), PAL.ice);
+      const ka = fade(t, w3.a, w3.b, 0.28, 0.42);
+      fr.layer({}, () => {
+        K.titleNight(fr, lt, {
+          badge: L.titleBadge,
+          zh: L.titleMain,
+          size: L.titleSize,
+          track: L.titleTrack,
+          sub: L.titleSub,
+          en: L.titleCite,
+          cy: 430,
+          lineY: 564,
+          a: ka,
+        });
+      });
+    }
+
+    /* B04: Not lack of ability — Psychological Reactivation Switch */
+    const w4 = span('B04', 'B04', 0.22, 0.25);
+    if (t >= w4.a && t <= w4.b) {
+      const ka = fade(t, w4.a, w4.b, 0.32, 0.32);
+      const flipK = E.out3(seg(t, w4.sa + 0.8, w4.sb - 0.5));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.swHeader, 1, PAL.gold);
+
+        // Left: Myth card dimming out
+        fr.g({ at: [530, 485], a: 1 - flipK * 0.45 }, () => {
+          fr.rect(-340, -145, 680, 290, { r: 22, fill: PAL.card, fa: 0.94, color: PAL.rose, w: 2 });
+          fr.text(L.swOldTitle, 0, -82, { font: fMono, size: 22, track: 2, color: PAL.rose });
+          fitText(fr, L.swOldBody, 0, 0, { font: fHead, size: 32, color: PAL.sub }, 600);
+          drawCross(fr, 0, 84, 24, PAL.rose, 1, 4.5);
+        });
+
+        // Connecting Golden Wire
+        fr.line(880, 485, lerp(880, 1040, flipK), 485, { w: 4, color: PAL.gold, a: 0.9, glow: 12, glowColor: PAL.gold });
+
+        // Right: Reactivation Switch lighting up
+        fr.g({ at: [1390, 485] }, () => {
+          fr.rect(-340, -145, 680, 290, {
+            r: 22, fill: mix(PAL.card, '#1D180E', flipK * 0.5), fa: 0.95,
+            color: mix(PAL.border, PAL.gold, flipK), w: 2 + flipK * 1.5, glow: 18 * flipK, glowColor: PAL.gold,
           });
-          fr.circle(0, -dh * 0.72, 6, { fill: lit ? PAL.gold : PAL.dim });
-          fr.circle(0, -dh * 0.3, 6, { fill: lit ? PAL.ice : PAL.dim });
+          fr.text(L.swNewTitle, 0, -82, { font: fMono, size: 22, track: 2, color: PAL.gold });
+          fitText(fr, L.swNewBody, 0, 0, { font: fHead, size: 32, color: PAL.ink }, 600);
+          drawCheck(fr, 0, 84, 24, PAL.emerald, flipK, 5);
         });
-        fr.text(labels[i], dx + fall * 28, yBase + 54, {
-          font: fBody, size: 22, color: lit ? PAL.gold : PAL.mute,
+      });
+    }
+  }
+
+  /* ---------- Act II: Borrowing Anxiety & Compass Direction Lock (B05 - B10) ---------- */
+  function drawActTwoDirection(fr, t) {
+    /* B05: Metaphor 1A — Looking outward drains present battery (45% -> 15%) */
+    const w5 = span('B05', 'B05', 0.2, 0.25);
+    if (t >= w5.a && t <= w5.b) {
+      const ka = fade(t, w5.a, w5.b, 0.32, 0.32);
+      const drainK = E.out2(seg(t, w5.sa, w5.sb - 0.3));
+      const pct = lerp(0.45, 0.15, drainK);
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.anxHeader, 1, PAL.rose);
+
+        // Left: Person shining flashlight outward
+        drawPerson(fr, 440, 560, 1.4, mix(PAL.ice, PAL.rose, drainK), 'hunched', t, 1, 0);
+        fr.poly([[482, 524], [1160, 285], [1160, 695]], { fill: PAL.rose, fa: 0.16 * (1 - drainK * 0.4) });
+
+        // Energy bar under person
+        fr.rect(280, 690, 320, 58, { r: 14, fill: PAL.card, color: PAL.rose, w: 2 });
+        fr.rect(294, 704, Math.max(18, 292 * pct), 30, { r: 8, fill: PAL.rose, glow: 10, glowColor: PAL.rose });
+        fr.text(`${L.anxDrain}: ${Math.round(pct * 100)}%`, 440, 774, { font: fBody, size: 23, color: PAL.rose });
+
+        // Right: Two looming dark walls
+        [
+          { y: 365, title: L.anxWall1 },
+          { y: 585, title: L.anxWall2 },
+        ].forEach((wl, idx) => {
+          fr.rect(1120, wl.y - 82, 560, 164, { r: 18, fill: '#140C18', fa: 0.94, color: PAL.rose, w: 2.2 });
+          fitText(fr, wl.title, 1400, wl.y, { font: fHead, size: 32, color: PAL.ink }, 500);
+          fr.text('?', 1630, wl.y, { font: 'latinm', size: 46, color: PAL.rose, a: 0.65 + 0.3 * Math.sin(t * 5 + idx) });
         });
-        if (lit) {
-          fr.circle(dx, yBase - 12, 32 + fall * 60, { color: PAL.gold, w: 1.5, a: (1 - fall) * 0.65 });
+      });
+    }
+
+    /* B06: Cortisol Freeze (Coates & Herbert 2008 PNAS) */
+    const w6 = span('B06', 'B06', 0.2, 0.25);
+    if (t >= w6.a && t <= w6.b) {
+      const ka = fade(t, w6.a, w6.b, 0.32, 0.32);
+      const spikeK = E.out2(seg(t, w6.sa, w6.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.cortHeader, 1, PAL.rose);
+
+        // Left: Threat Wall + Frozen Figure
+        fr.rect(220, 260, 740, 440, { r: 22, fill: PAL.card, fa: 0.92, color: PAL.border, w: 2 });
+        fr.rect(680, 310, 220, 330, { r: 12, fill: '#220E19', color: PAL.rose, w: 2.5 });
+        fr.text('FUTURE', 790, 460, { font: fMono, size: 26, color: PAL.rose });
+        drawPerson(fr, 410, 520, 1.35, mix(PAL.sub, PAL.rose, spikeK), 'hunched', t, 1, 0);
+        // Freeze lock brackets around feet
+        const lockA = ss(spikeK, 0.35, 0.85);
+        fr.rect(345, 560, 130, 34, { r: 8, fill: PAL.crimson, fa: 0.3 * lockA, color: PAL.rose, w: 2.5, a: lockA });
+        fr.text(L.cortFreeze, 410, 640, { font: fMono, size: 24, color: PAL.rose, a: lockA });
+
+        // Right: Cortisol Thermometer Rising
+        fr.rect(1030, 260, 670, 440, { r: 22, fill: PAL.card, fa: 0.94, color: PAL.rose, w: 2 });
+        fr.text(L.cortGauge, 1365, 312, { font: fHead, size: 26, color: PAL.sub });
+        // Meter bar
+        fr.rect(1140, 365, 450, 54, { r: 27, fill: '#080C17', color: PAL.border, w: 2 });
+        const fillW = Math.max(40, 434 * lerp(0.25, 0.94, spikeK));
+        fr.rect(1148, 373, fillW, 38, { r: 19, fill: PAL.rose, glow: 16, glowColor: PAL.rose });
+        fr.text('CORTISOL ↑', 1365, 480, { font: 'latinm', size: 54, color: PAL.rose, glow: 14, glowColor: PAL.rose });
+        fitText(fr, L.cortSource, 1365, 640, { font: fBody, size: 22, color: PAL.mute }, 620);
+      });
+    }
+
+    /* B07: Stop Forcing a Mask — Turn Inward */
+    const w7 = span('B07', 'B07', 0.2, 0.25);
+    if (t >= w7.a && t <= w7.b) {
+      const ka = fade(t, w7.a, w7.b, 0.32, 0.32);
+      const turnK = E.out3(seg(t, w7.sa + 0.2, w7.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.inwHeader, 1, PAL.gold);
+
+        // Left: Hollow Mask Breaking Apart
+        fr.g({ at: [540, 485], a: 1 - turnK * 0.45 }, () => {
+          fr.rect(-330, -195, 660, 390, { r: 22, fill: PAL.card, fa: 0.9, color: PAL.dim, w: 2 });
+          // Vector mask icon
+          const sep = turnK * 22;
+          fr.arc(-sep, -40, 54, Math.PI * 0.85, Math.PI * 2.15, { color: PAL.mute, w: 4 });
+          fr.circle(-20 - sep, -50, 7, { fill: PAL.mute });
+          fr.circle(20 + sep, -50, 7, { fill: PAL.mute });
+          fr.line(-16 - sep, -16, 16 + sep, -16, { w: 3, color: PAL.mute });
+          fitText(fr, L.inwLeftTitle, 0, 68, { font: fHead, size: 32, color: PAL.sub }, 580);
+          fitText(fr, L.inwLeftSub, 0, 118, { font: fBody, size: 24, color: PAL.mute }, 580);
+        });
+
+        // Right: Turning Inward to Golden Vault
+        fr.g({ at: [1380, 485] }, () => {
+          fr.rect(-330, -195, 660, 390, {
+            r: 22, fill: '#15120B', fa: 0.95, color: PAL.gold, w: 2.5, glow: 16 * turnK, glowColor: PAL.gold,
+          });
+          // Downward golden arrow plunging into core
+          const ay = lerp(-120, -30, turnK);
+          fr.line(0, -130, 0, ay, { w: 6, color: PAL.gold, glow: 14, glowColor: PAL.gold });
+          fr.poly([[-18, ay - 14], [18, ay - 14], [0, ay + 10]], { fill: PAL.gold, close: true });
+          fr.circle(0, 15, 22, { fill: PAL.gold, fa: 0.25 + 0.6 * turnK, color: PAL.gold, w: 2.5, glow: 18, glowColor: PAL.gold });
+          fitText(fr, L.inwRightTitle, 0, 78, { font: fHead, size: 32, color: PAL.gold }, 580);
+          fitText(fr, L.inwRightSub, 0, 126, { font: fBody, size: 24, color: PAL.ink }, 580);
+        });
+      });
+    }
+
+    /* B08: Aimless Spin Scattering Energy */
+    const w8 = span('B08', 'B08', 0.2, 0.25);
+    if (t >= w8.a && t <= w8.b) {
+      const ka = fade(t, w8.a, w8.b, 0.32, 0.32);
+      const spinT = t - w8.sa;
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.aimHeader, 1, PAL.rose);
+
+        const cx = W / 2, cy = 490;
+        fr.circle(cx, cy, 78, { fill: PAL.cardHi, color: PAL.mute, w: 3, dash: [12, 10], dashOff: -spinT * 80 });
+        fitText(fr, L.aimSpin, cx, cy, { font: fHead, size: 24, color: PAL.sub }, 130);
+
+        const dirs = [[-1, -0.55], [1, -0.55], [-1, 0.55], [1, 0.55]];
+        L.aimStrays.forEach((lbl, idx) => {
+          const [dx, dy] = dirs[idx];
+          const ex = cx + dx * 430, ey = cy + dy * 230;
+          fr.line(cx + dx * 95, cy + dy * 55, ex, ey, { w: 3, dash: [8, 8], color: PAL.dim, a: 0.75 });
+          fr.rect(ex - 165, ey - 38, 330, 76, { r: 14, fill: PAL.card, color: PAL.dim, w: 1.8 });
+          fitText(fr, lbl, ex, ey, { font: fBody, size: 25, color: PAL.mute }, 300);
+        });
+      });
+    }
+
+    /* B09: Metaphor 4A — Compass Locks onto North Star, Focusing Energy Into a Laser */
+    const w9 = span('B09', 'B09', 0.2, 0.25);
+    if (t >= w9.a && t <= w9.b) {
+      const ka = fade(t, w9.a, w9.b, 0.32, 0.32);
+      const lockK = E.out3(seg(t, w9.sa, w9.sb - 0.35));
+      const needleAng = lerp(-1.8, 0, lockK) + Math.sin(t * 9) * (1 - lockK) * 0.35;
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.compHeader, 1, PAL.gold);
+
+        // North Star at top center
+        drawStar(fr, W / 2, 265, 28, PAL.gold, 0.4 + 0.6 * lockK, 22);
+        fitText(fr, L.compStar, W / 2, 322, { font: fHead, size: 28, color: PAL.gold }, 720);
+
+        // Laser beam shooting straight upward from Compass to Star once locked
+        if (lockK > 0.25) {
+          const lk = ss(lockK, 0.25, 0.85);
+          fr.line(W / 2, 510, W / 2, lerp(510, 295, lk), { w: 14 * lk, color: PAL.ice, a: 0.85 * lk, glow: 22, glowColor: PAL.ice });
+          fr.line(W / 2, 510, W / 2, lerp(510, 295, lk), { w: 4, color: PAL.ink, a: lk });
         }
-      }
-    });
+
+        // Compass at center-bottom
+        drawCompass(fr, W / 2, 600, 128, needleAng, lockK, 1);
+
+        // Converging side rays collapsing into center
+        [-1, 1].forEach(s => {
+          const rx = W / 2 + s * lerp(480, 0, lockK);
+          fr.line(rx, 620, W / 2, 600, { w: 3, color: PAL.ice, a: (1 - lockK * 0.7) * 0.7 });
+        });
+        fr.text(L.compLaser, W / 2, 775, { font: fHead, size: 26, color: PAL.ice, a: ss(lockK, 0.5, 0.9) });
+      });
+    }
+
+    /* B10: Metaphor 1B Setup — Revealing the Dormant Underground Prime Generator */
+    const w10 = span('B10', 'B10', 0.2, 0.25);
+    if (t >= w10.a && t <= w10.b) {
+      const ka = fade(t, w10.a, w10.b, 0.32, 0.32);
+      const revK = E.out3(seg(t, w10.sa, w10.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.genSetupHeader, 1, PAL.gold);
+
+        // Ground Horizon Line separating Surface vs Underground
+        fr.line(180, 385, 1740, 385, { w: 2.5, color: PAL.border });
+        fr.text(L.genFloor, 260, 355, { font: fMono, size: 20, color: PAL.mute, align: 'l' });
+        drawPerson(fr, W / 2, 325, 1.05, PAL.sub, 'stand', t, 0.9, 0);
+
+        // Underground Chamber
+        fr.rect(360, 415, 1200, 365, { r: 22, fill: '#080E1E', fa: 0.94, color: PAL.border, w: 2, a: revK });
+        // Open Socket Cable from person to generator
+        fr.line(W / 2, 385, W / 2, 470, { w: 4, dash: [10, 8], color: PAL.gold, a: 0.5 + 0.4 * Math.sin(t * 6) });
+        drawGenerator(fr, W / 2, 595, 108, 0.2 + 0.12 * Math.sin(t * 4), t, revK);
+        fitText(fr, L.genCore, 420, 565, { font: fHead, size: 26, color: PAL.gold, align: 'l' }, 360);
+        fitText(fr, L.genWait, 420, 610, { font: fBody, size: 22, color: PAL.mute, align: 'l' }, 360);
+      });
+    }
   }
 
-  /* ---------- Act I: Hook (Bars 0 - 7.8) ---------- */
-  function drawActOneHook(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 1 (0 - 3.9): Doubt in fog facing Uncertainty Canyon
-      if (t < bT(3.9)) {
-        const b1 = fade(t, 0, bT(3.9), 0.3, 0.22);
-        fr.g({ a: b1 }, () => {
-          // Uncertainty Canyon on right
-          const canyonX = 980;
-          fr.poly([[0, 650], [canyonX, 650], [canyonX + 120, 810], [W, 810], [W, 840], [0, 840]], {
-            fill: '#0A1222', color: PAL.border, w: 2, close: true,
+  /* ---------- Act III: Psychology Mechanisms — Winner Effect, Bandura, Archive (B11 - B19) ---------- */
+  function drawActThreeScience(fr, t) {
+    /* B11: Resting Beat — Not a Locked Souvenir, Live Neural Resource */
+    const w11 = span('B11', 'B11', 0.2, 0.25);
+    if (t >= w11.a && t <= w11.b) {
+      const ka = fade(t, w11.a, w11.b, 0.35, 0.32);
+      const shiftK = E.out3(seg(t, w11.sa + 0.3, w11.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        fr.text(L.resTag, W / 2, 235, { font: fMono, size: 22, track: 4, color: PAL.gold });
+        // Left crossed-out souvenir box -> Right glowing pulse
+        fr.g({ at: [540, 480], a: 1 - shiftK * 0.55 }, () => {
+          fr.rect(-280, -110, 560, 220, { r: 18, fill: PAL.card, color: PAL.dim, w: 2 });
+          fitText(fr, L.resLeft, 0, 0, { font: fHead, size: 34, color: PAL.mute }, 500);
+          fr.line(-220, -60, 220, 60, { w: 4, color: PAL.rose, a: shiftK });
+        });
+        fr.line(835, 480, 1055, 480, { w: 4, color: PAL.gold, a: 0.85, glow: 14, glowColor: PAL.gold });
+        fr.g({ at: [1370, 480] }, () => {
+          fr.rect(-310, -120, 620, 240, {
+            r: 20, fill: '#18140C', fa: 0.95, color: PAL.gold, w: 3, glow: 22 * shiftK, glowColor: PAL.gold,
           });
-          fr.line(canyonX, 650, W - 120, 650, { color: PAL.rose, w: 2, dash: [10, 10], a: 0.55 });
-          fr.text(L.hookCliff, 1380, 610, { font: fMono, size: 24, color: PAL.rose, a: 0.9 });
+          fitText(fr, L.resRight, 0, 0, { font: fHead, size: 34, color: PAL.gold }, 560);
+        });
+      });
+    }
 
-          // Flickering 12% figure
-          const flick = 0.7 + 0.3 * Math.sin(t * 11);
-          drawPerson(fr, 540, 540, 1.35, { color: PAL.ice, core: 0.12 * flick, coreColor: PAL.rose, lean: -0.25 });
-          drawBattery(fr, 445, 705, 190, 40, 0.12, L.hookBat);
+    /* B12: Mechanism 1 Dossier — Winner Effect (Cambridge & Wisconsin) */
+    const w12 = span('B12', 'B12', 0.2, 0.25);
+    if (t >= w12.a && t <= w12.b) {
+      const ka = fade(t, w12.a, w12.b, 0.32, 0.32);
+      const k1 = E.out3(seg(t, w12.sa, w12.sa + 1.4));
+      const k2 = E.out3(seg(t, w12.sa + 1.0, w12.sa + 2.4));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.winDosHeader, 1, PAL.gold);
 
-          // Red doubt popups
-          const pops = [
-            { txt: L.hookPop1, x: 350, y: 270, at: 0.6 },
-            { txt: L.hookPop2, x: 740, y: 235, at: 1.4 },
-            { txt: L.hookPop3, x: 790, y: 360, at: 2.2 },
-          ];
-          pops.forEach((p, idx) => {
-            const pk = E.outBack(seg(t, p.at, p.at + 0.55));
-            if (pk <= 0.01) return;
-            fr.g({ at: [p.x, p.y + (1 - pk) * 16], s: 0.85 + 0.15 * pk, a: pk }, () => {
-              fr.rect(-140, -32, 280, 64, { r: 12, fill: '#1B0D18', color: PAL.rose, w: 2, glow: 10, glowColor: PAL.rose });
-              fr.text(`! ${p.txt}`, 0, 0, { font: fBody, size: 24, color: PAL.rose });
+        fr.g({ at: [525, 495], a: k1 }, () => {
+          fr.rect(-360, -180, 720, 360, { r: 22, fill: PAL.card, fa: 0.95, color: PAL.ice, w: 2.5 });
+          fitText(fr, L.winCard1Title, 0, -105, { font: fHead, size: 32, color: PAL.ice }, 660);
+          fitText(fr, L.winCard1Sub, 0, -45, { font: fMono, size: 20, color: PAL.mute }, 660);
+          fr.line(-300, -10, 300, -10, { w: 1.2, color: PAL.border });
+          fitText(fr, L.winCard1Body, 0, 58, { font: fBody, size: 26, color: PAL.ink }, 640);
+        });
+
+        fr.g({ at: [1395, 495], a: k2 }, () => {
+          fr.rect(-360, -180, 720, 360, { r: 22, fill: PAL.card, fa: 0.95, color: PAL.gold, w: 2.5 });
+          fitText(fr, L.winCard2Title, 0, -105, { font: fHead, size: 32, color: PAL.gold }, 660);
+          fitText(fr, L.winCard2Sub, 0, -45, { font: fMono, size: 20, color: PAL.mute }, 660);
+          fr.line(-300, -10, 300, -10, { w: 1.2, color: PAL.border });
+          fitText(fr, L.winCard2Body, 0, 58, { font: fBody, size: 26, color: PAL.ink }, 640);
+        });
+      });
+    }
+
+    /* B13: Neurochemical Circuit — Dopamine + Testosterone + AR Sensitization */
+    const w13 = span('B13', 'B13', 0.2, 0.25);
+    if (t >= w13.a && t <= w13.b) {
+      const ka = fade(t, w13.a, w13.b, 0.32, 0.32);
+      const upK = E.out3(seg(t, w13.sa, w13.sb - 0.35));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.bioHeader, 1, PAL.gold);
+
+        // Left WIN Pulse Node
+        fr.circle(310, 480, 92, { fill: '#1C1609', color: PAL.gold, w: 3.5, glow: 22 * upK, glowColor: PAL.gold });
+        fitText(fr, L.bioPulse, 310, 480, { font: fHead, size: 26, color: PAL.gold }, 160);
+
+        // Flowing lines to Dopamine & Testosterone bars
+        fr.line(402, 445, 580, 365, { w: 3.5, color: PAL.ice, a: upK, glow: 10, glowColor: PAL.ice });
+        fr.line(402, 515, 580, 595, { w: 3.5, color: PAL.gold, a: upK, glow: 10, glowColor: PAL.gold });
+
+        // Dopamine Bar
+        fr.rect(590, 295, 540, 140, { r: 18, fill: PAL.card, color: PAL.ice, w: 2 });
+        fitText(fr, L.bioDopa, 625, 340, { font: fHead, size: 26, color: PAL.ice, align: 'l' }, 470);
+        fr.rect(625, 375, 470, 28, { r: 14, fill: '#081121' });
+        fr.rect(625, 375, Math.max(24, 430 * upK), 28, { r: 14, fill: PAL.ice, glow: 12, glowColor: PAL.ice });
+
+        // Testosterone Bar
+        fr.rect(590, 525, 540, 140, { r: 18, fill: PAL.card, color: PAL.gold, w: 2 });
+        fitText(fr, L.bioTest, 625, 570, { font: fHead, size: 26, color: PAL.gold, align: 'l' }, 470);
+        fr.rect(625, 605, 470, 28, { r: 14, fill: '#081121' });
+        fr.rect(625, 605, Math.max(24, 445 * upK), 28, { r: 14, fill: PAL.gold, glow: 12, glowColor: PAL.gold });
+
+        // Right: Brain Motivation Receptors Lighting Up
+        fr.rect(1210, 295, 520, 370, { r: 22, fill: PAL.cardHi, color: PAL.emerald, w: 2.5, glow: 14 * upK, glowColor: PAL.emerald });
+        const nodes = [[1380, 420], [1560, 420], [1470, 515]];
+        nodes.forEach(([nx, ny], i) => {
+          const nk = ss(upK, 0.25 + i * 0.18, 0.55 + i * 0.18);
+          fr.circle(nx, ny, 24, { fill: mix(PAL.dim, PAL.emerald, nk), color: PAL.ink, w: 2, glow: 16 * nk, glowColor: PAL.emerald });
+        });
+        fr.line(1380, 420, 1560, 420, { w: 3, color: PAL.emerald, a: upK });
+        fr.line(1380, 420, 1470, 515, { w: 3, color: PAL.emerald, a: upK });
+        fr.line(1560, 420, 1470, 515, { w: 3, color: PAL.emerald, a: upK });
+        fitText(fr, L.bioAr, 1470, 610, { font: fBody, size: 23, color: PAL.ink }, 470);
+      });
+    }
+
+    /* B14: Metaphor 3 — Winner Effect Domino Chain Reaction */
+    const w14 = span('B14', 'B14', 0.2, 0.25);
+    if (t >= w14.a && t <= w14.b) {
+      const ka = fade(t, w14.a, w14.b, 0.32, 0.32);
+      const chainK = E.lin(seg(t, w14.sa, w14.sb - 0.2));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.domHeader, 1, PAL.gold);
+
+        fr.line(180, 680, 1740, 680, { w: 2.5, color: PAL.border });
+
+        // Golden stone rolling in from left
+        const stoneX = lerp(220, 435, clamp(chainK / 0.22));
+        if (chainK < 0.28) {
+          fr.circle(stoneX, 650, 26, { fill: PAL.gold, color: PAL.ink, w: 2, glow: 18, glowColor: PAL.gold });
+        }
+
+        // 4 progressively larger dominoes toppling in sequence
+        const doms = [
+          { x: 470, w: 56, h: 150, thr: 0.20 },
+          { x: 760, w: 68, h: 210, thr: 0.40 },
+          { x: 1090, w: 80, h: 275, thr: 0.60 },
+          { x: 1460, w: 94, h: 345, thr: 0.80 },
+        ];
+        doms.forEach((d, idx) => {
+          const hit = ss(chainK, d.thr, d.thr + 0.16);
+          const rot = hit * 0.46;
+          if (hit > 0.05) {
+            fr.circle(d.x, 680 - d.h * 0.5, 45 + hit * 90, { color: PAL.gold, w: 2, a: (1 - hit) * 0.55 });
+          }
+          fr.g({ at: [d.x, 680], rot }, () => {
+            fr.rect(-d.w / 2, -d.h, d.w, d.h, {
+              r: 12, fill: mix(PAL.cardHi, '#2A2110', hit * 0.6), color: mix(PAL.ice, PAL.gold, hit), w: 3, glow: 16 * hit, glowColor: PAL.gold,
             });
           });
+          fitText(fr, L.domSteps[idx], d.x, 735, { font: fHead, size: 26, color: hit > 0.2 ? PAL.gold : PAL.sub }, 260);
         });
-      }
+      });
+    }
 
-      // Beat 2 (3.9 - 7.0): Golden Prime Echo flashes behind the dim figure
-      if (t >= bT(3.9)) {
-        const b2 = fade(t, bT(3.9), bT(7.0), 0.22, 0.25);
-        const flashK = ss(t, bT(4.1), bT(5.6));
-        fr.g({ a: b2 }, () => {
-          // Expanding golden aura behind figure
-          fr.glow(W / 2, 460, 460 * flashK, PAL.gold, 0.25 * flashK);
-          // Past heroic silhouette towering behind
-          drawPerson(fr, W / 2 + 120, 455, 1.85, {
-            color: PAL.gold, core: 0.95 * flashK, coreColor: PAL.gold, lean: 0.25, stride: 0.6, a: 0.52 * flashK,
-          });
-          // Current figure in foreground with waking golden ember
-          drawPerson(fr, W / 2 - 90, 520, 1.35, {
-            color: mix(PAL.ice, PAL.gold, flashK * 0.6), core: 0.2 + 0.65 * flashK, coreColor: PAL.gold,
-          });
-          fr.text(L.hookEcho, W / 2, 740, { font: fMono, size: 22, track: 3, color: PAL.gold, a: flashK });
+    /* B15: Resting Beat — Bandura (1977) Self-Efficacy > Raw Talent */
+    const w15 = span('B15', 'B15', 0.2, 0.25);
+    if (t >= w15.a && t <= w15.b) {
+      const ka = fade(t, w15.a, w15.b, 0.35, 0.32);
+      const tiltK = E.out3(seg(t, w15.sa + 0.3, w15.sb - 0.4));
+      fr.g({ a: ka }, () => {
+        fr.text(L.banYear, W / 2, 210, { font: fMono, size: 21, track: 3, color: PAL.ice });
+        fitText(fr, L.banTitle, W / 2, 285, { font: fHead, size: 36, color: PAL.gold }, 1600);
+
+        // Visual balance comparison: Self-efficacy outweighs talent
+        const ang = -0.14 * tiltK;
+        fr.g({ at: [W / 2, 540], rot: ang }, () => {
+          fr.line(-440, 0, 440, 0, { w: 5, color: PAL.gold });
+          // Left: heavy glowing block
+          fr.rect(-560, -130, 440, 118, { r: 18, fill: '#221B0D', color: PAL.gold, w: 3, glow: 20, glowColor: PAL.gold });
+          fitText(fr, L.banLeft, -340, -72, { font: fHead, size: 28, color: PAL.gold }, 400);
+          // Right: lighter slate block
+          fr.rect(180, -100, 340, 90, { r: 16, fill: PAL.card, color: PAL.mute, w: 2 });
+          fitText(fr, L.banRight, 350, -56, { font: fBody, size: 25, color: PAL.sub }, 310);
         });
-      }
-    });
+        fr.poly([[W / 2 - 34, 625], [W / 2 + 34, 625], [W / 2, 550]], { fill: PAL.border, color: PAL.gold, w: 2, close: true });
+      });
+    }
+
+    /* B16: Bandura's 4 Sources of Self-Efficacy (#1 Mastery Experiences) */
+    const w16 = span('B16', 'B16', 0.2, 0.25);
+    if (t >= w16.a && t <= w16.b) {
+      const ka = fade(t, w16.a, w16.b, 0.32, 0.32);
+      const barK = E.out3(seg(t, w16.sa, w16.sb - 0.4));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.srcHeader, 1, PAL.gold);
+
+        L.srcBars.forEach((b, idx) => {
+          const y = 305 + idx * 124;
+          const k = ss(barK, idx * 0.12, 0.45 + idx * 0.12);
+          const col = b.win ? PAL.gold : PAL.ice;
+          const cardCol = b.win ? '#1D180C' : PAL.card;
+          fr.rect(200, y - 46, 1520, 96, {
+            r: 16, fill: cardCol, fa: 0.94, color: b.win ? PAL.gold : PAL.border, w: b.win ? 3 : 1.5,
+            glow: b.win ? 16 * k : 0, glowColor: PAL.gold,
+          });
+          fitText(fr, b.label, 235, y - 12, { font: fHead, size: 26, color: b.win ? PAL.gold : PAL.ink, align: 'l' }, 640);
+          // Horizontal strength bar
+          fr.rect(900, y - 18, 560, 36, { r: 10, fill: '#080C17' });
+          fr.rect(900, y - 18, Math.max(18, 560 * b.val * k), 36, {
+            r: 10, fill: col, fa: b.win ? 0.95 : 0.45, glow: b.win ? 14 : 0, glowColor: PAL.gold,
+          });
+          fitText(fr, b.note, 1690, y, { font: fMono, size: 21, color: b.win ? PAL.gold : PAL.mute, align: 'r' }, 210);
+        });
+      });
+    }
+
+    /* B17: Metaphor 2A — Micro-Prime Film Archive */
+    const w17 = span('B17', 'B17', 0.2, 0.25);
+    if (t >= w17.a && t <= w17.b) {
+      const ka = fade(t, w17.a, w17.b, 0.32, 0.32);
+      const revK = E.out3(seg(t, w17.sa, w17.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.archHeader, 1, PAL.gold);
+
+        L.reels.forEach((rl, idx) => {
+          const rx = 420 + idx * 540;
+          const rk = ss(revK, idx * 0.16, 0.45 + idx * 0.16);
+          const act = idx === 1 ? 0.85 * rk : 0.45 * rk;
+          drawFilmReel(fr, rx, 505, 450, 320, rl.code, rl.title, rl.sub, act, t + idx, rk);
+        });
+      });
+    }
+
+    /* B18: Metaphor 2B — Cueing One Reel + Internal Attribution = Behavioral Anchor */
+    const w18 = span('B18', 'B18', 0.2, 0.25);
+    if (t >= w18.a && t <= w18.b) {
+      const ka = fade(t, w18.a, w18.b, 0.32, 0.32);
+      const beamK = E.out3(seg(t, w18.sa + 0.3, w18.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.anchHeader, 1, PAL.gold);
+
+        // Left: Selected Reel + Attribution Switch
+        drawFilmReel(fr, 410, 445, 380, 260, L.reels[1].code, L.reels[1].title, L.reels[1].sub, 1, t, 1);
+
+        // Attribution Toggle Box below reel
+        fr.rect(220, 610, 380, 96, { r: 16, fill: PAL.card, color: PAL.gold, w: 2 });
+        fr.text(L.anchAttrBad, 305, 658, { font: fBody, size: 20, color: PAL.dim });
+        fr.rect(405, 626, 180, 64, { r: 12, fill: '#193529', color: PAL.emerald, w: 2 });
+        fitText(fr, L.anchAttrGood, 495, 658, { font: fHead, size: 21, color: PAL.emerald }, 168);
+
+        // Projector Beam hitting figure on the right
+        fr.poly([[605, 445], [1360, 285], [1360, 715]], {
+          fill: PAL.gold, fa: 0.24 * beamK, a: beamK,
+        });
+
+        // Figure recharging from dim slate to full prime gold
+        const pCol = mix('#64748B', PAL.gold, beamK);
+        drawPerson(fr, 1380, 525, 1.85, pCol, 'stand', t, 1, beamK);
+        fitText(fr, L.anchPower, 1380, 735, { font: fHead, size: 26, color: PAL.gold, a: beamK }, 540);
+      });
+    }
+
+    /* B19: Metaphor 1B — Memory Cable Plugs Into Underground Generator (15% -> 100%) */
+    const w19 = span('B19', 'B19', 0.2, 0.25);
+    if (t >= w19.a && t <= w19.b) {
+      const ka = fade(t, w19.a, w19.b, 0.32, 0.35);
+      const plugK = E.out3(seg(t, w19.sa, w19.sb - 0.3));
+      const pwr = lerp(0.15, 1.0, plugK);
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.plugHeader, 1, PAL.gold);
+
+        // Left: Person + Golden Memory Cable plunging into Generator
+        drawPerson(fr, 560, 340, 1.15, mix('#94A3B8', PAL.gold, plugK), 'stand', t, 1, plugK * 0.8);
+        fr.line(560, 385, 560, lerp(395, 515, clamp(plugK * 1.6)), {
+          w: 7, color: PAL.gold, glow: 18, glowColor: PAL.gold,
+        });
+        drawGenerator(fr, 560, 625, 108, pwr, t, 1);
+
+        // Right: Brain Mode Meter flipping Threat -> Prime Drive
+        fr.rect(920, 310, 760, 390, { r: 22, fill: PAL.card, fa: 0.95, color: mix(PAL.rose, PAL.emerald, plugK), w: 2.5 });
+        fr.text(L.plugThreat, 1080, 390, { font: fHead, size: 26, color: mix(PAL.rose, PAL.dim, plugK) });
+        fitText(fr, L.plugPrime, 1510, 390, { font: fHead, size: 28, color: mix(PAL.dim, PAL.emerald, plugK) }, 320);
+
+        // Slider track
+        fr.rect(990, 465, 620, 44, { r: 22, fill: '#080C17', color: PAL.border, w: 2 });
+        const knobX = lerp(1035, 1565, plugK);
+        fr.rect(998, 473, knobX - 998, 28, { r: 14, fill: mix(PAL.rose, PAL.emerald, plugK), glow: 14, glowColor: PAL.emerald });
+        fr.circle(knobX, 487, 26, { fill: PAL.ink, color: PAL.gold, w: 4 });
+        fr.text(`${Math.round(pwr * 100)}%`, 1300, 610, {
+          font: 'latinm', size: 84, color: mix(PAL.rose, PAL.gold, plugK), glow: 16, glowColor: PAL.gold,
+        });
+      });
+    }
   }
 
-  /* ---------- Act II: Outward Anxiety vs. Inward Reserve & Direction (Bars 12 - 35) ---------- */
-  function drawActTwoDirection(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 4 (12.0 - 17.6): Outward Anxiety vs. Inward Reserve
-      if (t >= bT(12.0) && t < bT(17.6)) {
-        const k = fade(t, bT(12.0), bT(17.6), 0.25, 0.22);
-        const pK = ss(t, bT(12.2), bT(16.0));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.trapHeader, PAL.ice);
-          fr.line(W / 2, 220, W / 2, 800, { color: PAL.border, w: 1.5, dash: [8, 8] });
+  /* ---------- Act IV: Three-Step Low-Cost Reactivation Loop (B20 - B23) ---------- */
+  function drawActFourSteps(fr, t) {
+    /* B20: Overview of 3 Switches */
+    const w20 = span('B20', 'B20', 0.2, 0.25);
+    if (t >= w20.a && t <= w20.b) {
+      const ka = fade(t, w20.a, w20.b, 0.32, 0.32);
+      const revK = E.out3(seg(t, w20.sa, w20.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.loopHeader, 1, PAL.gold);
 
-          // Left: Outward chasing fragile bubbles
-          fr.rect(140, 220, 740, 560, { r: 20, fill: PAL.card, fa: 0.75, color: PAL.rose, w: 1.5, a: 0.6 });
-          fr.text(L.trapLeftTitle, 510, 270, { font: fHead, size: 28, color: PAL.rose });
-          drawPerson(fr, 340, 540, 1.1, { color: PAL.mute, core: 0.05, lean: 0.35 });
-          L.trapLeftBubbles.forEach((b, i) => {
-            const bx = 560 + (i % 2) * 145;
-            const by = 365 + i * 95 - Math.sin(t * 2 + i) * 10;
-            const pop = seg(pK, 0.25 + i * 0.2, 0.55 + i * 0.2);
-            fr.circle(bx, by, 56 * (1 - pop * 0.25), { color: PAL.rose, w: 1.8, dash: [6, 5], a: 1 - pop * 0.7 });
-            fr.text(b, bx, by, { font: fBody, size: 22, color: PAL.rose, a: 1 - pop * 0.75 });
-          });
-          fr.text(L.trapLeftDrain, 510, 725, { font: fMono, size: 24, color: PAL.rose });
-
-          // Right: Inward glowing underground root reserve
-          fr.rect(1040, 220, 740, 560, { r: 20, fill: PAL.card, fa: 0.82, color: PAL.gold, w: 1.8, a: 0.8 });
-          fr.text(L.trapRightTitle, 1410, 270, { font: fHead, size: 28, color: PAL.gold });
-          drawPerson(fr, 1410, 445, 1.05, { color: PAL.gold, core: 0.55 + 0.3 * pK, coreColor: PAL.gold });
-          // Glowing roots below ground
-          fr.line(1140, 548, 1680, 548, { color: PAL.border, w: 2 });
-          for (let i = -3; i <= 3; i++) {
-            const rx = 1410 + i * 68;
-            const ry = 655 + Math.abs(i) * 12;
-            fr.line(1410, 548, rx, ry, { color: PAL.gold, w: 3, a: 0.35 + 0.65 * pK, glow: 10 * pK, glowColor: PAL.gold });
-            fr.circle(rx, ry, 7, { fill: PAL.gold, a: pK, glow: 10, glowColor: PAL.gold });
-          }
-          fr.text(L.trapRightSub, 1410, 725, { font: fBody, size: 22, color: PAL.sub });
-        });
-      }
-
-      // Beat 5 (17.6 - 23.5): Cortisol & Prefrontal Bandwidth (Coates & Herbert 2008)
-      if (t >= bT(17.6) && t < bT(23.5)) {
-        const k = fade(t, bT(17.6), bT(23.5), 0.22, 0.22);
-        const sK = E.out3(seg(t, bT(17.9), bT(21.8)));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.cortHeader, PAL.rose);
-
-          // Left panel: Cortisol Gauge Dial
-          fr.rect(150, 225, 680, 540, { r: 22, fill: PAL.card, color: PAL.rose, w: 1.8, a: 0.85 });
-          fr.text(L.cortGauge, 490, 280, { font: fMono, size: 24, color: PAL.rose });
-          // Semicircle gauge
-          const gx = 490, gy = 540, gr = 175;
-          fr.arc(gx, gy, gr, Math.PI, Math.PI * 2, { color: PAL.border, w: 22, cap: 'round' });
-          const needleAng = lerp(Math.PI * 1.15, Math.PI * 1.88, sK);
-          fr.arc(gx, gy, gr, Math.PI, needleAng, { color: PAL.rose, w: 22, cap: 'round', glow: 16, glowColor: PAL.rose });
-          fr.line(gx, gy, gx + Math.cos(needleAng) * 140, gy + Math.sin(needleAng) * 140, { color: PAL.ink, w: 5, cap: 'round' });
-          fr.circle(gx, gy, 14, { fill: PAL.rose });
-          fr.text(`+${Math.round(lerp(12, 84, sK))}%`, gx, gy - 45, { font: fMono, size: 46, color: PAL.rose });
-          fr.text(L.cortZone, gx, 665, { font: fBody, size: 24, color: PAL.sub });
-
-          // Right panel: Prefrontal CPU Bandwidth Bar
-          fr.rect(880, 225, 890, 540, { r: 22, fill: PAL.card, color: PAL.ice, w: 1.6, a: 0.85 });
-          fr.text(L.cortCpuTitle, 1325, 280, { font: fHead, size: 26, color: PAL.ink });
-          const barX = 950, barY = 390, barW = 750, barH = 92;
-          fr.rect(barX, barY, barW, barH, { r: 14, fill: '#080E1B', color: PAL.border, w: 2 });
-          const wasteW = barW * lerp(0.25, 0.78, sK);
-          fr.rect(barX + 4, barY + 4, wasteW - 4, barH - 8, { r: 10, fill: PAL.rose, fa: 0.85, glow: 14, glowColor: PAL.rose });
-          fr.rect(barX + wasteW + 4, barY + 4, barW - wasteW - 8, barH - 8, { r: 10, fill: PAL.emerald, fa: 0.85 });
-          fr.text(L.cortWaste, barX + wasteW / 2, barY + barH + 45, { font: fBody, size: 24, color: PAL.rose });
-          fr.text(L.cortLeft, barX + wasteW + (barW - wasteW) / 2, barY - 38, { font: fMono, size: 22, color: PAL.emerald });
-          fr.text('78%', barX + wasteW / 2, barY + barH / 2, { font: fMono, size: 34, color: PAL.ink });
-          fr.text('22%', barX + wasteW + (barW - wasteW) / 2, barY + barH / 2, { font: fMono, size: 26, color: '#060A14' });
-        });
-      }
-
-      // Beat 6 (23.5 - 29.5): Direction Calibration (Sheldon & Elliot 1999)
-      if (t >= bT(23.5) && t < bT(29.5)) {
-        const k = fade(t, bT(23.5), bT(29.5), 0.22, 0.22);
-        const fK = ss(t, bT(24.0), bT(28.0));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.dirHeader, PAL.gold);
-
-          // Left: Controlled Goal ("I Should") spinning scattered gears
-          fr.rect(140, 225, 760, 540, { r: 22, fill: PAL.card, color: PAL.dim, w: 1.6 });
-          fr.text(L.dirLeftTitle, 520, 280, { font: fHead, size: 28, color: PAL.mute });
-          fr.circle(520, 470, 95, { color: PAL.dim, w: 6, dash: [14, 10], a: 0.7 });
-          for (let i = 0; i < 6; i++) {
-            const ang = t * 1.6 + (i / 6) * Math.PI * 2;
-            fr.line(520, 470, 520 + Math.cos(ang) * 145, 470 + Math.sin(ang) * 145, { color: PAL.rose, w: 2, dash: [6, 6], a: 0.6 });
-          }
-          fr.text(L.dirLeftSub, 520, 705, { font: fBody, size: 24, color: PAL.rose });
-
-          // Right: Self-Concordant Goal ("I Truly Want") focusing into golden laser
-          fr.rect(1020, 225, 760, 540, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.2, glow: 16, glowColor: PAL.gold });
-          fr.text(L.dirRightTitle, 1400, 280, { font: fHead, size: 28, color: PAL.gold });
-          fr.glow(1280, 470, 120, PAL.gold, 0.35 * fK);
-          fr.circle(1240, 470, 62, { fill: PAL.gold, fa: 0.9, color: PAL.ink, w: 2 });
-          // Laser beam shooting right to target star
-          const beamW = lerp(40, 430, fK);
-          fr.line(1302, 470, 1302 + beamW, 470, { color: PAL.gold, w: 12, glow: 20, glowColor: PAL.gold });
-          fr.spark(1302 + beamW, 470, 20, PAL.ice, fK);
-          fr.text(L.dirRightSub, 1400, 705, { font: fBody, size: 24, color: PAL.sub });
-        });
-      }
-
-      // Beat 7 (29.5 - 35.0): Metaphor 1 — Compass to Ignition Key
-      if (t >= bT(29.5)) {
-        const k = fade(t, bT(29.5), bT(35.0), 0.22, 0.25);
-        const lockK = seg(t, bT(29.6), bT(31.8));
-        const morphK = seg(t, bT(31.9), bT(34.2));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.compHeader, PAL.gold);
-          // North Star above
-          const starY = 265;
-          fr.glow(W / 2, starY, 130, PAL.gold, 0.35);
-          fr.spark(W / 2, starY, 26 + 4 * Math.sin(t * 5), PAL.gold, 1);
-          fr.text(L.compStar, W / 2, starY - 46, { font: fMono, size: 22, color: PAL.gold });
-
-          // Morphing compass -> ignition key
-          drawCompassKey(fr, W / 2 - 40, 520, lockK, morphK, t, 1);
-
-          // Engine keyhole on the right
-          const slotA = ss(morphK, 0.3, 0.9);
-          fr.g({ a: slotA }, () => {
-            fr.rect(1230, 440, 170, 160, { r: 22, fill: PAL.cardHi, color: PAL.ice, w: 2.2, glow: 14, glowColor: PAL.ice });
-            fr.circle(1315, 520, 28, { fill: '#060A14', color: PAL.gold, w: 2 });
-            fr.text(L.compKeyTag, W / 2, 740, { font: fHead, size: 28, color: PAL.emerald });
+        L.steps.forEach((st, idx) => {
+          const sx = 420 + idx * 540;
+          const sk = ss(revK, idx * 0.16, 0.45 + idx * 0.16);
+          fr.g({ at: [sx, 505], a: sk }, () => {
+            fr.rect(-225, -165, 450, 330, { r: 22, fill: PAL.card, fa: 0.95, color: PAL.gold, w: 2.5 });
+            fr.circle(0, -82, 36, { fill: '#221B0D', color: PAL.gold, w: 2.5 });
+            fr.text(st.no, 0, -82, { font: fMono, size: 28, color: PAL.gold });
+            fitText(fr, st.title, 0, 10, { font: fHead, size: 36, color: PAL.ink }, 400);
+            fitText(fr, st.sub, 0, 76, { font: fBody, size: 24, color: PAL.sub }, 400);
           });
         });
-      }
-    });
+      });
+    }
+
+    /* B21: Step 1 — Clear Future Noise, Lock One True Goal */
+    const w21 = span('B21', 'B21', 0.2, 0.25);
+    if (t >= w21.a && t <= w21.b) {
+      const ka = fade(t, w21.a, w21.b, 0.32, 0.32);
+      const clearK = E.out3(seg(t, w21.sa, w21.sb - 0.3));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.s1Header, 1, PAL.gold);
+
+        // Sweeping away floating anxiety cards
+        L.s1Noise.forEach((nz, i) => {
+          const ox = lerp(360 + i * 560, (i - 1) * 900 + W / 2, clearK);
+          const oy = 320 + (i % 2) * 140 - clearK * 110;
+          fr.g({ at: [ox, oy], a: 1 - clearK }, () => {
+            fr.rect(-180, -44, 360, 88, { r: 14, fill: '#201018', color: PAL.rose, w: 2 });
+            fitText(fr, nz, 0, 0, { font: fBody, size: 24, color: PAL.rose }, 320);
+          });
+        });
+
+        // Center: Compass locking onto True Goal card
+        drawCompass(fr, 540, 520, 118, lerp(-1.2, Math.PI / 2, clearK), clearK, 1);
+        fr.line(675, 520, lerp(675, 920, clearK), 520, { w: 5, color: PAL.gold, glow: 14, glowColor: PAL.gold });
+        fr.rect(930, 415, 680, 210, { r: 22, fill: '#1C170D', color: PAL.gold, w: 3, glow: 18 * clearK, glowColor: PAL.gold });
+        fitText(fr, L.s1Goal, 1270, 520, { font: fHead, size: 32, color: PAL.gold }, 620);
+      });
+    }
+
+    /* B22: Step 2 — 10s Micro-Prime Recall & Steady Breath */
+    const w22 = span('B22', 'B22', 0.2, 0.25);
+    if (t >= w22.a && t <= w22.b) {
+      const ka = fade(t, w22.a, w22.b, 0.32, 0.32);
+      const recallK = seg(t, w22.sa, w22.sb - 0.2);
+      const secLeft = Math.max(0, Math.ceil(10 * (1 - recallK)));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.s2Header, 1, PAL.gold);
+
+        // Left: 10s Countdown Ring
+        const rx = 500, ry = 490;
+        fr.circle(rx, ry, 126, { fill: PAL.card, color: PAL.border, w: 6 });
+        fr.arc(rx, ry, 126, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * recallK, {
+          color: PAL.gold, w: 9, glow: 16, glowColor: PAL.gold,
+        });
+        fr.text(`${secLeft}s`, rx, ry, { font: 'latinm', size: 78, color: PAL.gold });
+
+        // Right: Selected Reel + Smooth Breathing Wave
+        drawFilmReel(fr, 1180, 405, 560, 300, L.reels[1].code, L.reels[1].title, L.reels[1].sub, 0.9, t, 1);
+
+        const wavePts = [];
+        for (let i = 0; i <= 50; i++) {
+          const wx = lerp(900, 1460, i / 50);
+          const wy = 635 + Math.sin(i * 0.25 - t * 2.5) * 26;
+          wavePts.push([wx, wy]);
+        }
+        fr.poly(wavePts, { color: PAL.emerald, w: 4, glow: 12, glowColor: PAL.emerald });
+        fitText(fr, L.s2Breath, 1180, 715, { font: fBody, size: 25, color: PAL.emerald }, 580);
+      });
+    }
+
+    /* B23: Metaphor 4B — Step 3: Compass Morphs Into Ignition Key & Fires Engine */
+    const w23 = span('B23', 'B23', 0.2, 0.25);
+    if (t >= w23.a && t <= w23.b) {
+      const ka = fade(t, w23.a, w23.b, 0.32, 0.35);
+      const ignK = E.out3(seg(t, w23.sa, w23.sb - 0.2));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.s3Header, 1, PAL.gold);
+
+        // Ignition Lock Housing (drawn first with clear keyhole slot)
+        const lockCol = ignK > 0.6 ? PAL.emerald : PAL.gold;
+        fr.circle(960, 490, 92, { fill: PAL.cardHi, color: lockCol, w: 4, glow: 22 * ignK, glowColor: lockCol });
+        fr.g({ at: [960, 490], rot: ss(ignK, 0.55, 0.78) * (Math.PI / 2) }, () => {
+          fr.rect(-46, -12, 92, 24, { r: 8, fill: '#060A14', color: lockCol, w: 1.5, a: 0.85 });
+        });
+        if (ignK > 0.6) {
+          const waveR = 92 + (ignK - 0.6) * 450;
+          fr.circle(960, 490, waveR, { color: PAL.gold, w: 3, a: (1 - ignK) * 2.0 });
+        }
+
+        // Compass fading into Key moving right into keyhole
+        if (ignK < 0.45) {
+          drawCompass(fr, 440, 490, 108, 0, 1, 1 - ignK / 0.45);
+        }
+        const keyX = lerp(460, 915, clamp(ignK / 0.55));
+        const keyRot = ss(ignK, 0.55, 0.78) * (Math.PI / 2);
+        drawKey(fr, keyX, 490, 1.35, keyRot, PAL.gold, clamp(ignK * 2.2));
+
+        // Right: Energized Figure Striding Out
+        const strideX = lerp(1320, 1490, ss(ignK, 0.55, 1.0));
+        drawPerson(fr, strideX, 490, 1.65, PAL.gold, 'stride', t, 1, ss(ignK, 0.45, 0.9));
+        fitText(fr, L.s3Quote, W / 2, 725, { font: fHead, size: 28, color: PAL.gold, a: ss(ignK, 0.4, 0.85) }, 1400);
+      });
+    }
   }
 
-  /* ---------- Act III: Brain Film Archive, Generator, Winner Effect, Bandura, Speer (Bars 35 - 68) ---------- */
-  function drawActThreeScience(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 8 (35.0 - 41.0): Metaphor 2 — Micro-Prime Film Archive
-      if (t >= bT(35.0) && t < bT(41.0)) {
-        const k = fade(t, bT(35.0), bT(41.0), 0.25, 0.22);
-        const rK = ss(t, bT(35.3), bT(39.8));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.archHeader, PAL.gold);
-          // Outer mind archive frame
-          fr.rect(170, 215, 1580, 505, { r: 26, fill: PAL.card, fa: 0.72, color: PAL.ice, w: 1.5, a: 0.65 });
-          L.archReels.forEach((reel, i) => {
-            const rx = 445 + i * 515;
-            const pop = ss(rK, i * 0.22, 0.35 + i * 0.22);
-            const active = i === 1 ? ss(rK, 0.55, 0.95) : 0.25 * pop;
-            drawFilmReel(fr, rx, 455 - active * 26, 440, 270, reel.title, reel.sub, active, pop);
-          });
-          fr.text(L.archNote, W / 2, 765, { font: fBody, size: 26, color: PAL.sub, a: ss(rK, 0.4, 0.9) });
+  /* ---------- Act V: Key Punchline + Loop Closure (B24 - B26) ---------- */
+  function drawActFiveClosure(fr, t) {
+    /* B24: Resting Beat — Live Arsenal Punchline */
+    const w24 = span('B24', 'B24', 0.2, 0.25);
+    if (t >= w24.a && t <= w24.b) {
+      const ka = fade(t, w24.a, w24.b, 0.38, 0.35);
+      fr.g({ a: ka }, () => {
+        fr.glow(W / 2, 460, 420, PAL.gold, 0.14);
+        fr.text(L.punchTag, W / 2, 315, { font: fMono, size: 22, track: 4, color: PAL.ice });
+        fitText(fr, L.punchTitle, W / 2, 445, { font: fHead, size: 46, color: PAL.gold, glow: 14, glowColor: PAL.gold, glowA: 0.3 }, 1560);
+        fr.line(W / 2 - 340, 515, W / 2 + 340, 515, { w: 1.5, color: PAL.gold, a: 0.4 });
+        fitText(fr, L.punchSub, W / 2, 580, { font: fBody, size: 28, color: PAL.sub }, 1400);
+      });
+    }
+
+    /* B25: Loop Closure — Back to Opening Threshold Door, Now Fog Clears & Doors Open! */
+    const w25 = span('B25', 'B25', 0.2, 0.25);
+    if (t >= w25.a && t <= w25.b) {
+      const ka = fade(t, w25.a, w25.b, 0.35, 0.35);
+      const openK = E.out3(seg(t, w25.sa, w25.sb - 0.25));
+      fr.g({ a: ka }, () => {
+        drawStageHeader(fr, L.closeHeader, 1, PAL.gold);
+
+        fr.line(220, 665, 1700, 665, { w: 2.5, color: PAL.gold, a: 0.65 });
+        // Underground 100% Generator glowing beneath figure
+        drawGenerator(fr, 620, 745, 62, 1.0, t, 0.95);
+        fr.line(620, 682, 620, 635, { w: 6, color: PAL.gold, glow: 14, glowColor: PAL.gold });
+
+        // Tall Golden Figure striding toward wide-open doorway
+        const fx = lerp(620, 880, openK);
+        drawPerson(fr, fx, 595, 1.55, PAL.gold, 'stride', t, 1, 1.0);
+        drawDoorway(fr, 1180, 440, 340, 450, openK, PAL.gold, 1);
+        fitText(fr, L.closeDoor, 1180, 735, { font: fMono, size: 22, color: PAL.emerald, a: openK }, 540);
+      });
+    }
+
+    /* B26: Final Rule Card with Soft Open Door Backdrop */
+    const w26 = span('B26', 'B26', 0.2, 0.0);
+    if (t >= w26.a) {
+      const ka = fade(t, w26.a, DUR, 0.45, 0.65);
+      const cardK = E.out3(seg(t, w26.sa + 0.25, w26.sa + 2.1));
+      fr.g({ a: ka }, () => {
+        fr.g({ a: 0.24 }, () => {
+          drawDoorway(fr, W / 2, 470, 460, 560, 1, PAL.gold, 1);
         });
-      }
-
-      // Beat 9 (41.0 - 47.5): Metaphor 3 — Underground Prime Generator
-      if (t >= bT(41.0) && t < bT(47.5)) {
-        const k = fade(t, bT(41.0), bT(47.5), 0.22, 0.22);
-        const wireK = E.out3(seg(t, bT(41.4), bT(43.8)));
-        const powerK = E.out3(seg(t, bT(43.8), bT(46.5)));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.genHeader, PAL.gold);
-          // Ground horizon splitting surface & underground
-          fr.line(140, 495, 1780, 495, { color: PAL.border, w: 2.5 });
-          fr.rect(140, 495, 1640, 315, { fill: '#070B16', fa: 0.75 });
-
-          // Surface protagonist & battery
-          drawPerson(fr, 470, 390, 1.05, {
-            color: mix(PAL.ice, PAL.gold, powerK),
-            core: lerp(0.12, 1.0, powerK),
-            coreColor: PAL.gold,
-          });
-          fr.text(L.genTopLabel, 240, 260, { font: fMono, size: 20, color: PAL.mute });
-          drawBattery(fr, 165, 310, 175, 38, lerp(0.12, 1.0, powerK), '');
-
-          // Glowing Memory Anchor Wire plunging underground
-          const wireEndX = lerp(470, 1280, wireK);
-          const wireEndY = lerp(390, 650, wireK);
-          fr.line(470, 390, wireEndX, wireEndY, { color: PAL.gold, w: 6, glow: 18, glowColor: PAL.gold });
-          fr.text(L.genWireLabel, 840, 450, { font: fMono, size: 20, color: PAL.gold, a: wireK });
-
-          // Underground Prime Generator
-          drawGenerator(fr, 1280, 650, 118, powerK, t, 1);
-          fr.text(L.genBotTitle, 790, 630, { font: fHead, size: 28, color: PAL.gold });
-          fr.text(L.genPowerLabel, 790, 675, { font: fMono, size: 24, color: PAL.emerald, a: powerK });
+        const pulse = mix(PAL.gold, PAL.ice, 0.35 + 0.35 * Math.sin((t * Math.PI) / BEAT));
+        K.ruleCard(fr, W / 2, 470, 1480, 290, L.endTitle, L.endSub, {
+          tag: L.endTag,
+          bg: '#091020',
+          border: pulse,
+          titleColor: PAL.gold,
+          titleSize: LANG === 'en' ? 38 : 42,
+          a: cardK,
         });
-      }
-
-      // Beat 10 (47.5 - 54.5): Metaphor 4 — Winner Effect Domino Chain + Coates & Herbert (2008) +74%
-      if (t >= bT(47.5) && t < bT(54.5)) {
-        const k = fade(t, bT(47.5), bT(54.5), 0.22, 0.22);
-        const domK = seg(t, bT(48.0), bT(52.8));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.winHeader, PAL.gold);
-
-          // Rolling golden stone hitting Domino 1 (label placed cleanly above stone)
-          const stoneX = lerp(180, 355, E.in2(seg(domK, 0, 0.14)));
-          fr.circle(stoneX, 585, 28, { fill: PAL.gold, color: PAL.ink, w: 2, glow: 16, glowColor: PAL.gold });
-          fr.text(L.winStone, stoneX, 526, { font: fBody, size: 22, color: PAL.gold });
-
-          drawDominoChain(fr, 445, 620, L.winDoms, domK, 1);
-
-          // Empirical stat badge (+74%) with generous width
-          const stK = ss(t, bT(49.8), bT(52.0));
-          fr.g({ a: stK }, () => {
-            fr.rect(1190, 205, 600, 195, { r: 20, fill: PAL.cardHi, color: PAL.gold, w: 2, glow: 14, glowColor: PAL.gold });
-            fr.text(L.winStat, 1490, 282, { font: 'latinm', size: 84, color: PAL.gold, glow: 18, glowColor: PAL.gold });
-            fr.text(L.winStatSub, 1490, 360, { font: fBody, size: 19, color: PAL.sub });
-          });
-        });
-      }
-
-      // Beat 11 (54.5 - 61.5): Bandura Self-Efficacy (1977) + Formula Demo
-      if (t >= bT(54.5) && t < bT(61.5)) {
-        const k = fade(t, bT(54.5), bT(61.5), 0.22, 0.22);
-        const bK = E.out3(seg(t, bT(55.0), bT(59.2)));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.effHeader, PAL.ice);
-
-          // Left panel: 4 Sources bar chart
-          fr.rect(130, 220, 820, 560, { r: 22, fill: PAL.card, color: PAL.border, w: 1.6 });
-          fr.text(L.effBarsTitle, 540, 275, { font: fHead, size: 25, color: PAL.ink });
-          L.effSources.forEach((src, i) => {
-            const ry = 355 + i * 102;
-            const col = src.best ? PAL.gold : PAL.ice;
-            fr.text(src.name, 175, ry - 26, { font: fBody, size: 22, color: src.best ? PAL.gold : PAL.sub, align: 'l' });
-            fr.rect(175, ry, 720, 32, { r: 8, fill: '#080E1B' });
-            fr.rect(175, ry, 720 * src.val * bK, 32, { r: 8, fill: col, fa: src.best ? 0.95 : 0.55, glow: src.best ? 16 : 0, glowColor: col });
-          });
-
-          // Right panel: Output Formula Model
-          fr.rect(990, 220, 800, 560, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 1.8 });
-          fr.text(L.effCalcTitle, 1390, 275, { font: fHead, size: 26, color: PAL.gold });
-
-          const cK = ss(t, bT(56.5), bT(59.8));
-          // Row A (Doubt)
-          fr.rect(1040, 350, 700, 155, { r: 16, fill: '#170E18', color: PAL.rose, w: 1.5, a: cK });
-          fr.text(L.effCalcA, 1390, 428, { font: fMono, size: 26, color: PAL.rose, a: cK });
-          // Row B (Prime Efficacy)
-          fr.rect(1040, 550, 700, 165, { r: 16, fill: '#0C1F1D', color: PAL.emerald, w: 2, glow: 14, glowColor: PAL.emerald, a: cK });
-          fr.text(L.effCalcB, 1390, 632, { font: fMono, size: 28, color: PAL.emerald, a: cK });
-        });
-      }
-
-      // Beat 12 (61.5 - 68.0): Speer & Delgado (2017) Nature Human Behaviour — Cortisol Shield
-      if (t >= bT(61.5)) {
-        const k = fade(t, bT(61.5), bT(68.0), 0.22, 0.25);
-        const curK = seg(t, bT(61.9), bT(66.2));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.speerHeader, PAL.emerald);
-          fr.text(L.speerSub, W / 2, 212, { font: fBody, size: 24, color: PAL.sub });
-
-          // Chart Box
-          const cx0 = 240, cx1 = 1680, cy0 = 690, cy1 = 285;
-          fr.rect(cx0 - 40, cy1 - 30, cx1 - cx0 + 80, cy0 - cy1 + 110, { r: 22, fill: PAL.card, color: PAL.border, w: 1.5 });
-          fr.line(cx0, cy0, cx1, cy0, { color: PAL.dim, w: 2 });
-          fr.line(cx0, cy0, cx0, cy1, { color: PAL.dim, w: 2 });
-
-          // Neutral memory cortisol spike curve (Red) vs Positive memory shield (Green), peak shifted left
-          const ptsRed = [], ptsGreen = [];
-          const steps = 48;
-          for (let i = 0; i <= steps; i++) {
-            const u = (i / steps) * curK;
-            const px = lerp(cx0, cx1, u);
-            const hump = Math.exp(-Math.pow((u - 0.36) / 0.18, 2));
-            ptsRed.push([px, cy0 - hump * 320 - 30]);
-            ptsGreen.push([px, cy0 - hump * 105 - 30]);
-          }
-          fr.poly(ptsRed, { color: PAL.rose, w: 5, glow: 12, glowColor: PAL.rose });
-          fr.poly(ptsGreen, { color: PAL.emerald, w: 6, glow: 16, glowColor: PAL.emerald });
-
-          const legK = ss(curK, 0.3, 0.75);
-          fr.g({ a: legK }, () => {
-            fr.rect(1030, 305, 610, 66, { r: 14, fill: '#170D17', color: PAL.rose, w: 1.5 });
-            fr.text(L.speerRed, 1335, 338, { font: fBody, size: 22, color: PAL.rose });
-            fr.rect(1030, 495, 610, 66, { r: 14, fill: '#0A1C1A', color: PAL.emerald, w: 1.5 });
-            fr.text(L.speerGreen, 1335, 528, { font: fBody, size: 22, color: PAL.emerald });
-          });
-          fr.text(L.speerBrain, W / 2, 740, { font: fMono, size: 20, color: PAL.ice, a: ss(curK, 0.45, 0.9) });
-        });
-      }
-    });
-  }
-
-  /* ---------- Act IV: 3-Step Reboot Loop & Core Punchline (Bars 68 - 94) ---------- */
-  function drawActFourReboot(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 13 (68.0 - 74.5): Step 1 — Clear 6 noise bubbles, lock 1 true goal
-      if (t >= bT(68.0) && t < bT(74.5)) {
-        const k = fade(t, bT(68.0), bT(74.5), 0.25, 0.22);
-        const clearK = ss(t, bT(69.0), bT(72.5));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.s1Header, PAL.gold);
-
-          const coords = [
-            [330, 320], [1590, 320], [290, 520],
-            [1630, 520], [380, 700], [1540, 700],
-          ];
-          L.s1Noise.forEach((txt, i) => {
-            const [nx, ny] = coords[i];
-            const fadeOut = 1 - ss(clearK, i * 0.08, 0.35 + i * 0.08);
-            if (fadeOut <= 0.02) return;
-            fr.rect(nx - 135, ny - 36, 270, 72, { r: 16, fill: PAL.card, color: PAL.rose, w: 1.5, a: fadeOut });
-            fr.text(txt, nx, ny, { font: fBody, size: 24, color: PAL.rose, a: fadeOut });
-          });
-
-          // Central North Star Target locking in
-          const lockScale = 0.75 + 0.25 * E.outBack(clearK);
-          fr.g({ at: [W / 2, 490], s: lockScale }, () => {
-            fr.glow(0, 0, 260, PAL.gold, 0.35 * clearK);
-            fr.circle(0, 0, 165, { fill: PAL.cardHi, color: PAL.gold, w: 3, glow: 20, glowColor: PAL.gold });
-            fr.circle(0, 0, 118, { color: PAL.ice, w: 1.8, dash: [12, 8] });
-            fr.spark(0, -48, 22, PAL.gold, 1);
-            fr.text(L.s1Target, 0, 18, { font: fHead, size: 32, color: PAL.ink });
-            fr.text(L.s1Status, 0, 72, { font: fMono, size: 20, color: PAL.emerald, a: clearK });
-          });
-        });
-      }
-
-      // Beat 14 (74.5 - 81.5): Step 2 — Pull Micro-Prime Reel & Trigger Physical Anchor
-      if (t >= bT(74.5) && t < bT(81.5)) {
-        const k = fade(t, bT(74.5), bT(81.5), 0.22, 0.22);
-        const cueK = ss(t, bT(75.5), bT(79.8));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.s2Header, PAL.gold);
-          drawFilmReel(fr, W / 2, 345, 920, 220, L.s2ReelTitle, L.s2Status, cueK, 1);
-
-          // 3 somatic cue cards lighting up below
-          L.s2Cues.forEach((cue, i) => {
-            const cx = 420 + i * 540;
-            const lit = ss(cueK, i * 0.24, 0.36 + i * 0.24);
-            fr.rect(cx - 220, 535, 440, 130, {
-              r: 18, fill: PAL.cardHi,
-              color: mix(PAL.border, PAL.emerald, lit), w: 2.2,
-              glow: 14 * lit, glowColor: PAL.emerald,
-            });
-            fr.text(`0${i + 1} · ${cue}`, cx, 600, { font: fHead, size: 26, color: lit > 0.4 ? PAL.emerald : PAL.mute });
-          });
-
-          fr.text(L.s2Status, W / 2, 745, { font: fMono, size: 28, color: PAL.gold, a: ss(cueK, 0.6, 1), glow: 12, glowColor: PAL.gold });
-        });
-      }
-
-      // Beat 15 (81.5 - 88.5): Step 3 — Step across Day 1 line & topple Domino 1
-      if (t >= bT(81.5) && t < bT(88.5)) {
-        const k = fade(t, bT(81.5), bT(88.5), 0.22, 0.22);
-        const stepK = E.out3(seg(t, bT(81.8), bT(86.8)));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.s3Header, PAL.emerald);
-          // Starting threshold line drawn cleanly behind and above figure
-          fr.line(700, 265, 700, 690, { color: PAL.ice, w: 2.5, dash: [12, 8], a: 0.7 });
-          fr.text(L.s3Line, 700, 232, { font: fMono, size: 20, color: PAL.ice });
-
-          // Protagonist stepping boldly across line
-          const px = lerp(450, 910, stepK);
-          drawPerson(fr, px, 505, 1.35, { color: PAL.gold, core: 1.0, coreColor: PAL.gold, lean: 0.22, stride: stepK });
-
-          // First golden dominoes toppling ahead
-          const domHit = seg(stepK, 0.48, 1.0);
-          drawDominoChain(fr, 1180, 610, ['DAY 1', 'DAY 2', 'MOMENTUM'], domHit, 1);
-
-          fr.text(L.s3Badge, W / 2, 755, { font: fHead, size: 28, color: PAL.gold, a: ss(stepK, 0.45, 0.9) });
-        });
-      }
-
-      // Beat 16 (88.5 - 94.0): Core Insight Punchline Card
-      if (t >= bT(88.5)) {
-        const k = fade(t, bT(88.5), bT(94.0), 0.22, 0.25);
-        const cK = E.out3(seg(t, bT(88.8), bT(92.0)));
-        fr.g({ a: k }, () => {
-          fr.rect(240, 280, 620, 320, { r: 20, fill: PAL.card, color: PAL.dim, w: 1.5, a: 1 - 0.55 * cK });
-          fr.text(L.quoteLeft, 550, 440, { font: fHead, size: 28, color: PAL.mute, a: 1 - 0.65 * cK });
-
-          fr.rect(940, 260, 760, 360, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2.5, glow: 22 * cK, glowColor: PAL.gold });
-          fr.text(L.quoteTag, 1320, 330, { font: fMono, size: 18, color: PAL.ice });
-          fr.text(L.quoteRight, 1320, 455, { font: fHead, size: 36, color: PAL.gold, glow: 14, glowColor: PAL.gold });
-        });
-      }
-    });
-  }
-
-  /* ---------- Act V: Unlock Chain, 4-Metaphor Ensemble & Loop Closure (Bars 94 - 112) ---------- */
-  function drawActFiveFinale(fr, t, a) {
-    if (a <= 0.01) return;
-    fr.g({ a }, () => {
-      // Beat 17 (94.0 - 100.0): Shattering the "Not Ready Yet" chain
-      if (t >= bT(94.0) && t < bT(100.0)) {
-        const k = fade(t, bT(94.0), bT(100.0), 0.25, 0.22);
-        const brkK = seg(t, bT(94.3), bT(98.2));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.unlockHeader, PAL.gold);
-          // Heavy gray chain bar snapping apart
-          const gap = brkK * 240;
-          fr.rect(340 - gap, 445, 580, 68, { r: 16, fill: '#1E293B', color: PAL.dim, w: 2, a: 1 - brkK * 0.4 });
-          fr.rect(1000 + gap, 445, 580, 68, { r: 16, fill: '#1E293B', color: PAL.dim, w: 2, a: 1 - brkK * 0.4 });
-          if (brkK < 0.35) {
-            fr.text(L.unlockChain, W / 2, 479, { font: fMono, size: 28, color: PAL.rose, a: 1 - brkK / 0.35 });
-          }
-          // Golden sparks rising at break center
-          for (let i = 0; i < 24; i++) {
-            const ang = hash(i * 13) * Math.PI * 2;
-            const dist = brkK * (90 + hash(i * 7) * 320);
-            fr.spark(W / 2 + Math.cos(ang) * dist, 479 + Math.sin(ang) * dist - brkK * 90, 9, PAL.gold, (1 - brkK * 0.4) * ss(brkK, 0.05, 0.25));
-          }
-          drawCompassKey(fr, W / 2, 479, 1, 1, t, 0.85 + 0.15 * brkK);
-        });
-      }
-
-      // Beat 18 (100.0 - 105.5): 4-Metaphor Integrated Circuit Panorama
-      if (t >= bT(100.0) && t < bT(105.5)) {
-        const k = fade(t, bT(100.0), bT(105.5), 0.22, 0.22);
-        const fK = ss(t, bT(100.1), bT(103.0));
-        fr.g({ a: k }, () => {
-          drawStageHeader(fr, L.ensembleHeader, PAL.gold);
-          const xs = [310, 740, 1180, 1610];
-          fr.line(xs[0], 470, lerp(xs[0], xs[3], fK), 470, { color: PAL.gold, w: 5, glow: 16, glowColor: PAL.gold });
-          xs.forEach((nx, i) => {
-            const nk = ss(fK, i * 0.12, 0.25 + i * 0.12);
-            fr.rect(nx - 170, 315, 340, 310, { r: 22, fill: PAL.cardHi, color: PAL.gold, w: 2, glow: 14 * nk, glowColor: PAL.gold, a: nk });
-            fr.text(L.ensembleNodes[i], nx, 575, { font: fHead, size: 24, color: PAL.gold, a: nk });
-          });
-          drawCompassKey(fr, xs[0] - 25, 425, 1, 1, t, 0.9);
-          drawFilmReel(fr, xs[1], 425, 250, 150, 'PRIME', 'ANCHOR', 1, ss(fK, 0.12, 0.35));
-          drawGenerator(fr, xs[2], 425, 68, 1, t, ss(fK, 0.25, 0.5));
-          drawDominoChain(fr, xs[3] - 75, 485, ['', ''], ss(fK, 0.45, 0.95), ss(fK, 0.35, 0.65));
-        });
-      }
-
-      // Beat 19 (105.5 - 112.0): Loop Closure (100% Prime Figure Crossing Canyon) + Final Rule Card
-      if (t >= bT(105.5)) {
-        const ka = fade(t, bT(105.5), DUR, 0.25, 0.65);
-        const cardK = E.out3(seg(t, bT(106.0), bT(108.4)));
-        fr.g({ a: ka }, () => {
-          // Background loop closure: same canyon from Beat 1, now bridged with golden light & 100% charged figure
-          fr.g({ a: 0.28 }, () => {
-            fr.line(220, 690, 1700, 690, { color: PAL.gold, w: 4, glow: 16, glowColor: PAL.gold });
-            drawGenerator(fr, 340, 740, 72, 1, t, 0.9);
-            drawPerson(fr, 960, 560, 1.35, { color: PAL.gold, core: 1.0, coreColor: PAL.gold, stride: 0.7 });
-          });
-
-          const pulse = mix(PAL.gold, PAL.ice, 0.35 + 0.35 * Math.sin((t * Math.PI) / BEAT));
-          K.ruleCard(fr, W / 2, 470, 1480, 275, L.endTitle, L.endSub, {
-            tag: L.endTag,
-            bg: '#091020',
-            border: pulse,
-            titleColor: PAL.gold,
-            titleSize: LANG === 'en' ? 36 : 42,
-            a: cardK,
-          });
-        });
-      }
-    });
+      });
+    }
   }
 
   /* ---------- Main Film Registration ---------- */
@@ -1088,7 +1232,7 @@
       bpm: BPM,
       bars: T.bars,
       exportZh: '别再向外寻找安全感了_唤醒你身体里的全盛姿态',
-      exportEn: 'Stop Doubting Yourself - Unlock Your Prime State',
+      exportEn: 'Stop Doubting Yourself - How to Unlock Your Prime State From Past Wins',
     },
     draw(fr, t) {
       VStyles.apply(fr, PROFILE, t);
@@ -1097,73 +1241,36 @@
       K.watermark(fr, null, 0.85, { lang: LANG });
       K.chapterMark(fr, t, L.marks, DUR);
 
-      /* Act I-A: Hook (Bars 0 - 7.0) */
-      if (t < bT(7.0)) {
-        drawActOneHook(fr, t, fade(t, 0, bT(7.0), 0.3, 0.25));
-      }
+      if (t <= bt('B04').b + 0.4) drawActOneHook(fr, t);
+      if (t >= bt('B05').a - 0.4 && t <= bt('B10').b + 0.4) drawActTwoDirection(fr, t);
+      if (t >= bt('B11').a - 0.4 && t <= bt('B19').b + 0.4) drawActThreeScience(fr, t);
+      if (t >= bt('B20').a - 0.4 && t <= bt('B23').b + 0.4) drawActFourSteps(fr, t);
+      if (t >= bt('B24').a - 0.4) drawActFiveClosure(fr, t);
 
-      /* Act I-B: Night Particle Title Card (Bars 7.0 - 12.0) */
-      if (t >= bT(7.0) && t < bT(12.0)) {
-        const lt = t - bT(7.0);
-        if (lt >= -0.05 && lt < 0.45) fr.flash(0.24 * (1 - Math.abs(lt) / 0.45), PAL.gold);
-        K.titleNight(fr, Math.max(0, lt), {
-          badge: L.titleBadge,
-          zh: L.titleMain,
-          size: L.titleSize,
-          track: L.titleTrack,
-          sub: L.titleSub,
-          en: L.titleCite,
-          cy: 430,
-          lineY: 565,
-          a: fade(t, bT(7.0), bT(12.0), 0.25, 0.25),
-        });
-      }
-
-      /* Act II: Outward vs. Inward & Direction Calibration (Bars 12 - 35) */
-      if (t >= bT(12.0) && t < bT(35.0)) {
-        drawActTwoDirection(fr, t, fade(t, bT(12.0), bT(35.0), 0.25, 0.25));
-      }
-
-      /* Act III: Neuroscience & Psychology Behind Prime State (Bars 35 - 68) */
-      if (t >= bT(35.0) && t < bT(68.0)) {
-        drawActThreeScience(fr, t, fade(t, bT(35.0), bT(68.0), 0.25, 0.25));
-      }
-
-      /* Act IV: 3-Step Reboot Loop & Core Insight (Bars 68 - 94) */
-      if (t >= bT(68.0) && t < bT(94.0)) {
-        drawActFourReboot(fr, t, fade(t, bT(68.0), bT(94.0), 0.25, 0.25));
-      }
-
-      /* Act V: Unlock Chain, Ensemble & Loop Closure (Bars 94 - 112) */
-      if (t >= bT(94.0)) {
-        drawActFiveFinale(fr, t, fade(t, bT(94.0), DUR, 0.25, 0.7));
-      }
-
-      /* Beat-aligned Event SFX */
-      fr.sfx(bT(0.3), 'chord', { root: 0, gain: 0.65 });
-      fr.sfx(bT(3.9), 'tock', { pitch: 0, gain: 0.6 });
-      fr.sfx(bT(4.6), 'shimmer', { gain: 0.7 });
-      fr.sfx(bT(7.0), 'bloom', { root: 2, gain: 0.8 });
-      fr.sfx(bT(12.2), 'soft', { gain: 0.6 });
-      fr.sfx(bT(18.0), 'tick', { pitch: 1, gain: 0.6 });
-      fr.sfx(bT(22.2), 'thud', { gain: 0.65 });
-      fr.sfx(bT(29.8), 'shimmer', { gain: 0.75 });
-      fr.sfx(bT(35.1), 'bloom', { root: 1, gain: 0.75 });
-      fr.sfx(bT(41.2), 'rise', { gain: 0.7 });
-      fr.sfx(bT(44.2), 'shimmer', { gain: 0.8 });
-      fr.sfx(bT(47.8), 'tick', { pitch: 2, gain: 0.65 });
-      fr.sfx(bT(50.5), 'bloom', { root: 2, gain: 0.75 });
-      fr.sfx(bT(54.8), 'tick', { pitch: 0, gain: 0.6 });
-      fr.sfx(bT(61.8), 'soft', { gain: 0.65 });
-      fr.sfx(bT(68.2), 'tock', { pitch: 1, gain: 0.6 });
-      fr.sfx(bT(75.0), 'shimmer', { gain: 0.75 });
-      fr.sfx(bT(82.0), 'rise', { gain: 0.7 });
-      fr.sfx(bT(85.2), 'thud', { gain: 0.7 });
-      fr.sfx(bT(88.6), 'bloom', { root: 2, gain: 0.8 });
-      fr.sfx(bT(94.6), 'tock', { pitch: 1, gain: 0.65 });
-      fr.sfx(bT(96.5), 'shimmer', { gain: 0.8 });
-      fr.sfx(bT(100.2), 'bloom', { root: 2, gain: 0.8 });
-      fr.sfx(bT(105.6), 'bloom', { root: 2, gain: 0.85 });
+      /* Timeline-locked Event SFX (automatically matches both ZH & EN durations) */
+      fr.sfx(0.4, 'chord', { root: 0, gain: 0.65 });
+      fr.sfx(bt('B02').a + 0.5, 'tock', { pitch: 0, gain: 0.55 });
+      fr.sfx(bt('B03').a, 'bloom', { root: 2, gain: 0.82 });
+      fr.sfx(bt('B04').a + 0.8, 'tick', { pitch: 1, gain: 0.6 });
+      fr.sfx(bt('B06').a + 0.8, 'thud', { gain: 0.72 });
+      fr.sfx(bt('B07').a + 0.5, 'bloom', { root: 1, gain: 0.65 });
+      fr.sfx(bt('B09').a + 0.6, 'shimmer', { gain: 0.78 });
+      fr.sfx(bt('B10').a, 'rise', { gain: 0.65 });
+      fr.sfx(bt('B12').a, 'bloom', { root: 1, gain: 0.75 });
+      fr.sfx(bt('B13').a + 0.4, 'shimmer', { gain: 0.7 });
+      fr.sfx(bt('B14').a + 0.4, 'tick', { pitch: 0, gain: 0.6 });
+      fr.sfx(bt('B14').a + 1.5, 'rise', { gain: 0.72 });
+      fr.sfx(bt('B15').a, 'bloom', { root: 2, gain: 0.75 });
+      fr.sfx(bt('B16').a + 0.3, 'shimmer', { gain: 0.72 });
+      fr.sfx(bt('B17').a, 'tick', { pitch: 1, gain: 0.58 });
+      fr.sfx(bt('B18').a + 0.5, 'shimmer', { gain: 0.8 });
+      fr.sfx(bt('B19').a + 0.4, 'bloom', { root: 2, gain: 0.85 });
+      fr.sfx(bt('B21').a + 0.3, 'tick', { pitch: 1, gain: 0.6 });
+      fr.sfx(bt('B22').a + 0.3, 'shimmer', { gain: 0.72 });
+      fr.sfx(bt('B23').a + 0.8, 'bloom', { root: 2, gain: 0.85 });
+      fr.sfx(bt('B24').a, 'soft', { gain: 0.68 });
+      fr.sfx(bt('B25').a + 0.4, 'shimmer', { gain: 0.82 });
+      fr.sfx(bt('B26').a, 'bloom', { root: 2, gain: 0.88 });
 
       /* Bilingual Dual-Line Subtitles */
       K.subs(fr, t, SUBS, 'night', { lang: LANG });

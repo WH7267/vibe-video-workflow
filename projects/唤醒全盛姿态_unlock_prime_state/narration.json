@@ -1,0 +1,140 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+8%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+5%",
+  "lead": 0.4,
+  "gap": 0.28,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "面对大事，总觉得还没准备好？",
+      "en": "Facing a big leap, do you feel unready?"
+    },
+    {
+      "id": "B02",
+      "text": "总盯着未知的困难打转，你却忘了，曾经那个咬牙死磕到底的自己。",
+      "en": "Fixating on unknown hurdles, you forget the version of you that once pushed through."
+    },
+    {
+      "id": "B03",
+      "text": "别再向外寻找安全感了！唤醒身体里的全盛姿态，去拿下真正想做的事。",
+      "en": "Stop doubting yourself: how to unlock your prime state from past wins."
+    },
+    {
+      "id": "B04",
+      "text": "你怕的从来不是能力不足，今天教你用心理学开关，几秒重连最强状态。",
+      "en": "You do not lack ability—psychology shows how to reactivate your peak self in seconds."
+    },
+    {
+      "id": "B05",
+      "text": "现代人最大的消耗，就是一边向外找认可，一边提前向未知的未来借焦虑。",
+      "en": "Our biggest drain is chasing outside approval while borrowing anxiety from an unseen future."
+    },
+    {
+      "id": "B06",
+      "text": "大脑越盯着未发生的高墙，压力激素皮质醇就越高，把人死死冻在原地。",
+      "en": "The more you stare at future walls, the higher cortisol spikes—freezing you in place."
+    },
+    {
+      "id": "B07",
+      "text": "真正的成长从不是痛苦地扮演别人，而是停下盲目折腾，向内挖出原有储备。",
+      "en": "Real growth is not forcing yourself to be someone else; it is tapping the power already inside."
+    },
+    {
+      "id": "B08",
+      "text": "但在点火之前必须先看清方向：没有真正渴望的目标，盲目努力只会越跑越累。",
+      "en": "Yet before igniting that power, check your aim—aimless effort only breeds exhaustion."
+    },
+    {
+      "id": "B09",
+      "text": "唯有先锁定一件你真正想拿下的事，大脑分散的能量才会瞬间收束成激光。",
+      "en": "Once you lock onto a goal that truly matters, scattered attention sharpens into a laser."
+    },
+    {
+      "id": "B10",
+      "text": "方向定好了，能量从哪来？答案就埋在你脚下——那台沉睡的全盛发电机。",
+      "en": "With direction locked, where does the drive come from? Right beneath you—your dormant generator."
+    },
+    {
+      "id": "B11",
+      "text": "你巅峰时的果断与专注，不是封在过去的纪念品，而是可随时调用的神经资源。",
+      "en": "Your past grit is not a trophy locked in history—it is live neural fuel ready on demand."
+    },
+    {
+      "id": "B12",
+      "text": "神经科学称之为胜利者效应：剑桥与威斯康星大学研究揭开了它的生理密码。",
+      "en": "Neuroscience calls it the Winner Effect—studies from Cambridge and Wisconsin reveal its biology."
+    },
+    {
+      "id": "B13",
+      "text": "一次胜利会推高多巴胺与睾酮，并重塑动机脑区受体，让你在下一关更敢出手。",
+      "en": "A win boosts dopamine and testosterone while priming motivation circuits for the next challenge."
+    },
+    {
+      "id": "B14",
+      "text": "就像一颗微小胜利的金石推倒骨牌，触发成功、自信、更大突破的连锁波纹。",
+      "en": "Like a tiny golden stone toppling giant dominoes: success fuels confidence, sparking bigger wins."
+    },
+    {
+      "id": "B15",
+      "text": "心理学家班杜拉在一九七七年指出，我能做到的自我效能感，远比天赋更关键。",
+      "en": "In 1977, psychologist Albert Bandura proved believing I can do this outweighs raw talent."
+    },
+    {
+      "id": "B16",
+      "text": "在他总结的四大信心来源里，排第一的不是别人夸奖，而是你亲身赢过的铁证。",
+      "en": "Of his four confidence sources, nothing beats Mastery Experiences—proof from battles you won."
+    },
+    {
+      "id": "B17",
+      "text": "不管是考前三十天死磕，还是练腿力竭时顶起最后一组，都在你的微全盛胶片库里。",
+      "en": "Whether grinding through final exams or pushing that last gym rep, those micro-wins live in your archive."
+    },
+    {
+      "id": "B18",
+      "text": "主动抽出一卷高光胶片回放，把功劳归因于自己的韧性，就是最强的积极心锚。",
+      "en": "Cueing one vivid reel—and crediting your own grit—fires a behavioral anchor in seconds."
+    },
+    {
+      "id": "B19",
+      "text": "一根记忆导线瞬间接通地下发电机，大脑立刻从恐惧退缩切换为全速迎战状态。",
+      "en": "One memory cable plugs into the generator, flipping your brain from threat mode into prime drive."
+    },
+    {
+      "id": "B20",
+      "text": "你从不缺重头再来的本事，只需要三步开关，低成本重启那个咬住不松口的自己。",
+      "en": "You never lacked strength—you just need a three-step switch to reboot your fiercest self."
+    },
+    {
+      "id": "B21",
+      "text": "第一步，定航向：推开对未来结果的空想，只锁定眼前一件你真正想拿下的事。",
+      "en": "Step one, Lock Aim: clear future noise and commit to one goal you genuinely want."
+    },
+    {
+      "id": "B22",
+      "text": "第二步，调胶片：闭眼十秒复现一次最拼命的胜利瞬间，重温当时的呼吸与笃定。",
+      "en": "Step two, Cue the Win: replay ten seconds of peak grit, feeling the breath and certainty again."
+    },
+    {
+      "id": "B23",
+      "text": "第三步，带电迈步：把罗盘插进点火锁孔，带着我早就征服过困境的底气出发。",
+      "en": "Step three, Ignite and Move: turn the key and take step one knowing you have beaten hard odds before."
+    },
+    {
+      "id": "B24",
+      "text": "请记住：全盛姿态不是过去式的纪念品，而是你随时可以提取的随身武器库。",
+      "en": "Remember: your prime state is not a past souvenir—it is a live arsenal ready whenever you call."
+    },
+    {
+      "id": "B25",
+      "text": "别再向外界乞讨安全感了。当你找准热爱并接通内在电源，整片迷雾都会为你让路。",
+      "en": "Stop begging the world for certainty. Find what matters, plug inward, and watch the fog clear."
+    },
+    {
+      "id": "B26",
+      "text": "找到真正想做的事，唤醒身体里的全盛姿态——现在，直接去拿下它。",
+      "en": "Lock onto what you truly want, wake your prime self—and go claim it now."
+    }
+  ]
+}
