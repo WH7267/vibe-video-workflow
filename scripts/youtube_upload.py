@@ -179,8 +179,9 @@ def save_state(state_path: Path, state: dict):
 def main():
     parser = argparse.ArgumentParser(description="Scheduled YouTube Data API v3 Batch Uploader")
     parser.add_argument("--lang", required=True, choices=["zh", "en"], help="Channel language edition")
-    parser.add_argument("--start-at", required=True, help="First video publish time ISO-8601 (e.g. 2026-12-14T20:00:00+08:00)")
-    parser.add_argument("--interval-hours", type=float, default=24.0, help="Hours between scheduled videos (default 24)")
+    parser.add_argument("--start-at", required=True, help="Start date/time with timezone ISO-8601 (e.g. 2026-12-14T10:00:00+08:00)")
+    parser.add_argument("--interval-hours", type=float, default=24.0, help="Hours between scheduled videos when --slots is omitted")
+    parser.add_argument("--slots", default="", help="Comma-separated daily HH:MM slots (e.g. '10:00,17:00'); overrides --interval-hours")
     parser.add_argument("--category-id", default="27", help="YouTube categoryId (27 = Education)")
     parser.add_argument("--client-secrets", default=str(SECRETS_DIR / "youtube_client_secret.json"))
     parser.add_argument("--token-file", help="Override OAuth token path (default secrets/token_<lang>.json)")
@@ -204,12 +205,23 @@ def main():
     if not projects:
         raise RuntimeError(f"No series projects found under {PROJECTS_DIR}")
 
+    slots = []
+    if args.slots.strip():
+        for tok in args.slots.split(","):
+            hh_str, mm_str = tok.strip().split(":")
+            slots.append((int(hh_str), int(mm_str)))
+
     pub_name = "publish_en.md" if args.lang == "en" else "publish.md"
     queue = []
     for idx, proj in enumerate(projects):
         pub_path = proj / pub_name
         mp4_path = resolve_video_path(proj, args.lang)
-        publish_dt = start_dt + timedelta(hours=args.interval_hours * idx)
+        if slots:
+            day_offset = idx // len(slots)
+            hh, mm = slots[idx % len(slots)]
+            publish_dt = start_dt.replace(hour=hh, minute=mm, second=0, microsecond=0) + timedelta(days=day_offset)
+        else:
+            publish_dt = start_dt + timedelta(hours=args.interval_hours * idx)
         queue.append((idx + 1, proj, pub_path, mp4_path, publish_dt))
 
     missing = [(i, p.name) for i, p, pub, mp4, _ in queue if not pub.exists() or mp4 is None]
