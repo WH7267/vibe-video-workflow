@@ -3,6 +3,8 @@
 **/review/
 **/audio/score.wav
 **/audio/events.json
+**/audio/voice*.wav
+**/audio/tts_parts_*/
 **/*.raw.wav
 
 # BGM preview clips

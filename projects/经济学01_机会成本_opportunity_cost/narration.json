@@ -1,0 +1,105 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "你以为免费的东西，其实最贵。",
+      "en": "What looks free often costs the most."
+    },
+    {
+      "id": "B02",
+      "text": "为了省五块钱优惠券凑单半小时，你以为赚了，其实刚亏掉一笔隐形巨款。",
+      "en": "Spending 30 minutes to save $5 feels smart—until you count the hidden cost."
+    },
+    {
+      "id": "B03",
+      "text": "世界从没有免费的午餐，经济学把这笔隐形账叫做机会成本。",
+      "en": "Nothing is truly free; economists call this hidden price Opportunity Cost."
+    },
+    {
+      "id": "B04",
+      "text": "周末顶着太阳排队两小时，领了一杯零元奶茶。",
+      "en": "Imagine queuing two hours under the sun for a zero-dollar milk tea."
+    },
+    {
+      "id": "B05",
+      "text": "表面上看你一分钱没花，账单上清清楚楚写着零元。",
+      "en": "On paper, you spent nothing—the receipt says zero."
+    },
+    {
+      "id": "B06",
+      "text": "可如果这两小时拿去接一单副业，或补足精力准备明天的工作，它原本值两百块。",
+      "en": "Yet those two hours could have earned extra income or restored your energy."
+    },
+    {
+      "id": "B07",
+      "text": "天平两边一放就全明白了：你省下一杯十五块的奶茶，却亲手划掉了两百块的可能。",
+      "en": "Put them on a scale: you saved one cheap drink by erasing a much bigger option."
+    },
+    {
+      "id": "B08",
+      "text": "在经济学里，真正决定代价的，从来不是你掏出了多少钱。",
+      "en": "In economics, true cost is never just the cash leaving your pocket."
+    },
+    {
+      "id": "B09",
+      "text": "而是为了做出这个选择，你必须放弃掉的那个最高价值选项。",
+      "en": "It is the single highest-value alternative you had to give up."
+    },
+    {
+      "id": "B10",
+      "text": "哪怕放在整个国家层面，这条铁律也冷酷到一分不差。",
+      "en": "Even at the scale of an entire nation, this rule never bends."
+    },
+    {
+      "id": "B11",
+      "text": "经济学有个经典模型叫大炮与黄油。",
+      "en": "Economists illustrate this with the classic Guns versus Butter model."
+    },
+    {
+      "id": "B12",
+      "text": "一个国家的工人、工厂和财政预算总数就那么多：政府一旦把大批钢铁和食品厂工人调去赶制大炮，",
+      "en": "A nation has fixed workers, factories, and budgets—pull steel and workers into making cannons,"
+    },
+    {
+      "id": "B13",
+      "text": "做面包的工厂就会减产断供、物价跟着暴涨，最后变成老百姓餐桌上实实在在减少的面包与黄油。",
+      "en": "and bakeries slow down, prices surge, and bread and butter visibly shrink on family tables."
+    },
+    {
+      "id": "B14",
+      "text": "著名经济学家弗里德曼曾说过一句名言：天下根本没有免费的午餐。",
+      "en": "As Milton Friedman famously put it: there is no such thing as a free lunch."
+    },
+    {
+      "id": "B15",
+      "text": "所谓免费，只是没让你用现金结账，而是悄悄从你的时间账户里直接扣款。",
+      "en": "Free just means skipping the cash register—while charging your life clock directly."
+    },
+    {
+      "id": "B16",
+      "text": "回到日常消费：花三小时全网比价省二十块，或为了凑满减买一堆不需要的东西。",
+      "en": "Think about daily life: hunting three hours to save a few dollars, or buying clutter for a discount."
+    },
+    {
+      "id": "B17",
+      "text": "省小钱的人永远只盯着商品标价，聪明人盯着的，是被放弃的另一扇门。",
+      "en": "Penny-pinchers stare at price tags; clear thinkers watch the doors they close."
+    },
+    {
+      "id": "B18",
+      "text": "下次做任何决定前，别再只问它要花多少钱。",
+      "en": "Before your next decision, stop asking only how much it costs."
+    },
+    {
+      "id": "B19",
+      "text": "换个问题问自己：为了拿到它，我到底放弃了什么。",
+      "en": "Ask instead: what else am I giving up to get it?"
+    }
+  ]
+}

@@ -26,10 +26,15 @@ OFL_FONTS = {
     "JetBrainsMono.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
     "CourierPrime-Regular.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/courierprime/CourierPrime-Regular.ttf",
 }
+PIXEL_FONT_ZIP = "https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.11.10/fusion-pixel-font-12px-proportional-ttf.woff2-v2026.11.10.zip"
+PIXEL_FONT_ENTRY = "fusion-pixel-12px-proportional-zh_hans.ttf.woff2"
+PIXEL_FONT_DEST = "FusionPixel12-zh_hans.woff2"
 
 
 def _bake_fonts():
+    import io
     import urllib.request
+    import zipfile
 
     OPT_FONTS.mkdir(parents=True, exist_ok=True)
     for name, url in OFL_FONTS.items():
@@ -40,6 +45,14 @@ def _bake_fonts():
                     dest.write_bytes(resp.read())
             except Exception as exc:
                 print(f"[font-bake] warning: failed {name}: {exc}")
+    pix_dest = OPT_FONTS / PIXEL_FONT_DEST
+    if not pix_dest.exists() or pix_dest.stat().st_size < 1000:
+        try:
+            with urllib.request.urlopen(PIXEL_FONT_ZIP, timeout=120) as resp:
+                with zipfile.ZipFile(io.BytesIO(resp.read())) as zf:
+                    pix_dest.write_bytes(zf.read(PIXEL_FONT_ENTRY))
+        except Exception as exc:
+            print(f"[font-bake] warning: failed {PIXEL_FONT_DEST}: {exc}")
 
 
 image = (
@@ -120,7 +133,10 @@ def prepare_and_plan(project: str, lang_mode: str) -> dict:
         langs = [lang_mode]
 
     if (proj / "narration.json").exists():
-        _run_checked(["python", str(REMOTE_ROOT / "engine/tts.py"), str(proj)])
+        tts_cmd = ["python", str(REMOTE_ROOT / "engine/tts.py"), str(proj)]
+        if lang_mode in ("zh", "en"):
+            tts_cmd += ["--lang", lang_mode]
+        _run_checked(tts_cmd)
 
     det_cmd = ["python", render_script, str(proj), "--det"]
     if langs[0]:

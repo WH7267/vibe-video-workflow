@@ -1,0 +1,95 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "买张烂电影票硬着头皮看完，其实你亏了两次！",
+      "en": "Forcing yourself to finish a bad movie makes you lose twice!"
+    },
+    {
+      "id": "B02",
+      "text": "刚开场二十分钟就知道是烂片，可你偏想“都花五十块了，总得看回本”。",
+      "en": "Twenty minutes in you hate it—yet you stay just to get your ticket's worth."
+    },
+    {
+      "id": "B03",
+      "text": "越不肯放手就越赔更多，经济学把这种执念叫做沉没成本。",
+      "en": "Refusing to walk away multiplies the loss: economists call this Sunk Cost."
+    },
+    {
+      "id": "B04",
+      "text": "仔细算一笔账：不管你今天留下来还是走掉，那五十块门票都已经收不回来了。",
+      "en": "Do the math: whether you stay or leave, that ticket money is gone forever."
+    },
+    {
+      "id": "B05",
+      "text": "立刻离场，你只亏掉五十块钱；硬坐下去，你连剩下两小时生命和好心情一起赔光。",
+      "en": "Leave now, and you lose only the ticket; stay, and you burn two more hours too."
+    },
+    {
+      "id": "B06",
+      "text": "现实里让人死死扛着不肯退出的，从来不止一张电影票。",
+      "en": "In real life, far bigger traps than movie tickets keep us chained to the past."
+    },
+    {
+      "id": "B07",
+      "text": "挤脚却舍不得扔的新鞋，明知不合适却拖着不分的关系，跌破底线还死拿的股票。",
+      "en": "Pinching shoes you won't toss, fading relationships, or crashing stocks you refuse to sell."
+    },
+    {
+      "id": "B08",
+      "text": "上世纪六十年代，英国和法国就联手犯过一次震惊世界的沉没成本大错。",
+      "en": "In the 1960s, Britain and France fell into one of history's costliest sunk cost traps."
+    },
+    {
+      "id": "B09",
+      "text": "他们合力研发超音速协和式客机，飞到一半才发现油耗太高、商业上注定巨亏。",
+      "en": "Building the supersonic Concorde jet, they realized halfway it would never turn a profit."
+    },
+    {
+      "id": "B10",
+      "text": "可双方政府都觉得，已经砸进去几十亿研发费，现在停工太丢面子、太可惜了。",
+      "en": "Yet neither government dared quit after pouring billions in—fearing wasted past spend."
+    },
+    {
+      "id": "B11",
+      "text": "于是两家硬着头皮继续追加天价资金，直到项目彻底亏穿、被迫全线停飞。",
+      "en": "So they kept feeding billions into a losing plane until it ended in total shutdown."
+    },
+    {
+      "id": "B12",
+      "text": "经济学专门把这个经典教训命名为协和谬误。",
+      "en": "Economists famously named this exact trap the Concorde Fallacy."
+    },
+    {
+      "id": "B13",
+      "text": "记住一句话：过去花出去的钱叫历史，现在付出的时间和心力才叫未来。",
+      "en": "Remember: money spent yesterday is history; time spent today is your future."
+    },
+    {
+      "id": "B14",
+      "text": "往无底洞里继续扔十枚金币，永远救不回第一枚已经掉下去的金币。",
+      "en": "Throwing ten new coins down a well will never rescue the first coin you dropped."
+    },
+    {
+      "id": "B15",
+      "text": "止损从来不是认输，而是阻止昨天的错误继续抢劫今天。",
+      "en": "Cutting losses isn't defeat—it's stopping yesterday's mistake from robbing today."
+    },
+    {
+      "id": "B16",
+      "text": "下一次犹豫要不要放弃时，把过去的付出在心里按一次清零。",
+      "en": "Next time you hesitate to walk away, mentally reset past costs to zero."
+    },
+    {
+      "id": "B17",
+      "text": "只问自己一个问题：如果今天重新开始，没有历史包袱，我还会选它吗？",
+      "en": "Ask just one question: starting fresh today with zero history, would I still choose this?"
+    }
+  ]
+}

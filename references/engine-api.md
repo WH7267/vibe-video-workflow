@@ -24,8 +24,12 @@
 - `VKit.hudYear(fr, t, CHAPTERS, end)`（带滚动里程表、文献出处与朱红印章）
 - `VKit.titleGilt(fr, lt, { la, zh, tag, tagDy, size, track, a })`（默认黑金质感片名卡） / `VKit.titleNight(...)`
 - **黑金精雕无框主组件（禁止 PPT 方框）**：
-  - `VKit.giltCoin(fr, cx, cy, r, o)`（金属高光浮雕金币，支持 `splitRatio` 饼切）
-  - `VKit.nakedMetric(fr, cx, cy, valueText, label, { badge, barPct, barColor, barNote })`（无边框大数字+细进度条）
+  - `VKit.giltCoin(fr, cx, cy, r, o)`（金属高光浮雕金币；外环刻度不挡字，支持 `splitRatio` 饼切）
+  - `VKit.nakedMetric(fr, cx, cy, valueText, label, { badge, size, labelSize, barPct, barColor, barNote })`（无边框大数字+细进度条，内置按字号自适应竖向安全间距，防止小字、徽章与大数字交叉重叠）
+  - `VKit.radarChart(fr, cx, cy, R, axes, o)`（N 边形多轴雷达图，支持冲突红 `✕` 标记，适合“无法全都要”等取舍场景）
+  - `VKit.cakeSlice(fr, cx, cy, r, ratio, knifeK, o)`（3D 分层奶油切分蛋糕，左楔形占比严格对应 `ratio`，杜绝被误认为圆球/硬币）
+  - `VKit.milkTeaCup(fr, cx, cy, s, o)` / `VKit.hourglass(fr, cx, cy, s, sandProg, o)`（带盖吸管珍珠奶茶杯与黄铜漏沙沙漏）
+  - `VKit.alligatorBite(fr, cx, cy, s, biteK, handK, o)`（带鳞甲竖瞳尖牙、水波纹、被咬皮靴与伸手救援动画的立体鳄鱼）
   - `VKit.stampSeal(fr, cx, cy, chs, progress, o)`（朱红盖章回弹动画）
   - `VKit.luminaBranch(fr, pts, k, o)`（带追踪光头的发光细线分叉/生命线）
   - `VKit.citation(fr, originalTitle, zhTitle, byline, a)`（右上角斜体原著+金字译名出处）

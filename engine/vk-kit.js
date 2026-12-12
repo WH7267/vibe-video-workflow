@@ -188,7 +188,8 @@
     x += fr.text(m.no, x, 88, { font: 'mono', size: 15, track: 3, color: subCol, align: 'l', a: k }) + 18;
     x += fr.text(m.zh, x, 87, { font: 'serifr', size: 22, track: 3, color: titleCol, align: 'l', a: k }) + 16;
     fr.text(m.en, x, 88, { font: 'mono', size: 13, track: 4, color: subCol, align: 'l', a: k });
-    fr.line(100, 110, 100 + 260 * ss(t, m.t, m.t + 0.9), 110, { w: 1, color: lineCol, a: 0.28 * k, cap: 'butt' });
+    const uw = Math.round(260 * ss(t, m.t, m.t + 0.9));
+    if (uw > 0) fr.line(100, 110, 100 + uw, 110, { w: 1.5, color: lineCol, a: 0.28 * k, cap: 'butt' });
   }
 
   function seal(fr, cx, cy, hw, chs, a = 1, o = {}) {
@@ -470,11 +471,11 @@
         fr.circle(0, 0, r, { fill: grad, color: '#F7E7BD', w: 2.2, a: 0.78 });
         fr.circle(0, 0, r * 0.82, { color: '#4A3110', w: 1.5, a: 0.55 });
         fr.circle(0, 0, r * 0.78, { color: '#FFF3CC', w: 0.9, a: 0.35 });
-        for (let i = 0; i < 8; i++) {
-          const ang = (i * Math.PI) / 4;
-          fr.line(Math.cos(ang) * r * 0.16, Math.sin(ang) * r * 0.16,
-            Math.cos(ang) * r * 0.42, Math.sin(ang) * r * 0.42,
-            { color: '#6E4A18', w: 1.6, a: 0.55 });
+        for (let i = 0; i < 12; i++) {
+          const ang = (i * Math.PI) / 6;
+          fr.line(Math.cos(ang) * r * 0.68, Math.sin(ang) * r * 0.68,
+            Math.cos(ang) * r * 0.78, Math.sin(ang) * r * 0.78,
+            { color: '#6E4A18', w: 1.5, a: 0.55 });
         }
       }
       if (o.label != null) {
@@ -488,27 +489,284 @@
     if (a <= 0.01) return;
     const col = o.color || '#F2ECE1';
     const accent = o.accent || '#E5C67E';
+    const valSize = o.size || 104;
+    const halfV = valSize * 0.54;
+    const labelY = cy - halfV - 28;
+    const badgeY = label ? labelY - 48 : cy - halfV - 34;
     fr.g({ a }, () => {
       if (o.badge) {
-        fr.circle(cx, cy - 86, 20, { color: accent, w: 1.4, a: 0.6, fill: '#120C07', fa: 0.85 });
-        fr.text(o.badge, cx, cy - 85, { font: 'serifm', size: 19, color: accent });
+        fr.circle(cx, badgeY, 20, { color: accent, w: 1.5, a: 0.7, fill: '#120C07', fa: 0.9 });
+        fr.text(o.badge, cx, badgeY + 1, { font: 'serifm', size: 19, color: accent });
       }
       if (label) {
-        fr.text(label, cx, cy - (o.badge ? 46 : 62), { font: 'serifm', size: 22, track: 2, color: '#BFB5A7' });
+        fr.text(label, cx, labelY, { font: 'serifm', size: o.labelSize || 24, track: 2, color: '#CFC6B8' });
       }
       fr.text(String(valueText), cx, cy + 4, {
-        font: o.font || 'latinl', size: o.size || 104, color: col,
+        font: o.font || 'latinl', size: valSize, color: col,
         glow: 14, glowColor: accent, glowA: 0.18,
       });
       if (o.barPct != null) {
-        const bw = o.barW || 240, bx = cx - bw / 2, by = cy + 74;
-        fr.rect(bx, by, bw, 4, { r: 2, fill: '#241B14' });
-        fr.rect(bx, by, Math.max(4, bw * clamp(o.barPct)), 4, {
-          r: 2, fill: o.barColor || accent, glow: 8, glowColor: o.barColor || accent,
+        const bw = o.barW || 260, bx = cx - bw / 2, by = cy + halfV + 26;
+        fr.rect(bx, by, bw, 5, { r: 2.5, fill: '#241B14' });
+        fr.rect(bx, by, Math.max(5, bw * clamp(o.barPct)), 5, {
+          r: 2.5, fill: o.barColor || accent, glow: 8, glowColor: o.barColor || accent,
         });
         if (o.barNote) {
-          fr.text(o.barNote, cx, by + 22, { font: 'serifr', size: 17, color: '#8F8579' });
+          fr.text(o.barNote, cx, by + 26, { font: 'serifr', size: 19, color: '#9E9487' });
         }
+      }
+    });
+  }
+
+  /* N-sided Radar Chart with conflict markers */
+  function radarChart(fr, cx, cy, R, axes, o = {}) {
+    const a = o.a == null ? 1 : o.a;
+    if (a <= 0.01 || !axes || axes.length < 3) return;
+    const n = axes.length;
+    const ringCol = o.ringColor || '#524A42';
+    const fillCol = o.fillColor || '#E5C67E';
+    fr.g({ at: [cx, cy], a }, () => {
+      // Concentric N-gon grid web
+      for (const frac of [0.33, 0.66, 1.0]) {
+        const ring = axes.map((_, i) => {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / n;
+          return [Math.cos(ang) * R * frac, Math.sin(ang) * R * frac];
+        });
+        fr.poly(ring, { close: true, w: frac === 1 ? 1.8 : 1.0, color: ringCol, a: frac === 1 ? 0.65 : 0.35 });
+      }
+      // Radial spokes & vertex labels
+      const polyPts = [];
+      axes.forEach((ax, i) => {
+        const ang = -Math.PI / 2 + (i * Math.PI * 2) / n;
+        const ux = Math.cos(ang), uy = Math.sin(ang);
+        fr.line(0, 0, ux * R, uy * R, { w: 1.1, color: ringCol, a: 0.45 });
+        const val = clamp(ax.v == null ? 0.5 : ax.v);
+        polyPts.push([ux * R * val, uy * R * val]);
+      });
+      // Data polygon fill + stroke
+      fr.poly(polyPts, { close: true, fill: fillCol, fa: o.fa == null ? 0.22 : o.fa, color: fillCol, w: 3, glow: 12, glowColor: fillCol });
+      // Vertex dots, red X conflict badges & labels outside rim
+      axes.forEach((ax, i) => {
+        const ang = -Math.PI / 2 + (i * Math.PI * 2) / n;
+        const ux = Math.cos(ang), uy = Math.sin(ang);
+        const [px, py] = polyPts[i];
+        const col = ax.fail ? '#D9583C' : '#F7E7BD';
+        fr.circle(px, py, ax.fail ? 6.5 : 5, { fill: col, glow: 8, glowColor: col });
+        if (ax.fail) {
+          const bx = ux * (R + 22), by = uy * (R + 22);
+          fr.circle(bx, by, 14, { fill: '#220906', color: '#D9583C', w: 2 });
+          fr.line(bx - 6, by - 6, bx + 6, by + 6, { w: 2.5, color: '#D9583C' });
+          fr.line(bx - 6, by + 6, bx + 6, by - 6, { w: 2.5, color: '#D9583C' });
+        }
+        const lx = ux * (R + (ax.fail ? 68 : 48));
+        const ly = uy * (R + (ax.fail ? 62 : 42));
+        const align = Math.abs(ux) < 0.25 ? 'c' : ux > 0 ? 'l' : 'r';
+        fr.text(ax.label, lx, ly, { font: 'serifm', size: o.labelSize || 26, color: col, align });
+      });
+    });
+  }
+
+  /* 3D Isometric Layered Cake (impossible to mistake for a flat coin; ratio strictly on LEFT) */
+  function cakeSlice(fr, cx, cy, r, ratio = 0.5, knifeK = 1, o = {}) {
+    const a = o.a == null ? 1 : o.a;
+    if (a <= 0.01) return;
+    const x = fr.x;
+    const ry = r * 0.58;
+    const h = r * 0.42;
+    const rat = clamp(ratio, 0.08, 0.92);
+    // Split angle on LEFT vs RIGHT: top-center is -PI/2; going counter-clockwise spans LEFT portion
+    const angLeftEnd = -Math.PI / 2 - rat * Math.PI * 2;
+    const rightCol = o.unfair ? '#D9583C' : '#C9A45A';
+    const sep = o.sep == null ? 12 : o.sep;
+
+    fr.g({ at: [cx, cy + h * 0.25], a }, () => {
+      // Serving platter base
+      fr.ellipse(0, h * 0.68, r * 1.24, ry * 1.24, { fill: '#120C07', color: '#6E5A44', w: 2 });
+      fr.ellipse(0, h * 0.68, r * 1.14, ry * 1.14, { color: '#9E8C76', w: 1, a: 0.45 });
+
+      // Side sponge cylinder wall (bottom 3D body visible in front half 0..PI)
+      x.save();
+      x.beginPath();
+      x.ellipse(0, 0, r, ry, 0, 0, Math.PI);
+      x.lineTo(-r, h * 0.62);
+      x.ellipse(0, h * 0.62, r, ry, 0, Math.PI, 0, true);
+      x.closePath();
+      x.fillStyle = fr.grad(-r, 0, r, 0, [[0, '#5A3818', 0.96], [0.5, '#9A6B32', 0.96], [1, '#4A2C12', 0.96]]);
+      x.fill();
+      x.lineWidth = 2;
+      x.strokeStyle = rgba('#DFBA6B', 0.75);
+      x.stroke();
+      x.restore();
+
+      // Cream filling stripe wrapping front cylinder wall
+      x.save();
+      x.beginPath();
+      x.ellipse(0, h * 0.30, r * 0.99, ry * 0.99, 0, 0.06, Math.PI - 0.06);
+      x.lineWidth = 8;
+      x.strokeStyle = rgba('#FFF4D6', 0.85);
+      x.stroke();
+      x.restore();
+
+      // Top icing surface: LEFT wedge (ratio, rich champagne gold frosting)
+      x.save();
+      x.beginPath();
+      x.moveTo(0, 0);
+      x.ellipse(0, 0, r, ry, 0, -Math.PI / 2, angLeftEnd, true);
+      x.closePath();
+      x.fillStyle = fr.rgrad(-r * 0.2, -ry * 0.2, r * 0.08, r, [[0, '#FFF5D6', 0.96], [0.55, '#DFBA6B', 0.94], [1, '#8E6222', 0.96]]);
+      x.fill();
+      x.lineWidth = 2.2;
+      x.strokeStyle = rgba('#FFF5D6', 0.8);
+      x.stroke();
+      x.restore();
+
+      // Top icing surface: RIGHT wedge (1 - ratio, slightly separated on right)
+      const midR = (angLeftEnd - Math.PI * 1.5 - Math.PI / 2) * 0.5;
+      const dx = Math.cos(0) * sep * 0.7, dy = sep * 0.25;
+      x.save();
+      x.translate(dx, dy);
+      x.beginPath();
+      x.moveTo(0, 0);
+      x.ellipse(0, 0, r, ry, 0, angLeftEnd, -Math.PI * 2.5, true);
+      x.closePath();
+      x.fillStyle = fr.rgrad(r * 0.2, 0, r * 0.08, r, o.unfair
+        ? [[0, '#EE8468', 0.9], [0.68, '#9A311D', 0.92], [1, '#4C170D', 0.96]]
+        : [[0, '#F0DDB0', 0.92], [0.68, '#A98344', 0.92], [1, '#583F1A', 0.96]]);
+      x.fill();
+      x.lineWidth = 2.2;
+      x.strokeStyle = rgba(rightCol, 0.9);
+      x.stroke();
+      x.restore();
+
+      // Piped cream rosettes & berries around top cake edge
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2;
+        const px = Math.cos(ang) * r * 0.84;
+        const py = Math.sin(ang) * ry * 0.84;
+        fr.circle(px, py, r * 0.065, { fill: '#FFF3D4', fa: 0.82, color: '#C99A4E', w: 1 });
+      }
+      // Center cream rosette + cherry topper
+      fr.ellipse(0, 0, r * 0.16, ry * 0.16, { fill: '#FFF3D4', fa: 0.9, color: '#DFBA6B', w: 1.5 });
+      fr.circle(0, -ry * 0.04, r * 0.075, { fill: '#D9583C', glow: 10, glowColor: '#D9583C' });
+
+      // Golden knife cut blade aligned cleanly across center & split ray
+      if (knifeK > 0.02) {
+        const kx = Math.cos(angLeftEnd) * r * 1.08 * knifeK;
+        const ky = Math.sin(angLeftEnd) * ry * 1.08 * knifeK;
+        fr.line(0, -ry * 1.12 * knifeK, 0, 0, { w: 3.5, color: '#FFF8E2', glow: 14, glowColor: '#E5C67E' });
+        fr.line(0, 0, kx, ky, { w: 3.5, color: '#FFF8E2', glow: 14, glowColor: '#E5C67E' });
+      }
+    });
+  }
+
+  /* Detailed stylized milk tea cup & sculpted hourglass props */
+  function milkTeaCup(fr, cx, cy, s = 1, o = {}) {
+    const a = o.a == null ? 1 : o.a;
+    if (a <= 0.01) return;
+    fr.g({ at: [cx, cy], s, a }, () => {
+      // Tilted boba straw
+      fr.line(18, -118, 4, -52, { w: 7, color: '#E5C67E', cap: 'round' });
+      // Dome lid
+      fr.arc(0, -52, 52, Math.PI, 0, { fill: '#1C1309', color: '#F7E7BD', w: 2.2 });
+      fr.rect(-56, -54, 112, 10, { r: 5, fill: '#2B1D0A', color: '#E5C67E', w: 2 });
+      // Tapered cup body
+      fr.poly([[-48, -44], [48, -44], [34, 92], [-34, 92]], { close: true, fill: '#171008', color: '#E5C67E', w: 2.4 });
+      // Warm milk-tea liquid fill inside + foam layer
+      fr.poly([[-43, -8], [43, -8], [32, 88], [-32, 88]], { close: true, fill: '#C99A4E', fa: 0.36 });
+      fr.line(-43, -8, 43, -8, { w: 3, color: '#F7E7BD', a: 0.7 });
+      // Tapered tapioca boba pearls at bottom
+      for (const [bx, by] of [[-18, 72], [-4, 76], [12, 73], [22, 62], [-10, 60], [6, 61]]) {
+        fr.circle(bx, by, 5.5, { fill: '#3A2310', color: '#E5C67E', w: 1 });
+      }
+    });
+  }
+
+  function hourglass(fr, cx, cy, s = 1, sandProg = 0.5, o = {}) {
+    const a = o.a == null ? 1 : o.a;
+    if (a <= 0.01) return;
+    const col = o.color || '#E5C67E';
+    const topPct = clamp(1 - sandProg, 0.08, 0.92);
+    const botPct = clamp(sandProg, 0.08, 0.92);
+    fr.g({ at: [cx, cy], s, a }, () => {
+      // Top & bottom brass endcaps
+      fr.rect(-62, -98, 124, 12, { r: 4, fill: '#2B1D0A', color: col, w: 2 });
+      fr.rect(-62, 86, 124, 12, { r: 4, fill: '#2B1D0A', color: col, w: 2 });
+      // Side pillars
+      fr.line(-52, -86, -52, 86, { w: 2, color: '#8F8579', a: 0.55 });
+      fr.line(52, -86, 52, 86, { w: 2, color: '#8F8579', a: 0.55 });
+      // Glass bulbs (upper & lower cones)
+      fr.poly([[-44, -84], [44, -84], [4, -4], [4, 4], [44, 84], [-44, 84], [-4, 4], [-4, -4]], {
+        close: true, fill: '#120C07', color: col, w: 2.2,
+      });
+      // Top draining sand
+      const ty = lerp(-8, -76, topPct);
+      const tw = lerp(8, 38, topPct);
+      fr.poly([[-tw, ty], [tw, ty], [3, -6], [-3, -6]], { close: true, fill: col, fa: 0.55 });
+      // Falling sand stream
+      fr.line(0, -4, 0, 82, { w: 2.2, color: '#FFF5D6', a: 0.85, glow: 8, glowColor: col });
+      // Bottom piling sand cone
+      const bh = lerp(12, 48, botPct);
+      fr.poly([[0, 82 - bh], [38, 82], [-38, 82]], { close: true, fill: col, fa: 0.68 });
+    });
+  }
+
+  /* Detailed toothed alligator clamping foot/boot + optional reaching hand */
+  function alligatorBite(fr, cx, cy, s = 1, biteK = 1, handK = 0, o = {}) {
+    const a = o.a == null ? 1 : o.a;
+    if (a <= 0.01) return;
+    const jawGap = lerp(48, 8, clamp(biteK));
+    const col = o.color || '#D9583C';
+    fr.g({ at: [cx, cy], s, a }, () => {
+      // Swamp water surface ripples below
+      for (let i = 0; i < 3; i++) {
+        fr.ellipse(-40, 88 + i * 16, 175 - i * 32, 10, { color: '#524A42', w: 1.4, a: 0.55 - i * 0.12 });
+      }
+      // Trapped right boot/leg extending up-right into the jaws
+      fr.g({ at: [75, -18], rot: -0.18 }, () => {
+        fr.poly([[-22, -92], [22, -92], [26, 20], [-28, 28], [-34, 48], [32, 48], [26, 20]], {
+          close: true, fill: '#2B1D0A', color: '#E5C67E', w: 2.4,
+        });
+        fr.rect(-24, -46, 48, 8, { r: 2, fill: '#B38C45' });
+      });
+      // Upper jaw with sculpted snout curve, armored dorsal scales, glowing slit eye & sawtooth fangs
+      fr.g({ at: [0, -jawGap * 0.5] }, () => {
+        fr.poly([[-215, -36], [-145, -72], [-95, -82], [-52, -62], [30, -44], [118, -32], [132, -16], [116, -8], [-215, -8]], {
+          close: true, fill: '#240B07', fa: 0.96, color: col, w: 2.8, glow: 10, glowColor: col,
+        });
+        // Subtle dorsal armored scale ridges
+        for (const sx of [-195, -170, -145]) {
+          fr.poly([[sx, -48], [sx + 10, -60], [sx + 20, -48]], { close: true, fill: '#3A140D', color: col, w: 1.3 });
+        }
+        // Glowing reptile eye
+        fr.ellipse(-98, -52, 14, 6.5, { fill: '#D9583C', color: '#F7E7BD', w: 1.3 });
+        fr.line(-98, -58, -98, -46, { w: 2.2, color: '#060403' });
+        // Sharp upper fangs
+        for (let tx = -20; tx <= 104; tx += 18) {
+          fr.poly([[tx - 5.5, -8], [tx, 15], [tx + 5.5, -8]], { close: true, fill: '#F5EFE4', color: col, w: 1 });
+        }
+      });
+      // Lower jaw with upward sawtooth teeth
+      fr.g({ at: [0, jawGap * 0.5] }, () => {
+        fr.poly([[-210, 10], [118, 12], [105, 38], [-65, 58], [-210, 48]], {
+          close: true, fill: '#190805', color: col, w: 2.6, glow: 8, glowColor: col,
+        });
+        // Sharp lower fangs (staggered)
+        for (let tx = -10; tx <= 98; tx += 20) {
+          fr.poly([[tx - 6, 10], [tx, -12], [tx + 6, 10]], { close: true, fill: '#F5EFE4', color: col, w: 1 });
+        }
+      });
+      // Reaching arm/hand approaching jaws when handK > 0
+      if (handK > 0.02) {
+        const hx = lerp(245, 132, clamp(handK));
+        const hy = lerp(-96, -24, clamp(handK));
+        fr.g({ at: [hx, hy], a: clamp(handK * 1.4) }, () => {
+          fr.line(90, -28, 0, 0, { w: 14, color: '#E5C67E', cap: 'round' });
+          // Open palm + fingers reaching toward jaw
+          fr.circle(-4, 2, 12, { fill: '#2B1D0A', color: '#E5C67E', w: 2 });
+          for (const [fx, fy] of [[-26, -10], [-30, 0], [-26, 10]]) {
+            fr.line(-8, 0, fx, fy, { w: 4, color: '#F7E7BD', cap: 'round' });
+          }
+        });
       }
     });
   }
@@ -555,6 +813,6 @@
   G.VKit = {
     PAL, SUB, parseMark, subs, watermark, chapterMark, seal, odometer, hudYear,
     dustPoints, dustText, titleNight, titleGilt, rays, numberLine, gauge, ruleCard, footnote,
-    giltCoin, nakedMetric, stampSeal, luminaBranch, citation, bellPts,
+    giltCoin, nakedMetric, radarChart, cakeSlice, milkTeaCup, hourglass, alligatorBite, stampSeal, luminaBranch, citation, bellPts,
   };
 })(window);

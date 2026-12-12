@@ -1,0 +1,100 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "为什么第一口最香，吃到第十口却想吐？",
+      "en": "Why does the first bite taste like heaven, and the tenth feel awful?"
+    },
+    {
+      "id": "B02",
+      "text": "刷了三小时短视频，手机越刷越沉，心里却反而越来越空虚。",
+      "en": "Scroll short videos for three hours, and the more you watch, the emptier you feel."
+    },
+    {
+      "id": "B03",
+      "text": "你的大脑正在偷偷对重复的快乐打折，经济学把这叫做边际递减效应。",
+      "en": "Your brain quietly discounts repeated pleasure: the Law of Diminishing Marginal Utility."
+    },
+    {
+      "id": "B04",
+      "text": "假设你饿了一整天，咬下第一口滚烫炸鸡，那一刻简直像走进天堂。",
+      "en": "Suppose you fasted all day—the first bite of hot fried chicken feels like paradise."
+    },
+    {
+      "id": "B05",
+      "text": "可是吃到第五块、第十块的时候，同样香脆的鸡块，嚼起来却像完成任务。",
+      "en": "By the fifth or tenth piece, the exact same chicken starts to feel like a chore."
+    },
+    {
+      "id": "B06",
+      "text": "其实炸鸡本身的味道一丁点都没变，变的是每多吃一口带给你的新增满足感。",
+      "en": "The food didn't change a bit—only the extra satisfaction from each new bite shrank."
+    },
+    {
+      "id": "B07",
+      "text": "渴极了喝第一杯水是救命，第二杯是解渴，喝到第五杯就已经成了胃里的负担。",
+      "en": "The first glass of water saves you, the second relieves thirst, and the fifth hurts."
+    },
+    {
+      "id": "B08",
+      "text": "早在两百多年前，经济学大师亚当·斯密就被一个怪现象难住过。",
+      "en": "Over two centuries ago, economist Adam Smith was puzzled by a strange paradox."
+    },
+    {
+      "id": "B09",
+      "text": "水是人活命的必需品，价格却便宜到几乎白送；钻石毫无用处，却贵到天价。",
+      "en": "Water is vital to life yet nearly free, while diamonds are useless yet sky-high in price."
+    },
+    {
+      "id": "B10",
+      "text": "这就是著名的水与钻石悖论，直到戈森第一定律出现才彻底解开。",
+      "en": "This Diamond-Water Paradox stayed a mystery until Gossen's First Law solved it."
+    },
+    {
+      "id": "B11",
+      "text": "决定东西值多少钱的，从来不是它的总价值，而是多给你那最后一单位带来的满足。",
+      "en": "Price never tracks total usefulness—it tracks the joy of one extra unit at the margin."
+    },
+    {
+      "id": "B12",
+      "text": "地球上的水太充足了，多喝一杯的新增快乐几乎为零，所以水只能卖白菜价。",
+      "en": "Because water is abundant, one extra glass adds near-zero joy—so water stays cheap."
+    },
+    {
+      "id": "B13",
+      "text": "而钻石极度稀缺，手里原本一颗没有，拿到第一颗的惊喜被拉到顶点。",
+      "en": "Diamonds are ultra-rare, so getting your very first one triggers peak thrill."
+    },
+    {
+      "id": "B14",
+      "text": "这条规律同样解释了为什么无止境加班、无节制消费，幸福感反而断崖下跌。",
+      "en": "The same curve explains why endless consumption and overwork kill satisfaction."
+    },
+    {
+      "id": "B15",
+      "text": "毁掉一种快乐最快的办法，就是毫无节制地一直重复它。",
+      "en": "The fastest way to ruin any pleasure is repeating it without limits."
+    },
+    {
+      "id": "B16",
+      "text": "真正让你长久满足的，从来不是拥有全部，而是留住第一口的惊喜。",
+      "en": "True joy rarely comes from owning everything—it lives in the thrill of the first bite."
+    },
+    {
+      "id": "B17",
+      "text": "懂得在八分饱的时候主动放下筷子，把多出的时间和预算分给新鲜体验。",
+      "en": "Stop at eighty percent full, and spread spare time and money onto fresh experiences."
+    },
+    {
+      "id": "B18",
+      "text": "每一次克制的停手，都是在给下一次心动留出位置。",
+      "en": "Every deliberate pause saves room for your next genuine thrill."
+    }
+  ]
+}
