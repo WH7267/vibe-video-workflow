@@ -28,9 +28,19 @@ from pathlib import Path
 
 
 async def synth_beat(text, out_mp3, voice, rate):
+    """Synthesize one beat to MP3 with transient network retry backoff."""
     import edge_tts
-    communicate = edge_tts.Communicate(text, voice, rate=rate)
-    await communicate.save(str(out_mp3))
+    last_exc = None
+    for attempt in range(4):
+        try:
+            communicate = edge_tts.Communicate(text, voice, rate=rate)
+            await communicate.save(str(out_mp3))
+            return
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 3:
+                await asyncio.sleep(2.0 * (2 ** attempt))
+    raise last_exc
 
 
 def probe_duration(path):
