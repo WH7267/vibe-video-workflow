@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,11 +36,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '汗水不决定价格' },
-    { t: bt('B03').a, no: '02', zh: '供需法则' },
-    { t: bt('B04').a, no: '03', zh: '暴雨中的红雨伞' },
-    { t: bt('B09').a, no: '04', zh: '荷兰郁金香狂热' },
-    { t: bt('B13').a, no: '05', zh: '成为稀缺本身' },
+    { t: 0,           no: '01', zh: L('汗水不决定价格', 'Sweat ≠ Price') },
+    { t: bt('B03').a, no: '02', zh: L('供需法则', 'Supply & Demand') },
+    { t: bt('B04').a, no: '03', zh: L('暴雨中的红雨伞', 'Umbrella in the Rain') },
+    { t: bt('B09').a, no: '04', zh: L('荷兰郁金香狂热', 'Dutch Tulip Mania') },
+    { t: bt('B13').a, no: '05', zh: L('成为稀缺本身', 'Become Scarce') },
   ];
 
   /* Scene 1 (B01): Sweaty crowded labor vs High-value scarce skill */
@@ -46,11 +48,11 @@
     const k = E.out3(seg(t, b01.a + 0.2, b01.a + 1.8));
     fr.g({ a }, () => {
       fr.line(W / 2, 220, W / 2, 720, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 480, '¥ 25/h', '满大街都会的苦力活', {
-        size: 108, labelSize: 28, color: PAL.red, accent: PAL.red, badge: '苦', barPct: k * 0.2, barW: 320, barColor: PAL.red, a: k,
+      K.nakedMetric(fr, 540, 480, L('¥ 25/h', '$15/hr'), L('满大街都会的苦力活', 'Common Labor Anyone Can Do'), {
+        size: isEn ? 98 : 108, labelSize: 28, color: PAL.red, accent: PAL.red, badge: L('苦', '-'), barPct: k * 0.2, barW: 320, barColor: PAL.red, a: k,
       });
-      K.nakedMetric(fr, 1380, 480, '¥ 2,000/h', '稀缺且不可替代的解法', {
-        size: 108, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '稀', barPct: k * 0.95, barW: 320, barColor: PAL.gold, a: ss(t, b01.a + 0.7, b01.a + 1.7),
+      K.nakedMetric(fr, 1380, 480, L('¥ 2,000/h', '$2,000/hr'), L('稀缺且不可替代的解法', 'Scarce & Irreplaceable Skill'), {
+        size: isEn ? 98 : 108, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: L('稀', '$'), barPct: k * 0.95, barW: 320, barColor: PAL.gold, a: ss(t, b01.a + 0.7, b01.a + 1.7),
       });
     });
   }
@@ -60,13 +62,13 @@
     const lt = Math.max(0, t - b02.a);
     const prog = E.out2(seg(lt, 0.2, 2.8));
     fr.g({ a }, () => {
-      fr.text('同样加班至深夜 24:00 · 两条截然不同的时间收益率', W / 2, 205, { font: 'serifm', size: 34, color: PAL.dim });
+      fr.text(L('同样加班至深夜 24:00 · 两条截然不同的时间收益率', 'Both Working Past Midnight · Two Wildly Different Hourly Returns'), W / 2, 205, { font: 'serifm', size: isEn ? 28 : 34, color: PAL.dim });
       K.luminaBranch(fr, [[320, 585], [700, 485], [1140, 325], [1580, 265]], prog, { color: PAL.goldHi, w: 3.5 });
       K.luminaBranch(fr, [[320, 585], [700, 595], [1140, 610], [1580, 620]], prog, { color: PAL.red, w: 2.5 });
       if (prog > 0.6) {
         const ka = (prog - 0.6) / 0.4;
-        fr.text('一小时 ¥3,000', 1560, 225, { font: 'serifm', size: 32, color: PAL.goldHi, align: 'r', a: ka });
-        fr.text('忙一整天只够温饱', 1560, 665, { font: 'serifm', size: 30, color: PAL.red, align: 'r', a: ka });
+        fr.text(L('一小时 ¥3,000', '$3,000 / hour'), 1560, 225, { font: 'serifm', size: 32, color: PAL.goldHi, align: 'r', a: ka });
+        fr.text(L('忙一整天只够温饱', 'All-day grind barely pays'), 1560, 665, { font: 'serifm', size: 30, color: PAL.red, align: 'r', a: ka });
       }
     });
   }
@@ -74,17 +76,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'SUPPLY & DEMAND';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · MARKET EQUILIBRIUM',
-      zh: '供需法则',
-      size: 172,
-      track: 26,
-      tag: '市场不为汗水买单 · 只为你的不可替代买单',
+      zh: L('供需法则', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 172,
+      track: isEn ? 6 : 26,
+      tag: L('市场不为汗水买单 · 只为你的不可替代买单', 'Markets Price Scarcity, Not Sweat'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Principles of Economics (1890)', '马歇尔剪刀曲线', 'SUPPLY & DEMAND', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Principles of Economics (1890)', L('马歇尔剪刀曲线', 'Alfred Marshall'), 'SUPPLY & DEMAND', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B08): Red Umbrella in Downpour -> Scarcity Premium in Career */
@@ -93,12 +96,15 @@
     const toCareer = ss(t, b07.a, b07.a + 0.8);
     const rareK = ss(t, b08.a, b08.a + 0.9);
     const price = Math.round(lerp(15, 45, E.out3(rainOn)));
+    const enPrice = Math.round(lerp(10, 20, E.out3(rainOn)));
     const col = mix(PAL.gold, PAL.red, rainOn);
 
     fr.g({ a }, () => {
       if (toCareer < 0.99) {
         fr.g({ a: 1 - toCareer }, () => {
-          fr.text(rainOn > 0.4 ? '暴雨突袭 · 全城抢伞' : '晴空万里 · 门可罗雀', W / 2, 200, {
+          fr.text(rainOn > 0.4
+            ? L('暴雨突袭 · 全城抢伞', 'Sudden Downpour · Shelves Empty')
+            : L('晴空万里 · 门可罗雀', 'Sunny Day · Nobody Wants One'), W / 2, 200, {
             font: 'serifm', size: 34, color: rainOn > 0.4 ? PAL.red : PAL.dim,
           });
           if (rainOn > 0.05) {
@@ -115,21 +121,23 @@
           fr.line(ux, uy - 140, ux, uy + 145, { w: 4, color: PAL.gold });
           fr.arc(ux + 16, uy + 145, 16, 0, Math.PI, { w: 4, color: PAL.gold });
 
-          K.nakedMetric(fr, 1340, 480, `¥ ${price}`, rainOn > 0.4 ? '需求骤增 · 供给锁死' : '供给充足 · 五折滞销', {
-            size: 116, labelSize: 28, color: col, accent: col, badge: rainOn > 0.4 ? '抢' : '折',
+          K.nakedMetric(fr, 1340, 480, L(`¥ ${price}`, `$${enPrice}`), rainOn > 0.4
+            ? L('需求骤增 · 供给锁死', 'Demand Surges · Supply Frozen')
+            : L('供给充足 · 五折滞销', 'Ample Supply · 50% Off Ignored'), {
+            size: 116, labelSize: 28, color: col, accent: col, badge: rainOn > 0.4 ? L('抢', '+') : L('折', '%'),
           });
         });
       }
 
       if (toCareer > 0.02) {
         fr.g({ a: toCareer }, () => {
-          fr.text('个人收入同款法则 · 供过于求 vs 唯有你能解', W / 2, 200, { font: 'serifm', size: 34, color: PAL.goldHi });
+          fr.text(L('个人收入同款法则 · 供过于求 vs 唯有你能解', 'Same Law for Careers · Oversupply vs. Only You Can Solve It'), W / 2, 200, { font: 'serifm', size: isEn ? 28 : 34, color: PAL.goldHi });
           fr.line(W / 2, 250, W / 2, 700, { w: 1.4, color: PAL.faint });
-          K.nakedMetric(fr, 540, 485, '供给过剩', '人人可替代 → 被压低到底价', {
-            font: 'serif', size: 88, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '卷',
+          K.nakedMetric(fr, 540, 485, L('供给过剩', 'Skill Glut'), L('人人可替代 → 被压低到底价', 'Easily replaced → Crushed pay'), {
+            font: isEn ? 'latinm' : 'serif', size: isEn ? 72 : 88, labelSize: 26, color: PAL.red, accent: PAL.red, badge: L('卷', '-'),
           });
-          K.nakedMetric(fr, 1380, 485, '不可替代', '紧要关头唯有你 → 卖出天价', {
-            font: 'serif', size: 88, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '贵', a: 0.35 + 0.65 * rareK,
+          K.nakedMetric(fr, 1380, 485, L('不可替代', 'Irreplaceable'), L('紧要关头唯有你 → 卖出天价', 'Urgent & rare → Premium pay'), {
+            font: isEn ? 'latinm' : 'serif', size: isEn ? 72 : 88, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: L('贵', '$'), a: 0.35 + 0.65 * rareK,
           });
         });
       }
@@ -143,9 +151,11 @@
     const val = crashK > 0.05 ? Math.round(lerp(100, 8, crashK)) : Math.round(lerp(12, 100, boomK));
 
     fr.g({ a }, () => {
-      K.citation(fr, 'Tulip Mania · Holland (1637)', '荷兰郁金香狂热', 'BUBBLE & CRASH', a);
-      fr.text(crashK > 0.2 ? '一旦扩种供给增加、买家退潮：几周暴跌九成以上' : '1637 荷兰郁金香狂热：极度稀缺让一颗花茎换下一整栋豪宅',
-        W / 2, 195, { font: 'serifm', size: 30, color: crashK > 0.2 ? PAL.red : PAL.goldHi });
+      K.citation(fr, 'Tulip Mania · Holland (1637)', L('荷兰郁金香狂热', 'Dutch Tulip Mania'), 'BUBBLE & CRASH', a);
+      fr.text(crashK > 0.2
+        ? L('一旦扩种供给增加、买家退潮：几周暴跌九成以上', 'Once Supply Expands & Buyers Vanish: Prices Crash in Weeks')
+        : L('1637 荷兰郁金香狂热：极度稀缺让一颗花茎换下一整栋豪宅', '1637 Tulip Mania: One Rare Bulb Traded for a Canal House'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 26 : 30, color: crashK > 0.2 ? PAL.red : PAL.goldHi });
 
       // Left: Striped Tulip Bloom
       fr.g({ at: [520, 470], s: 1.15 }, () => {
@@ -155,7 +165,7 @@
         });
         fr.line(-12, -52, -16, 4, { w: 2, color: PAL.goldHi });
         fr.line(12, -52, 16, 4, { w: 2, color: PAL.goldHi });
-        fr.text('罕见条纹郁金香', 0, 165, { font: 'serifm', size: 26, color: PAL.goldHi });
+        fr.text(L('罕见条纹郁金香', 'Rare Striped Tulip'), 0, 165, { font: 'serifm', size: 26, color: PAL.goldHi });
       });
 
       // Price index curve across right side
@@ -166,9 +176,9 @@
       if (crashK > 0.02) {
         K.luminaBranch(fr, [[1260, 260], [1340, 480], [1560, 570]], crashK, { color: PAL.red, w: 4 });
       }
-      fr.text(`价格指数：${val}%`, 1240, 650, { font: 'serifm', size: 36, color: crashK > 0.2 ? PAL.red : PAL.goldHi });
+      fr.text(L(`价格指数：${val}%`, `Price Index: ${val}%`), 1240, 650, { font: 'serifm', size: 36, color: crashK > 0.2 ? PAL.red : PAL.goldHi });
       if (crashK > 0.4) {
-        K.stampSeal(fr, 1520, 320, ['供', '需', '反', '转'], (crashK - 0.4) / 0.6, { hw: 38 });
+        K.stampSeal(fr, 1520, 320, L(['供', '需', '反', '转'], ['BU', 'ST']), (crashK - 0.4) / 0.6, { hw: 38 });
       }
     });
   }
@@ -181,19 +191,19 @@
 
     fr.g({ a }, () => {
       fr.glow(1360, 440, 220 + pulse * 20, PAL.gold, 0.16 * (0.4 + 0.6 * kShift));
-      fr.text('少在人挤人的红海盲目内卷 · 站在需求先于供给的风口', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('少在人挤人的红海盲目内卷 · 站在需求先于供给的风口', 'Leave Crowded Lanes · Stand Where Demand Outruns Supply'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
       fr.line(W / 2, 250, W / 2, 680, { w: 1.4, color: PAL.faint });
 
-      K.nakedMetric(fr, 540, 470, '红海拥挤', '大家全挤一扇门 → 卷成廉价', {
-        font: 'serif', size: 84, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '挤',
+      K.nakedMetric(fr, 540, 470, L('红海拥挤', 'Crowded Lane'), L('大家全挤一扇门 → 卷成廉价', 'Everyone crowds one door → Low pay'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 84, labelSize: 26, color: PAL.red, accent: PAL.red, badge: L('挤', '-'),
       });
-      K.nakedMetric(fr, 1380, 470, '稀缺定价权', '别人绕不开的组合技能', {
-        font: 'serif', size: 84, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '稀', a: 0.45 + 0.55 * kShift,
+      K.nakedMetric(fr, 1380, 470, L('稀缺定价权', 'Pricing Power'), L('别人绕不开的组合技能', 'Rare skill mix others skip'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 84, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: L('稀', '$'), a: 0.45 + 0.55 * kShift,
       });
 
       if (kEnd > 0.05) {
-        fr.text('当你成为稀缺本身，定价权才回到你手里', W / 2, 710, {
-          font: 'serifm', size: 32, color: PAL.goldHi, a: kEnd,
+        fr.text(L('当你成为稀缺本身，定价权才回到你手里', 'The moment you become scarce, pricing power returns to you'), W / 2, 710, {
+          font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi, a: kEnd,
         });
       }
     });

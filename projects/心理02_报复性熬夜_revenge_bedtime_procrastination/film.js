@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,11 +36,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '凌晨两点的不甘' },
-    { t: bt('B03').a, no: '02', zh: '报复性熬夜' },
-    { t: bt('B04').a, no: '03', zh: '24小时时钟被切九成' },
-    { t: bt('B08').a, no: '04', zh: '心理抗拒高利贷' },
-    { t: bt('B13').a, no: '05', zh: '白天夺回30分钟领地' },
+    { t: 0,           no: '01', zh: L('凌晨两点的不甘', '2 AM Defiance') },
+    { t: bt('B03').a, no: '02', zh: L('报复性熬夜', 'Bedtime Revenge') },
+    { t: bt('B04').a, no: '03', zh: L('24小时时钟被切九成', '90% Clock Claimed') },
+    { t: bt('B08').a, no: '04', zh: L('心理抗拒高利贷', 'High-Interest Loan') },
+    { t: bt('B13').a, no: '05', zh: L('白天夺回30分钟领地', 'Reclaim 30 Minutes') },
   ];
 
   /* Helper: Real 24h Clock Dial (User specifically replaced sphere/coin with true clock!) */
@@ -100,7 +102,7 @@
     fr.g({ a }, () => {
       drawClock24(fr, W / 2, 402, 168, 0.90, 0.09 + t * 0.03, true);
       fr.text('02 : 15 AM', W / 2, 668, { font: 'mono', size: 46, color: PAL.goldHi, a: k });
-      fr.text('身体求睡 · 脑子偏偏拒绝闭眼', W / 2, 728, { font: 'serifm', size: 30, color: PAL.red, a: k });
+      fr.text(L('身体求睡 · 脑子偏偏拒绝闭眼', 'Body Begs for Sleep · Mind Refuses to Quit'), W / 2, 728, { font: isEn ? 'latinm' : 'serifm', size: 30, color: PAL.red, a: k });
     });
   }
 
@@ -110,11 +112,11 @@
     const k = E.out3(seg(lt, 0.3, 2.2));
     fr.g({ a }, () => {
       fr.line(W / 2, 220, W / 2, 700, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 480, '15%', '生理体能已耗尽红线', {
-        size: 114, labelSize: 28, color: PAL.red, accent: PAL.red, badge: '困', barPct: 0.15, barW: 320, barColor: PAL.red, a,
+      K.nakedMetric(fr, 540, 480, '15%', L('生理体能已耗尽红线', 'Physical Energy Critical'), {
+        size: 114, labelSize: 28, color: PAL.red, accent: PAL.red, badge: L('困', '!'), barPct: 0.15, barW: 320, barColor: PAL.red, a,
       });
-      K.nakedMetric(fr, 1380, 480, '100%', '内心对自由的补偿渴望', {
-        size: 114, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '抢', barPct: k, barW: 320, barColor: PAL.goldHi, a,
+      K.nakedMetric(fr, 1380, 480, '100%', L('内心对自由的补偿渴望', 'Drive to Reclaim Freedom'), {
+        size: 114, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: L('抢', '+'), barPct: k, barW: 320, barColor: PAL.goldHi, a,
       });
     });
   }
@@ -122,27 +124,28 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'BEDTIME REVENGE';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · PSYCHOLOGICAL REACTANCE',
-      zh: '报复性熬夜',
-      size: 162,
-      track: 22,
-      tag: '用明天的健康 · 赎回今天被剥夺的掌控感',
+      zh: L('报复性熬夜', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 22,
+      tag: L('用明天的健康 · 赎回今天被剥夺的掌控感', "Buying Tonight With Tomorrow's Health"),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Kroese et al. (2014) · Brehm (1966)', '心理抗拒与睡前拖延', 'REVENGE PROCRASTINATION', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Kroese et al. (2014) · Brehm (1966)', L('心理抗拒与睡前拖延', 'Kroese & Jack Brehm'), 'REVENGE PROCRASTINATION', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B07): Real 24-Hour Clock Dial Sliced 90% Away Leaving 01:00–03:00 */
   function drawB04to07(fr, t, a, b04, b05, b06) {
     const kSlice = E.out3(ss(t, b05.a, b06.a + 1.2));
     fr.g({ a }, () => {
-      fr.text('24 小时生命时钟分配 · 为什么只有凌晨没人管你？', W / 2, 190, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('24 小时生命时钟分配 · 为什么只有凌晨没人管你？', '24-Hour Clock · Why Only 2 AM Belongs to You?'), W / 2, 190, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.goldHi });
       drawClock24(fr, W / 2, 470, 178, lerp(0.5, 0.90, kSlice), t * 0.05, true);
-      K.nakedMetric(fr, 385, 480, '90%', '挤地铁 · 听指令 · 回复消息', { size: 112, labelSize: 26, color: PAL.red, accent: PAL.red, a });
-      K.nakedMetric(fr, 1535, 480, '10%', '01:00–03:00 无人打扰的领地', {
+      K.nakedMetric(fr, 385, 480, '90%', L('挤地铁 · 听指令 · 回复消息', 'Commute · Boss · Nonstop Replies'), { size: 112, labelSize: 26, color: PAL.red, accent: PAL.red, a });
+      K.nakedMetric(fr, 1535, 480, '10%', L('01:00–03:00 无人打扰的领地', '01:00–03:00 Untouched Territory'), {
         size: 112, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, a: 0.3 + 0.7 * kSlice,
       });
     });
@@ -153,21 +156,21 @@
     const loopK = ss(t, b10.a, b11.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     fr.g({ a }, () => {
-      K.citation(fr, 'Jack Brehm (1966) · Psychological Reactance', '心理抗拒理论', 'HIGH-INTEREST ENERGY LOAN', a);
-      fr.text('向“明天的自己”借高利贷 → 白天失控与夜晚报复死循环', W / 2, 195, { font: 'serifm', size: 32, color: PAL.red });
+      K.citation(fr, 'Jack Brehm (1966) · Psychological Reactance', L('心理抗拒理论', 'Psychological Reactance'), 'HIGH-INTEREST ENERGY LOAN', a);
+      fr.text(L('向“明天的自己”借高利贷 → 白天失控与夜晚报复死循环', "Borrowing Energy From Tomorrow → The Vicious Control Loop"), W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.red });
 
       // 3-node vicious loop cycle (clean ring inside triangle, zero box intersection)
       fr.circle(W / 2, 475, 138, { color: PAL.faint, w: 2, dash: [10, 8] });
       const drawNode = (x, y, txt, col) => {
         fr.rect(x - 175, y - 46, 350, 92, { r: 12, fill: '#180B08', color: col, w: 2.5 });
-        fr.text(txt, x, y, { font: 'serifm', size: 28, color: col });
+        fr.text(txt, x, y, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 22 : 28, color: col });
       };
-      drawNode(W / 2, 275, '白天长期被剥夺掌控感', PAL.red);
-      drawNode(W / 2 + 345, 595, '深夜报复性刷屏夺回主权', PAL.goldHi);
-      drawNode(W / 2 - 345, 595, '次日精力暴跌 · 白天更失控', PAL.red);
+      drawNode(W / 2, 275, L('白天长期被剥夺掌控感', 'Control Stripped All Day'), PAL.red);
+      drawNode(W / 2 + 345, 595, L('深夜报复性刷屏夺回主权', 'Midnight Revenge Scrolling'), PAL.goldHi);
+      drawNode(W / 2 - 345, 595, L('次日精力暴跌 · 白天更失控', 'Exhausted & Worse Control'), PAL.red);
 
       fr.glow(W / 2, 470, 80 + pulse * 20, PAL.red, 0.16 * loopK);
-      fr.text('用明天的健康赎回今天', W / 2, 470, { font: 'serifm', size: 22, color: PAL.goldHi, a: 0.4 + 0.6 * loopK });
+      fr.text(L('用明天的健康赎回今天', 'Borrowing Tomorrow'), W / 2, 470, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 20 : 22, color: PAL.goldHi, a: 0.4 + 0.6 * loopK });
     });
   }
 
@@ -176,14 +179,14 @@
     const fixK = ss(t, b14.a, b15.b);
     const calmK = ss(t, b16.a, b16.a + 1.0);
     fr.g({ a }, () => {
-      fr.text('靠早睡闹钟与骂自己治不好熬夜 · 必须在白天切出“绝对领地”', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('靠早睡闹钟与骂自己治不好熬夜 · 必须在白天切出“绝对领地”', 'Alarms Won’t Fix It · Carve Untouchable Daylight Territory'), W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.goldHi });
       // 24h Clock with vibrant daytime 30-min block lit up cleanly!
       drawClock24(fr, 620, 475, 175, 0.72, 0.75 + t * 0.02, true);
-      K.nakedMetric(fr, 1360, 480, '30 分钟', '下班后谁都别找你 · 只对自己负责', {
-        size: 108, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '赢', a: 0.35 + 0.65 * fixK,
+      K.nakedMetric(fr, 1360, 480, L('30 分钟', '30 Min'), L('下班后谁都别找你 · 只对自己负责', 'After Work · Unreachable · Yours Alone'), {
+        size: 108, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: L('赢', '+'), a: 0.35 + 0.65 * fixK,
       });
       if (calmK > 0.3) {
-        K.stampSeal(fr, 1550, 265, ['夺', '回', '白', '天'], (calmK - 0.3) / 0.7, { hw: 38 });
+        K.stampSeal(fr, 1550, 265, L(['夺', '回', '白', '天'], ['FR', 'EE']), (calmK - 0.3) / 0.7, { hw: 38 });
       }
     });
   }

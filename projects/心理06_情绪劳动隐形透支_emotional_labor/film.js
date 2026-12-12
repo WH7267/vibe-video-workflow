@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,11 +36,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '为什么坐着比搬砖累' },
-    { t: bt('B03').a, no: '02', zh: '情绪劳动' },
-    { t: bt('B04').a, no: '03', zh: '群聊“好的收到”' },
-    { t: bt('B06').a, no: '04', zh: '油门与刹车一起踩' },
-    { t: bt('B14').a, no: '05', zh: '15分钟去面具缓冲带' },
+    { t: 0,           no: '01', zh: L('为什么坐着比搬砖累', 'More Drained Than Bricks') },
+    { t: bt('B03').a, no: '02', zh: L('情绪劳动', 'Emotional Labor') },
+    { t: bt('B04').a, no: '03', zh: L('群聊“好的收到”', '"Got It, Thanks!"') },
+    { t: bt('B06').a, no: '04', zh: L('油门与刹车一起踩', 'Gas & Brake Floored') },
+    { t: bt('B14').a, no: '05', zh: L('15分钟去面具缓冲带', '15-Min Unmasked Buffer') },
   ];
 
   /* Scene 1 (B01): Physical fatigue 5% vs Emotional depletion 96% */
@@ -46,11 +48,11 @@
     const k = E.out3(seg(t, b01.a + 0.2, b01.a + 1.8));
     fr.g({ a }, () => {
       fr.line(W / 2, 220, W / 2, 700, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 480, '5%', '体力肌肉真实消耗', {
+      K.nakedMetric(fr, 540, 480, '5%', L('体力肌肉真实消耗', 'Physical Muscle Strain'), {
         size: 118, labelSize: 28, color: PAL.dim, accent: PAL.faint, barPct: 0.05, barW: 320, barColor: PAL.mute, a,
       });
-      K.nakedMetric(fr, 1380, 480, '96%', '情绪自控隐形耗电', {
-        size: 118, labelSize: 28, color: PAL.red, accent: PAL.red, badge: '空', barPct: 0.96 * k, barW: 320, barColor: PAL.red, a,
+      K.nakedMetric(fr, 1380, 480, '96%', L('情绪自控隐形耗电', 'Hidden Emotional Drain'), {
+        size: 118, labelSize: 28, color: PAL.red, accent: PAL.red, badge: L('空', '!'), barPct: 0.96 * k, barW: 320, barColor: PAL.red, a,
       });
     });
   }
@@ -60,41 +62,42 @@
     const lt = Math.max(0, t - b02.a);
     const rattle = Math.sin(lt * 18) * 4;
     fr.g({ a }, () => {
-      fr.text('戴着“好脾气面具”的沸腾高压水壶', W / 2, 200, { font: 'serifm', size: 34, color: PAL.dim });
+      fr.text(L('戴着“好脾气面具”的沸腾高压水壶', 'Boiling Kettle Under a Polite Smile'), W / 2, 200, { font: isEn ? 'latinm' : 'serifm', size: 34, color: PAL.dim });
       fr.circle(W / 2, 460, 145, { color: PAL.goldHi, w: 3, fill: '#140E08' });
-      fr.text('得体微笑', W / 2, 462, { font: 'serifm', size: 40, color: PAL.goldHi });
+      fr.text(L('得体微笑', 'POLITE SMILE'), W / 2, 462, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 30 : 40, color: PAL.goldHi });
       fr.line(W / 2 - 96, 295 + rattle, W / 2 + 96, 295 + rattle, { w: 6, color: PAL.red, glow: 16, glowColor: PAL.red });
-      fr.text('内部高压沸腾 · 回到家直接失语', W / 2, 670, { font: 'serifm', size: 32, color: PAL.red, a: ss(lt, 1.0, 2.2) });
+      fr.text(L('内部高压沸腾 · 回到家直接失语', 'Boiling Inside · Too Wiped Out to Speak at Home'), W / 2, 670, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.red, a: ss(lt, 1.0, 2.2) });
     });
   }
 
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'EMOTIONAL LABOR';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · EMOTIONAL REGULATION',
-      zh: '情绪劳动',
-      size: 172,
-      track: 26,
-      tag: '累死成年人的 · 往往是一整天假装情绪稳定',
+      zh: L('情绪劳动', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 172,
+      track: isEn ? 6 : 26,
+      tag: L('累死成年人的 · 往往是一整天假装情绪稳定', 'Pretending to Be Unshakeable Exhausts You'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'The Managed Heart (1983)', '阿莉·霍赫希尔德', 'EMOTIONAL LABOR', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'The Managed Heart (1983)', L('阿莉·霍赫希尔德', 'Arlie Hochschild'), 'EMOTIONAL LABOR', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B05): Inner Fury vs Chat Output */
   function drawB04to05(fr, t, a, b04, b05) {
     const kReply = ss(t, b05.a + 0.4, b05.a + 1.6);
     fr.g({ a }, () => {
-      fr.text('工作群日常切片 · 真实内心 vs 对话框输出', W / 2, 200, { font: 'serifm', size: 34, color: PAL.goldHi });
+      fr.text(L('工作群日常切片 · 真实内心 vs 对话框输出', 'Work Chat Reality · Inside vs Typed Output'), W / 2, 200, { font: isEn ? 'latinm' : 'serifm', size: 34, color: PAL.goldHi });
       fr.line(W / 2, 250, W / 2, 680, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 480, '一万个白眼', '内心对着离谱需求的真实怒火', {
-        font: 'serif', size: 84, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '怒', a,
+      K.nakedMetric(fr, 540, 480, L('一万个白眼', 'Screaming Inside'), L('内心对着离谱需求的真实怒火', 'Silent Fury at Unreasonable Requests'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 66 : 84, labelSize: 26, color: PAL.red, accent: PAL.red, badge: L('怒', '!'), a,
       });
-      K.nakedMetric(fr, 1380, 480, '好的收到，辛苦啦', '强踩刹车挤出的标准礼貌', {
-        font: 'serif', size: 68, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '装', a: 0.25 + 0.75 * kReply,
+      K.nakedMetric(fr, 1380, 480, L('好的收到，辛苦啦', '"Got it, thanks!"'), L('强踩刹车挤出的标准礼貌', 'Polite Output Forced Through Brakes'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 64 : 68, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: L('装', '~'), a: 0.25 + 0.75 * kReply,
       });
     });
   }
@@ -104,29 +107,29 @@
     const engineK = ss(t, b08.a, b09.b);
     const vib = Math.sin(t * 24) * 3 * engineK;
     fr.g({ a }, () => {
-      K.citation(fr, 'Arlie Hochschild (1983) · The Managed Heart', '表层扮演内耗模型', 'SURFACE ACTING', a);
-      fr.text('大脑一边猛踩“真实愤怒油门”，一边死踩“礼貌克制刹车”', W / 2, 195, { font: 'serifm', size: 32, color: PAL.red });
+      K.citation(fr, 'Arlie Hochschild (1983) · The Managed Heart', L('表层扮演内耗模型', 'Surface Acting'), 'SURFACE ACTING', a);
+      fr.text(L('大脑一边猛踩“真实愤怒油门”，一边死踩“礼貌克制刹车”', 'Brain Slams the Frustration Gas & Politeness Brake Together'), W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.red });
 
       // Two large pedals pressed down simultaneously + overheating tachometer
       fr.g({ at: [W / 2 + vib, 455] }, () => {
         // Gas pedal (left red)
         fr.rect(-360, -90, 220, 175, { r: 12, fill: '#2B0D08', color: PAL.red, w: 3 });
-        fr.text('真实愤怒（油门）', -250, -30, { font: 'serifm', size: 24, color: PAL.red });
-        fr.text('踩到底 100%', -250, 30, { font: 'serifm', size: 30, color: PAL.ink });
+        fr.text(L('真实愤怒（油门）', 'Frustration (Gas)'), -250, -30, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 21 : 24, color: PAL.red });
+        fr.text(L('踩到底 100%', 'Floored 100%'), -250, 30, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 26 : 30, color: PAL.ink });
 
         // Tachometer redline overheating in middle
         fr.circle(0, 0, 96, { fill: '#1C0906', color: PAL.red, w: 3.5, glow: 18 * engineK, glowColor: PAL.red });
-        fr.text('发动机冒烟', 0, -10, { font: 'serifm', size: 24, color: PAL.red });
-        fr.text('原地空转', 0, 28, { font: 'serifr', size: 22, color: PAL.dim });
+        fr.text(L('发动机冒烟', 'Overheating'), 0, -10, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 22 : 24, color: PAL.red });
+        fr.text(L('原地空转', '0 mph'), 0, 28, { font: isEn ? 'latin' : 'serifr', size: isEn ? 20 : 22, color: PAL.dim });
 
         // Brake pedal (right gold)
         fr.rect(140, -90, 220, 175, { r: 12, fill: '#1C140A', color: PAL.goldHi, w: 3 });
-        fr.text('礼貌克制（刹车）', 250, -30, { font: 'serifm', size: 24, color: PAL.goldHi });
-        fr.text('死死踩住 100%', 250, 30, { font: 'serifm', size: 30, color: PAL.ink });
+        fr.text(L('礼貌克制（刹车）', 'Politeness (Brake)'), 250, -30, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 21 : 24, color: PAL.goldHi });
+        fr.text(L('死死踩住 100%', 'Locked 100%'), 250, 30, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 26 : 30, color: PAL.ink });
       });
 
-      fr.text('累死成年人的不是工作量 · 而是假装自己永远情绪稳定', W / 2, 680, {
-        font: 'serifm', size: 30, color: PAL.goldHi, a: ss(t, b09.a, b13.a),
+      fr.text(L('累死成年人的不是工作量 · 而是假装自己永远情绪稳定', 'Exhaustion Isn’t Workload · It’s Pretending to Stay Calm'), W / 2, 680, {
+        font: isEn ? 'latinm' : 'serifm', size: 30, color: PAL.goldHi, a: ss(t, b09.a, b13.a),
       });
     });
   }
@@ -137,12 +140,12 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 460, 260 + pulse * 24, PAL.gold, 0.16 * dropK);
-      fr.text('进家门前先独处放空 · 允许自己这十五分钟不必假笑', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
-      K.nakedMetric(fr, W / 2, 475, '15 分钟缓冲带', '车里、公园长椅或安静房间摘下面具 · 让生命力自然回流', {
-        font: 'serif', size: 96, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '卸', a: 0.4 + 0.6 * dropK,
+      fr.text(L('进家门前先独处放空 · 允许自己这十五分钟不必假笑', 'Unwind Before Home · Zero Forced Smiles for 15 Minutes'), W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.goldHi });
+      K.nakedMetric(fr, W / 2, 475, L('15 分钟缓冲带', '15-Min Buffer Zone'), L('车里、公园长椅或安静房间摘下面具 · 让生命力自然回流', 'Sit Quietly in Your Car or Park · Drop the Mask & Recharge'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 80 : 96, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: L('卸', '+'), a: 0.4 + 0.6 * dropK,
       });
       if (dropK > 0.4) {
-        K.stampSeal(fr, 1525, 260, ['做', '回', '自', '己'], (dropK - 0.4) / 0.6, { hw: 38 });
+        K.stampSeal(fr, 1525, 260, L(['做', '回', '自', '己'], ['RE', 'AL']), (dropK - 0.4) / 0.6, { hw: 38 });
       }
     });
   }

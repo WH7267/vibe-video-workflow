@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,12 +36,12 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '短被子难题' },
-    { t: bt('B03').a, no: '02', zh: '帕累托最优' },
-    { t: bt('B04').a, no: '03', zh: '固定蛋糕零和线' },
-    { t: bt('B06').a, no: '04', zh: '四人宿舍顶灯冲突' },
-    { t: bt('B09').a, no: '05', zh: '苹果与面包交换' },
-    { t: bt('B14').a, no: '06', zh: '成熟即取舍' },
+    { t: 0,           no: '01', zh: L('短被子难题', 'Short Blanket') },
+    { t: bt('B03').a, no: '02', zh: L('帕累托最优', 'Pareto Optimality') },
+    { t: bt('B04').a, no: '03', zh: L('固定蛋糕零和线', 'Fixed-Cake Limit') },
+    { t: bt('B06').a, no: '04', zh: L('四人宿舍顶灯冲突', '4-Roommate Light') },
+    { t: bt('B09').a, no: '05', zh: L('苹果与面包交换', 'Apples & Bread') },
+    { t: bt('B14').a, no: '06', zh: L('成熟即取舍', 'Rank Priorities') },
   ];
 
   /* Scene 1 (B01): Giant 4-axis Polygon Radar Chart */
@@ -47,13 +49,13 @@
     const k = E.out3(seg(t, b01.a + 0.35, b01.a + 2.2));
     const fail = k > 0.55;
     fr.g({ a }, () => {
-      fr.text('想讨好每一边 · 结果必然在另一端塌陷', W / 2, 160, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('想讨好每一边 · 结果必然在另一端塌陷', 'Try to Please Every Side · Another Side Collapses'), W / 2, 160, { font: 'serifm', size: 32, color: PAL.dim });
       K.radarChart(fr, W / 2, 495, 200, [
-        { label: '自己独享利益', v: lerp(0.55, 0.96, k), fail: false },
-        { label: '满足客户挑剔', v: lerp(0.68, 0.28, k), fail },
-        { label: '顾及家人陪伴', v: lerp(0.65, 0.24, k), fail },
-        { label: '讨好所有同事', v: lerp(0.66, 0.30, k), fail },
-      ], { a, labelSize: 28, fillColor: fail ? PAL.red : PAL.gold });
+        { label: L('自己独享利益', 'Personal Gain'), v: lerp(0.55, 0.96, k), fail: false },
+        { label: L('满足客户挑剔', 'Client Demands'), v: lerp(0.68, 0.28, k), fail },
+        { label: L('顾及家人陪伴', 'Family Time'), v: lerp(0.65, 0.24, k), fail },
+        { label: L('讨好所有同事', 'Please Coworkers'), v: lerp(0.66, 0.30, k), fail },
+      ], { a, labelSize: isEn ? 24 : 28, fillColor: fail ? PAL.red : PAL.gold });
     });
   }
 
@@ -65,32 +67,33 @@
     const spanLen = 580;
     const bx = lerp(x0, x1 - spanLen, E.io3(pull));
     fr.g({ a }, () => {
-      fr.text('短被子效应 · 固定长度永远顾此失彼', W / 2, 220, { font: 'serifm', size: 34, color: PAL.dim });
+      fr.text(L('短被子效应 · 固定长度永远顾此失彼', 'Short Blanket Effect · Fixed Length Forces Trade-offs'), W / 2, 220, { font: 'serifm', size: isEn ? 30 : 34, color: PAL.dim });
       fr.line(x0 - 20, 500, x1 + 20, 500, { w: 4, color: PAL.goldLo, a: 0.7 });
       fr.line(x0 - 20, 390, x0 - 20, 520, { w: 6, color: PAL.goldLo, a: 0.8 });
       fr.rect(x0 + 8, 456, 86, 38, { r: 12, fill: '#2B1D0A', color: PAL.gold, w: 1.8 });
       fr.rect(bx, 412, spanLen, 84, { r: 16, fill: '#DFBA6B', fa: 0.34, color: PAL.goldHi, w: 3, glow: 14, glowColor: PAL.gold });
-      fr.text('固定长度短棉被', bx + spanLen / 2, 454, { font: 'serifm', size: 28, color: PAL.goldHi });
+      fr.text(L('固定长度短棉被', 'Fixed-Length Blanket'), bx + spanLen / 2, 454, { font: 'serifm', size: 28, color: PAL.goldHi });
 
-      fr.text(pull < 0.4 ? '✓ 肩膀保暖' : '✕ 肩膀受凉', x0 + 60, 585, { font: 'serifm', size: 32, color: pull < 0.4 ? PAL.goldHi : PAL.red });
-      fr.text(pull > 0.6 ? '✓ 脚底盖住' : '✕ 脚底露在冷风里', x1 - 90, 585, { font: 'serifm', size: 32, color: pull > 0.6 ? PAL.goldHi : PAL.red });
+      fr.text(pull < 0.4 ? L('✓ 肩膀保暖', '✓ Shoulders Warm') : L('✕ 肩膀受凉', '✕ Shoulders Cold'), x0 + 60, 585, { font: 'serifm', size: isEn ? 28 : 32, color: pull < 0.4 ? PAL.goldHi : PAL.red });
+      fr.text(pull > 0.6 ? L('✓ 脚底盖住', '✓ Feet Covered') : L('✕ 脚底露在冷风里', '✕ Feet Freezing'), x1 - 90, 585, { font: 'serifm', size: isEn ? 28 : 32, color: pull > 0.6 ? PAL.goldHi : PAL.red });
     });
   }
 
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'PARETO OPTIMALITY';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · WELFARE ECONOMICS',
-      zh: '帕累托最优',
-      size: 162,
-      track: 24,
-      tag: '没有不伤人的进步时 · 真正的人生选择才开始',
+      zh: L('帕累托最优', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 24,
+      tag: L('没有不伤人的进步时 · 真正的人生选择才开始', 'When Win-Win Ends, Choices Begin'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Manuale di economia politica (1906)', '维尔弗雷多·帕累托', 'PARETO OPTIMALITY', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Manuale di economia politica (1906)', L('维尔弗雷多·帕累托', 'Vilfredo Pareto'), 'PARETO OPTIMALITY', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B05): Enlarged 3D Layered Cake with Matching Proportions */
@@ -99,14 +102,14 @@
     const leftPct = Math.round(lerp(50, 72, kShift));
     const rightPct = 100 - leftPct;
     fr.g({ a }, () => {
-      fr.text('总量死锁 100% · 蛋糕边界', W / 2, 200, { font: 'serifm', size: 34, color: PAL.goldHi });
+      fr.text(L('总量死锁 100% · 蛋糕边界', 'Fixed 100% Cake · Zero-Sum Boundary'), W / 2, 200, { font: 'serifm', size: 34, color: PAL.goldHi });
       K.cakeSlice(fr, W / 2, 465, 195, leftPct / 100, 1, { a, unfair: true, sep: 16 });
-      K.nakedMetric(fr, 395, 480, `${leftPct}%`, '左边多切一寸', { size: 114, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, a });
-      K.nakedMetric(fr, 1525, 480, `${rightPct}%`, '右边盘子必少一块', {
-        size: 114, labelSize: 28, color: kShift > 0.2 ? PAL.red : PAL.dim, accent: PAL.red, a,
+      K.nakedMetric(fr, 395, 480, `${leftPct}%`, L('左边多切一寸', 'Thicker Left Slice'), { size: isEn ? 104 : 114, labelSize: isEn ? 24 : 28, color: PAL.goldHi, accent: PAL.gold, a });
+      K.nakedMetric(fr, 1525, 480, `${rightPct}%`, L('右边盘子必少一块', 'Right Plate Loses'), {
+        size: isEn ? 104 : 114, labelSize: isEn ? 24 : 28, color: kShift > 0.2 ? PAL.red : PAL.dim, accent: PAL.red, a,
       });
       if (t >= b05.a + 0.8) {
-        K.stampSeal(fr, 1540, 260, ['零', '和', '边', '界'], ss(t, b05.a + 0.8, b05.a + 1.5), { hw: 38 });
+        K.stampSeal(fr, 1540, 260, L(['零', '和', '边', '界'], ['ZE', 'RO']), ss(t, b05.a + 0.8, b05.a + 1.5), { hw: 38 });
       }
     });
   }
@@ -116,29 +119,29 @@
     const lightOn = ss(t, b07.a, b08.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     fr.g({ a }, () => {
-      fr.text('四人合住同一间大学宿舍 · 头顶只有这同一盏灯开关', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('四人合住同一间大学宿舍 · 头顶只有这同一盏灯开关', 'Four Roommates · One Room · One Overhead Light Switch'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
 
       // Room floor plan frame
       fr.rect(380, 255, 1160, 425, { r: 16, color: PAL.goldLo, w: 2.2, fill: '#0E0A07', fa: 0.75 });
       // Overhead ceiling lamp in center broadcasting radial amber glow across whole room
       fr.glow(W / 2, 325, 480 + pulse * 20, PAL.goldHi, 0.24 * lightOn);
       fr.circle(W / 2, 315, 28, { fill: PAL.goldHi, color: PAL.gold, w: 2.5, glow: 20, glowColor: PAL.gold });
-      fr.text('共 用 顶 灯（开）', W / 2, 368, { font: 'serifm', size: 22, color: PAL.goldHi });
+      fr.text(L('共 用 顶 灯（开）', 'SHARED LIGHT (ON)'), W / 2, 368, { font: 'serifm', size: 22, color: PAL.goldHi });
 
       // Left zone: 1 Desk studying late
       fr.rect(430, 425, 280, 175, { r: 10, fill: '#1D150C', color: PAL.gold, w: 2 });
-      fr.text('1 号床 · 书桌', 570, 485, { font: 'serifm', size: 28, color: PAL.goldHi });
-      fr.text('开灯复习 +1 小时', 570, 540, { font: 'serifr', size: 24, color: PAL.gold });
+      fr.text(L('1 号床 · 书桌', 'Desk #1'), 570, 485, { font: 'serifm', size: 28, color: PAL.goldHi });
+      fr.text(L('开灯复习 +1 小时', 'Study +1 hr'), 570, 540, { font: 'serifr', size: 24, color: PAL.gold });
 
       // Right zone: 3 Sleep bunks losing rest
       for (let i = 0; i < 3; i++) {
         const bx = 830 + i * 230;
         fr.rect(bx, 425, 200, 175, { r: 10, fill: '#1C0B08', color: PAL.red, w: 2 });
-        fr.text(`${i + 2} 号室友`, bx + 100, 485, { font: 'serifm', size: 26, color: PAL.ink });
-        fr.text('睡眠 -1 小时 ✕', bx + 100, 540, { font: 'serifr', size: 22, color: PAL.red });
+        fr.text(L(`${i + 2} 号室友`, `Mate #${i + 2}`), bx + 100, 485, { font: 'serifm', size: isEn ? 24 : 26, color: PAL.ink });
+        fr.text(L('睡眠 -1 小时 ✕', 'Sleep -1 hr ✕'), bx + 100, 540, { font: 'serifr', size: isEn ? 21 : 22, color: PAL.red });
       }
-      fr.text('你多占 1 小时灯光 → 室友实打实少睡 1 小时觉', W / 2, 725, {
-        font: 'serifm', size: 30, color: PAL.red, a: ss(t, b08.a, b08.a + 0.9),
+      fr.text(L('你多占 1 小时灯光 → 室友实打实少睡 1 小时觉', '1 Extra Study Hour = 1 Hour Less Sleep for Roommates'), W / 2, 725, {
+        font: 'serifm', size: isEn ? 28 : 30, color: PAL.red, a: ss(t, b08.a, b08.a + 0.9),
       });
     });
   }
@@ -150,33 +153,39 @@
     const stealK = ss(t, b13.a, b13.b - 0.3);
 
     fr.g({ a }, () => {
-      K.citation(fr, 'Vilfredo Pareto (1906) · Exchange Boundary', '苹果与面包互补交换', 'PARETO IMPROVEMENT → OPTIMAL', a);
-      fr.text(stealK > 0.2 ? '多余全部换完、手中无余粮再赔对方 → 多咬一口只能硬抢对方盘子' :
-        swapK > 0.2 ? '双方用各自多余的交换 → 两个人同时更开心（帕累托改进）' :
-          '起初：你有多余苹果，我有多余面包',
-        W / 2, 195, { font: 'serifm', size: 30, color: stealK > 0.2 ? PAL.red : PAL.goldHi });
+      K.citation(fr, 'Vilfredo Pareto (1906) · Exchange Boundary', L('苹果与面包互补交换', 'Apples & Bread Trade'), 'PARETO IMPROVEMENT → OPTIMAL', a);
+      fr.text(stealK > 0.2
+        ? L('多余全部换完、手中无余粮再赔对方 → 多咬一口只能硬抢对方盘子', 'No Spare Left to Trade → One Extra Bite Forces the Other to Lose')
+        : swapK > 0.2
+          ? L('双方用各自多余的交换 → 两个人同时更开心（帕累托改进）', 'Trading Spares Makes Both Happier (Pareto Improvement)')
+          : L('起初：你有多余苹果，我有多余面包', 'Start: You Have Spare Apples · I Have Spare Bread'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 26 : 30, color: stealK > 0.2 ? PAL.red : PAL.goldHi });
 
       // Left plate: Person A (Apple + Bread balance)
       const lx = 540, ry = 465;
       fr.circle(lx, ry, 130, { fill: '#140E09', color: PAL.gold, w: 2.5 });
-      fr.text(`苹果：${Math.round(lerp(6, 3, swapK) + stealK)} 个`, lx, ry - 24, { font: 'serifm', size: 30, color: PAL.goldHi });
-      fr.text(`面包：${Math.round(lerp(0, 3, swapK) + stealK)} 块`, lx, ry + 26, { font: 'serifm', size: 30, color: PAL.gold });
-      fr.text('你的餐盘', lx, 645, { font: 'serifm', size: 28, color: PAL.dim });
+      fr.text(L(`苹果：${Math.round(lerp(6, 3, swapK) + stealK)} 个`, `Apples: ${Math.round(lerp(6, 3, swapK) + stealK)}`), lx, ry - 24, { font: 'serifm', size: 30, color: PAL.goldHi });
+      fr.text(L(`面包：${Math.round(lerp(0, 3, swapK) + stealK)} 块`, `Bread: ${Math.round(lerp(0, 3, swapK) + stealK)}`), lx, ry + 26, { font: 'serifm', size: 30, color: PAL.gold });
+      fr.text(L('你的餐盘', 'Your Plate'), lx, 645, { font: 'serifm', size: 28, color: PAL.dim });
 
       // Right plate: Person B
       const rx = 1380;
       fr.circle(rx, ry, 130, { fill: '#140E09', color: stealK > 0.2 ? PAL.red : PAL.gold, w: 2.5 });
-      fr.text(`苹果：${Math.round(lerp(0, 3, swapK))} 个`, rx, ry - 24, { font: 'serifm', size: 30, color: PAL.goldHi });
-      fr.text(`面包：${Math.round(lerp(6, 3, swapK) - stealK)} 块`, rx, ry + 26, { font: 'serifm', size: 30, color: stealK > 0.2 ? PAL.red : PAL.gold });
-      fr.text('对方餐盘', rx, 645, { font: 'serifm', size: 28, color: PAL.dim });
+      fr.text(L(`苹果：${Math.round(lerp(0, 3, swapK))} 个`, `Apples: ${Math.round(lerp(0, 3, swapK))}`), rx, ry - 24, { font: 'serifm', size: 30, color: PAL.goldHi });
+      fr.text(L(`面包：${Math.round(lerp(6, 3, swapK) - stealK)} 块`, `Bread: ${Math.round(lerp(6, 3, swapK) - stealK)}`), rx, ry + 26, { font: 'serifm', size: 30, color: stealK > 0.2 ? PAL.red : PAL.gold });
+      fr.text(L('对方餐盘', 'Other Plate'), rx, 645, { font: 'serifm', size: 28, color: PAL.dim });
 
       // Center trade arrows / lock status
       fr.line(740, ry, 1180, ry, { w: 2.5, dash: [8, 6], color: stealK > 0.2 ? PAL.red : PAL.goldHi });
-      fr.text(stealK > 0.2 ? '无余粮可换 → 硬抢对方 -1' : lockK > 0.4 ? '多余换尽 · 天平锁死' : '双赢互换中 ↑',
-        W / 2, ry - 45, { font: 'serifm', size: 28, color: stealK > 0.2 ? PAL.red : PAL.goldHi });
+      fr.text(stealK > 0.2
+        ? L('无余粮可换 → 硬抢对方 -1', 'Zero Spares → Forced Loss -1')
+        : lockK > 0.4
+          ? L('多余换尽 · 天平锁死', 'All Spares Traded · Locked')
+          : L('双赢互换中 ↑', 'Win-Win Trading ↑'),
+        W / 2, ry - 45, { font: 'serifm', size: isEn ? 24 : 28, color: stealK > 0.2 ? PAL.red : PAL.goldHi });
 
       if (lockK > 0.5) {
-        K.stampSeal(fr, 1525, 270, ['帕', '累', '托', '最', '优'].slice(0, 4), ss(t, b12.a, b12.b), { hw: 38 });
+        K.stampSeal(fr, 1525, 270, L(['帕', '累', '托', '最', '优'].slice(0, 4), ['PE', 'AK']), ss(t, b12.a, b12.b), { hw: 38 });
       }
     });
   }
@@ -187,12 +196,12 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 430, 260 + pulse * 20, PAL.gold, 0.14);
-      fr.text('成熟，就是承认“既要、又要、还要”撞上了物理天花板', W / 2, 200, { font: 'serifm', size: 34, color: PAL.goldHi });
-      K.nakedMetric(fr, 540, 470, '1. 先做大增量', '把能双赢的帕累托改进全部拿满', {
-        font: 'serif', size: 68, labelSize: 25, color: PAL.gold, accent: PAL.gold, badge: '先',
+      fr.text(L('成熟，就是承认“既要、又要、还要”撞上了物理天花板', 'Maturity Means Accepting Real Ceilings Exist'), W / 2, 200, { font: 'serifm', size: 34, color: PAL.goldHi });
+      K.nakedMetric(fr, 540, 470, L('1. 先做大增量', '1. Capture Gains'), L('把能双赢的帕累托改进全部拿满', 'Take every painless Pareto improvement'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 68, labelSize: 25, color: PAL.gold, accent: PAL.gold, badge: L('先', '1'),
       });
-      K.nakedMetric(fr, 1380, 470, '2. 果断排序取舍', '无双赢空间时清醒承担代价', {
-        font: 'serif', size: 68, labelSize: 25, color: PAL.goldHi, accent: PAL.goldHi, badge: '后', a: 0.4 + 0.6 * rankK,
+      K.nakedMetric(fr, 1380, 470, L('2. 果断排序取舍', '2. Rank Priorities'), L('无双赢空间时清醒承担代价', 'Once at the ceiling, choose cleanly'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 68, labelSize: 25, color: PAL.goldHi, accent: PAL.goldHi, badge: L('后', '2'), a: 0.4 + 0.6 * rankK,
       });
     });
   }

@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -36,11 +38,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '咬住脚的危机' },
-    { t: bt('B03').a, no: '02', zh: '鳄鱼法则' },
-    { t: bt('B04').a, no: '03', zh: '止损非对称数学' },
-    { t: bt('B08').a, no: '04', zh: '2.5 倍损失厌恶' },
-    { t: bt('B14').a, no: '05', zh: '事前止损红线' },
+    { t: 0,           no: '01', zh: L('咬住脚的危机', 'Trapped Foot') },
+    { t: bt('B03').a, no: '02', zh: L('鳄鱼法则', 'Alligator Principle') },
+    { t: bt('B04').a, no: '03', zh: L('止损非对称数学', 'Asymmetric Loss') },
+    { t: bt('B08').a, no: '04', zh: L('2.5 倍损失厌恶', '2.5x Loss Aversion') },
+    { t: bt('B14').a, no: '05', zh: L('事前止损红线', 'Pre-Set Stop Line') },
   ];
 
   /* Scene 1 (B01): Giant Toothed Alligator Clamping Right Boot/Foot */
@@ -48,10 +50,10 @@
     const bite = E.out3(seg(t, b01.a + 0.25, b01.a + 1.45));
     fr.g({ a }, () => {
       K.alligatorBite(fr, 660, 470, 1.45, bite, 0, { color: PAL.red, a });
-      fr.text('已死死咬住右脚', 775, 250, { font: 'serifm', size: 30, color: PAL.goldHi, a: bite });
+      fr.text(L('已死死咬住右脚', 'Right Foot Clamped'), 775, 250, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi, a: bite });
       fr.line(775, 275, 775, 318, { w: 2, color: PAL.gold, a: bite });
-      K.nakedMetric(fr, 1380, 490, '别伸手', '伸手去救 → 只会连手一起咬住', {
-        font: 'serif', size: 102, labelSize: 28, color: PAL.red, accent: PAL.red, badge: '危', a: bite,
+      K.nakedMetric(fr, 1380, 490, L('别伸手', "Don't Pry!"), L('伸手去救 → 只会连手一起咬住', 'Reach In → Lose Your Hands Too'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 78 : 102, labelSize: isEn ? 25 : 28, color: PAL.red, accent: PAL.red, badge: L('危', '!'), a: bite,
       });
     });
   }
@@ -63,10 +65,10 @@
     const prog = clamp(lt / 3.4, 0, 1);
     const lost = Math.round(lerp(15, 85, E.in2(prog)));
     fr.g({ a }, () => {
-      fr.text('越用手硬扳 · 被拖进水里吞掉的本金越多', W / 2, 210, { font: 'serifm', size: 34, color: PAL.dim });
+      fr.text(L('越用手硬扳 · 被拖进水里吞掉的本金越多', 'The Harder You Fight · The More Capital You Lose'), W / 2, 210, { font: 'serifm', size: isEn ? 30 : 34, color: PAL.dim });
       K.alligatorBite(fr, 630, 480, 1.38, 1.0, handReach, { color: PAL.red, a });
-      K.nakedMetric(fr, 1380, 480, `-${lost}%`, '不肯弃靴止损 · 连本带利被拖下水', {
-        size: 112, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '吞', barPct: lost / 100, barColor: PAL.red, a,
+      K.nakedMetric(fr, 1380, 480, `-${lost}%`, L('不肯弃靴止损 · 连本带利被拖下水', 'Refusing to Quit · Dragged Deeper Under'), {
+        size: 112, labelSize: isEn ? 24 : 26, color: PAL.red, accent: PAL.red, badge: L('吞', '-'), barPct: lost / 100, barColor: PAL.red, a,
       });
     });
   }
@@ -74,17 +76,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'ALLIGATOR PRINCIPLE';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · RISK CONTROL',
-      zh: '鳄鱼法则',
-      size: 172,
-      track: 26,
-      tag: '止损不是认输 · 而是保住下一次翻盘的本金',
+      zh: L('鳄鱼法则', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 172,
+      track: isEn ? 6 : 26,
+      tag: L('止损不是认输 · 而是保住下一次翻盘的本金', 'Cut Losses · Save Capital to Fight'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Prospect Theory · Kahneman & Tversky (1979)', '止损风控铁律', 'ALLIGATOR PRINCIPLE', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Prospect Theory · Kahneman & Tversky (1979)', L('止损风控铁律', 'Stop-Loss Risk Rule'), 'ALLIGATOR PRINCIPLE', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B07): Asymmetric Recovery Cliff (-50% -> +100% AND -80% -> +400%) */
@@ -93,18 +96,18 @@
     const deepK = ss(t, b07.a, b07.a + 1.2);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
-      fr.text(deepK > 0.35 ? '硬扛到亏掉 80% → 需要暴涨 400% 才回到起点' : '止损的残酷算术 · 跌得越深越难回本',
-        W / 2, 200, { font: 'serifm', size: 34, color: deepK > 0.35 ? PAL.red : PAL.goldHi });
+      fr.text(deepK > 0.35 ? L('硬扛到亏掉 80% → 需要暴涨 400% 才回到起点', 'Hold to -80% Loss → Needs +400% Gain Just to Recover') : L('止损的残酷算术 · 跌得越深越难回本', 'The Ruthless Math of Loss · Deeper Drops Need Giants'),
+        W / 2, 200, { font: 'serifm', size: isEn ? 29 : 34, color: deepK > 0.35 ? PAL.red : PAL.goldHi });
       fr.line(W / 2, 260, W / 2, 700, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 495, deepK > 0.35 ? '-80%' : '-50%', deepK > 0.35 ? '死扛套牢 · 跌进无底深渊' : '亏掉一半本金', {
-        size: 118, labelSize: 28, color: PAL.red, accent: PAL.red, badge: '亏', a,
+      K.nakedMetric(fr, 540, 495, deepK > 0.35 ? '-80%' : '-50%', deepK > 0.35 ? L('死扛套牢 · 跌进无底深渊', 'Holding Dead Weight · Deep Pit') : L('亏掉一半本金', 'Lose Half Your Stake'), {
+        size: 118, labelSize: isEn ? 25 : 28, color: PAL.red, accent: PAL.red, badge: L('亏', '-'), a,
       });
-      K.nakedMetric(fr, 1380, 495, deepK > 0.35 ? '+400%' : '+100%', deepK > 0.35 ? '回本门槛翻了整整四倍' : '需要翻倍才回到起点', {
-        size: 118, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '难', a: 0.35 + 0.65 * mathK,
+      K.nakedMetric(fr, 1380, 495, deepK > 0.35 ? '+400%' : '+100%', deepK > 0.35 ? L('回本门槛翻了整整四倍', 'Break-Even Bar Quadrupled') : L('需要翻倍才回到起点', 'Needs +100% to Break Even'), {
+        size: 118, labelSize: isEn ? 25 : 28, color: PAL.goldHi, accent: PAL.gold, badge: L('难', '!'), a: 0.35 + 0.65 * mathK,
       });
       fr.glow(1380, 495, 130 + pulse * 20, PAL.gold, 0.12 * mathK);
       if (mathK > 0.35) {
-        K.stampSeal(fr, 1540, 265, ['立', '刻', '止', '损'], (mathK - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1540, 265, L(['立', '刻', '止', '损'], ['ST', 'OP']), (mathK - 0.35) / 0.65, { hw: 38 });
       }
     });
   }
@@ -115,8 +118,8 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     const tilt = lerp(0, 0.24, E.out3(ss(t, b09.a, b09.a + 1.5)));
     fr.g({ a }, () => {
-      K.citation(fr, 'Daniel Kahneman · Prospect Theory (1979)', '卡尼曼损失厌恶', 'LOSS AVERSION 2.5×', a);
-      fr.text('人面对亏损的刺痛感，足足是同等盈利快乐的 2.5 倍', W / 2, 195, { font: 'serifm', size: 32, color: PAL.red });
+      K.citation(fr, 'Daniel Kahneman · Prospect Theory (1979)', L('卡尼曼损失厌恶', 'Kahneman Loss Aversion'), 'LOSS AVERSION 2.5×', a);
+      fr.text(L('人面对亏损的刺痛感，足足是同等盈利快乐的 2.5 倍', 'Losses Hurt 2.5× More Than Equal Gains Feel Good'), W / 2, 195, { font: 'serifm', size: isEn ? 29 : 32, color: PAL.red });
 
       // Tilted balance scale
       fr.line(960, 380, 960, 600, { w: 4, color: PAL.gold });
@@ -124,15 +127,15 @@
         fr.line(-340, 0, 340, 0, { w: 4, color: PAL.goldHi });
         fr.line(-280, 0, -280, 38, { w: 2, color: PAL.red });
         fr.circle(-280, 96, 62, { color: PAL.red, fill: '#240B07', w: 3 });
-        fr.text('-100 亏损痛感', -280, 96, { font: 'serifm', size: 22, color: PAL.red });
-        fr.text('2.5× 重量', -280, 182, { font: 'serifm', size: 24, color: PAL.red });
+        fr.text(L('-100 亏损痛感', '-100 Loss'), -280, 96, { font: 'serifm', size: isEn ? 20 : 22, color: PAL.red });
+        fr.text(L('2.5× 重量', '2.5× Pain'), -280, 182, { font: 'serifm', size: 24, color: PAL.red });
 
         fr.line(280, 0, 280, 38, { w: 2, color: PAL.gold });
         fr.circle(280, 82, 44, { color: PAL.goldHi, fill: '#1C140A', w: 2.5 });
-        fr.text('+100 盈利', 280, 82, { font: 'serifm', size: 20, color: PAL.goldHi });
+        fr.text(L('+100 盈利', '+100 Gain'), 280, 82, { font: 'serifm', size: isEn ? 15 : 20, color: PAL.goldHi });
       });
       fr.glow(680, 480, 120 + pulse * 18, PAL.red, 0.14 * scaleK);
-      fr.text('不卖出就假装“还没亏”，其实是用本金替面子买单', W / 2, 680, { font: 'serifm', size: 28, color: PAL.goldHi, a: 0.4 + 0.6 * scaleK });
+      fr.text(L('不卖出就假装“还没亏”，其实是用本金替面子买单', 'Hiding From Paper Losses Pays for Ego With Real Capital'), W / 2, 680, { font: 'serifm', size: isEn ? 26 : 28, color: PAL.goldHi, a: 0.4 + 0.6 * scaleK });
     });
   }
 
@@ -142,16 +145,16 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 470, 260 + pulse * 20, PAL.gold, 0.14 * cutK);
-      fr.text('防住鳄鱼咬死的唯一办法 · 下水前先画死“事前止损红线”', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('防住鳄鱼咬死的唯一办法 · 下水前先画死“事前止损红线”', 'Beat the Jaws · Draw an Unbreakable Stop-Loss Line Upfront'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
 
       fr.line(340, 520, 1580, 520, { w: 3, dash: [12, 8], color: PAL.red });
-      fr.text('事前止损红线：钱 · 时间 · 情绪上限', 960, 565, { font: 'serifm', size: 26, color: PAL.red });
+      fr.text(L('事前止损红线：钱 · 时间 · 情绪上限', 'Stop-Loss Line: Money · Time · Emotional Limits'), 960, 565, { font: 'serifm', size: 26, color: PAL.red });
 
-      K.nakedMetric(fr, 960, 385, '果断脱靴撤离', '触及红线二话不说立刻掉头 · 保住下次翻盘的九成筹码', {
-        font: 'serif', size: 78, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '生', a: 0.4 + 0.6 * cutK,
+      K.nakedMetric(fr, 960, 385, L('果断脱靴撤离', 'Slip the Boot & Walk'), L('触及红线二话不说立刻掉头 · 保住下次翻盘的九成筹码', 'Hit the Line & Walk Immediately · Save 90% for Next Fight'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 64 : 78, labelSize: isEn ? 24 : 28, color: PAL.goldHi, accent: PAL.gold, badge: L('生', '+'), a: 0.4 + 0.6 * cutK,
       });
       if (cutK > 0.35) {
-        K.stampSeal(fr, 1525, 265, ['果', '断', '止', '损'], (cutK - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1525, 265, L(['果', '断', '止', '损'], ['EX', 'IT']), (cutK - 0.35) / 0.65, { hw: 38 });
       }
     });
   }

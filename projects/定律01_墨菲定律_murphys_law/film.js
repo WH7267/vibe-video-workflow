@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -36,11 +38,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '偏偏没带伞' },
-    { t: bt('B03').a, no: '02', zh: '墨菲定律' },
-    { t: bt('B04').a, no: '03', zh: '16 个装反传感器' },
-    { t: bt('B08').a, no: '04', zh: '86.6% 数学必然' },
-    { t: bt('B14').a, no: '05', zh: '防呆设计与双备份' },
+    { t: 0,           no: '01', zh: L('偏偏没带伞', 'No Umbrella') },
+    { t: bt('B03').a, no: '02', zh: L('墨菲定律', "Murphy's Law") },
+    { t: bt('B04').a, no: '03', zh: L('16 个装反传感器', '16 Reversed Sensors') },
+    { t: bt('B08').a, no: '04', zh: L('86.6% 数学必然', '86.6% Math Certainty') },
+    { t: bt('B14').a, no: '05', zh: L('防呆设计与双备份', 'Error-Proof & Backups') },
   ];
 
   /* Scene 1 (B01): Umbrella under clear sun vs empty hand under downpour */
@@ -51,7 +53,7 @@
       const lx = W / 2 - 330;
       fr.arc(lx, 410, 82, Math.PI, 0, { w: 3.5, color: PAL.goldHi });
       fr.line(lx, 328, lx, 505, { w: 2.8, color: PAL.gold });
-      fr.text('带伞出门 · 万里无云', lx, 575, { font: 'serifm', size: 28, color: PAL.goldHi });
+      fr.text(L('带伞出门 · 万里无云', 'Umbrella Packed · Clear Skies'), lx, 575, { font: 'serifm', size: isEn ? 26 : 28, color: PAL.goldHi });
 
       const rx = W / 2 + 330;
       for (let i = 0; i < 20; i++) {
@@ -59,7 +61,7 @@
         const py = 265 + ((hash(i * 19 + 5) * 250 + t * 440) % 250);
         fr.line(px, py, px - 6, py + 24, { w: 2.2, color: PAL.red, a: 0.78 * k });
       }
-      fr.text('偏偏忘带 · 暴雨倾盆', rx, 575, { font: 'serifm', size: 28, color: PAL.red, a: k });
+      fr.text(L('偏偏忘带 · 暴雨倾盆', 'Left at Home · Heavy Downpour'), rx, 575, { font: 'serifm', size: isEn ? 26 : 28, color: PAL.red, a: k });
     });
   }
 
@@ -68,7 +70,7 @@
     const lt = Math.max(0, t - b02.a);
     const crackK = E.out3(seg(lt, 1.5, 2.3));
     fr.g({ a }, () => {
-      fr.text('摘下保护壳的一秒 · 防护窗口归零', W / 2, 220, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('摘下保护壳的一秒 · 防护窗口归零', 'Case Off for One Second · Zero Protection'), W / 2, 220, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.dim });
       fr.rect(W / 2 - 96, 290, 192, 340, { r: 22, color: crackK > 0.2 ? PAL.red : PAL.gold, w: 3, fill: '#0E0A07' });
       if (crackK < 0.8) {
         fr.rect(W / 2 - 110, 276, 220, 368, { r: 28, color: PAL.goldHi, w: 2, a: 1 - crackK });
@@ -77,7 +79,7 @@
         K.luminaBranch(fr, [[W / 2 - 78, 330], [W / 2 - 18, 420], [W / 2 + 38, 468], [W / 2 + 80, 600]], crackK, {
           color: PAL.red, w: 3.2,
         });
-        K.stampSeal(fr, W / 2 + 280, 440, ['裸', '奔', '碎', '屏'], crackK, { hw: 36 });
+        K.stampSeal(fr, W / 2 + 280, 440, L(['裸', '奔', '碎', '屏'], ['FA', 'IL']), crackK, { hw: 36 });
       }
     });
   }
@@ -85,17 +87,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = "MURPHY'S LAW";
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · SYSTEMS & PROBABILITY',
-      zh: '墨菲定律',
-      size: 162,
-      track: 26,
-      tag: '它从不诅咒任何人 · 只是在惩罚侥幸心理',
+      zh: L('墨菲定律', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 26,
+      tag: L('它从不诅咒任何人 · 只是在惩罚侥幸心理', 'No Curse · Punishing Wishful Thinking'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'MX981 Rocket Sled Test (1949)', '爱德华·墨菲', 'MURPHY’S LAW', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'MX981 Rocket Sled Test (1949)', L('爱德华·墨菲', 'Edward A. Murphy Jr.'), 'MURPHY’S LAW', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B07): Rocket Sled Track + 16 Sensors all wired backward -> 0.00 reading */
@@ -104,8 +107,8 @@
     const flipAll = ss(t, b06.a, b06.a + 1.2);
     const quoteK = ss(t, b07.a, b07.a + 1.0);
     fr.g({ a }, () => {
-      K.citation(fr, 'Edwards AFB · MX981 Test (1949)', '爱德华兹空军基地', '16 SENSORS REVERSED', a);
-      fr.text('1949 年 MX981 火箭雪橇 · 16 组安全带传感器', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      K.citation(fr, 'Edwards AFB · MX981 Test (1949)', L('爱德华兹空军基地', 'Edwards Air Force Base'), '16 SENSORS REVERSED', a);
+      fr.text(L('1949 年 MX981 火箭雪橇 · 16 组安全带传感器', '1949 MX981 Rocket Sled · 16 Harness Sensors'), W / 2, 195, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.goldHi });
 
       // Rocket sled rail + nose cone passing cleanly above sensors
       fr.line(300, 275, 1620, 275, { w: 2, color: PAL.faint });
@@ -120,11 +123,11 @@
         const isBad = flipAll > i / 16;
         const c = isBad ? PAL.red : PAL.gold;
         fr.circle(sx, sy, 26, { color: c, w: 2.2, fill: isBad ? '#240B07' : '#171008' });
-        fr.text(isBad ? '反' : '正', sx, sy + 1, { font: 'serifm', size: 22, color: c });
+        fr.text(isBad ? L('反', 'REV') : L('正', 'OK'), sx, sy + 1, { font: isEn ? 'mono' : 'serifm', size: isEn ? 17 : 22, color: c });
       }
-      K.nakedMetric(fr, W / 2, 625, flipAll > 0.5 ? '0.00' : '待测',
-        quoteK > 0.3 ? '只要存在做错的接法，迟早有人会全装反' : (flipAll > 0.5 ? '16 个传感器全部装反 · 读数彻底归零' : '每个接头都有正反两种接法'), {
-          size: 96, labelSize: 28, color: flipAll > 0.5 ? PAL.red : PAL.dim, accent: PAL.red,
+      K.nakedMetric(fr, W / 2, 625, flipAll > 0.5 ? '0.00' : L('待测', 'READY'),
+        quoteK > 0.3 ? L('只要存在做错的接法，迟早有人会全装反', 'If it can be wired wrong, someone eventually will') : (flipAll > 0.5 ? L('16 个传感器全部装反 · 读数彻底归零', 'All 16 Sensors Wired Backward · Zero Reading') : L('每个接头都有正反两种接法', 'Two Ways to Plug Every Sensor')), {
+          size: isEn && flipAll <= 0.5 ? 72 : 96, labelSize: isEn ? 26 : 28, color: flipAll > 0.5 ? PAL.red : PAL.dim, accent: PAL.red,
         });
     });
   }
@@ -135,8 +138,8 @@
     const shakeK = ss(t, b11.a, b13.a);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
-      K.citation(fr, 'P = 1 - (1 - 0.01)^N', '复合概率与记忆偏误', 'PROBABILITY INEVITABILITY', a);
-      fr.text('并非玄学诅咒 · 1% 的漏洞重复 200 次就会变成大概率灾难', W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      K.citation(fr, 'P = 1 - (1 - 0.01)^N', L('复合概率与记忆偏误', 'Compound Odds & Memory Bias'), 'PROBABILITY INEVITABILITY', a);
+      fr.text(L('并非玄学诅咒 · 1% 的漏洞重复 200 次就会变成大概率灾难', 'Not a Curse · A 1% Flaw Repeated 200 Times Becomes Likely'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
 
       // Left exponential cumulative risk curve
       const gx = 320, gy = 610, gw = 580, gh = 290;
@@ -149,12 +152,12 @@
         pts.push([gx + u * gw, gy - p * gh]);
       }
       K.luminaBranch(fr, pts, 1, { color: PAL.red, w: 3.5 });
-      fr.text('N = 200 次重复', gx + gw - 70, gy + 32, { font: 'serifr', size: 22, color: PAL.dim });
+      fr.text(L('N = 200 次重复', 'N = 200 Repetitions'), gx + gw - (isEn ? 105 : 70), gy + 32, { font: 'serifr', size: 22, color: PAL.dim });
 
       // Right 86.6% KPI & Anxiety reinforcement note
       K.nakedMetric(fr, 1340, 420, `${(86.6 * Math.max(0.15, curveK)).toFixed(1)}%`,
-        shakeK > 0.25 ? '越害怕失误越手抖 · 侥幸心理罚单' : '1% 小隐患在 200 次重复后的必然暴雷率', {
-          size: 112, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '爆', a,
+        shakeK > 0.25 ? L('越害怕失误越手抖 · 侥幸心理罚单', 'Fear Makes Hands Shake · Wishful Thinking Tax') : L('1% 小隐患在 200 次重复后的必然暴雷率', 'Failure Odds After 200 Tries at 1% Risk'), {
+          size: 112, labelSize: isEn ? 24 : 26, color: PAL.red, accent: PAL.red, badge: L('爆', '!'), a,
         });
       fr.glow(1340, 420, 120 + pulse * 18, PAL.red, 0.12 * curveK);
     });
@@ -166,23 +169,23 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 465, 250 + pulse * 20, PAL.gold, 0.14 * fixK);
-      fr.text('别祈祷风平浪静 · 像工程师一样在船底备好救生艇', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('别祈祷风平浪静 · 像工程师一样在船底备好救生艇', "Don't Pray for Calm Seas · Pack a Lifeboat Like an Engineer"), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
 
       const cards = [
-        { x: 420, badge: '一', title: '防呆物理接口', desc: '只留唯一正确接法 · 装反插不进' },
-        { x: 960, badge: '二', title: '核心双备份', desc: '把单点失误概率压低到万分之一' },
-        { x: 1500, badge: '三', title: '起飞检查清单', desc: '用白纸黑字流程杜绝侥幸' },
+        { x: 420, badge: L('一', '1'), title: L('防呆物理接口', 'Error-Proof'), desc: L('只留唯一正确接法 · 装反插不进', 'One way to plug · impossible backward') },
+        { x: 960, badge: L('二', '2'), title: L('核心双备份', '2× Backups'), desc: L('把单点失误概率压低到万分之一', 'Cut single-point risk to 1 in 10,000') },
+        { x: 1500, badge: L('三', '3'), title: L('起飞检查清单', 'Checklists'), desc: L('用白纸黑字流程杜绝侥幸', 'Written steps beat wishful memory') },
       ];
       for (let i = 0; i < cards.length; i++) {
         const c = cards[i];
         const ca = ss(t, b14.a + i * 1.1, b14.a + i * 1.1 + 0.8);
         K.nakedMetric(fr, c.x, 470, c.title, c.desc, {
-          font: 'serif', size: 54, labelSize: 24, color: PAL.goldHi, accent: PAL.gold, badge: c.badge,
+          font: isEn ? 'latinm' : 'serif', size: isEn ? 44 : 54, labelSize: isEn ? 21 : 24, color: PAL.goldHi, accent: PAL.gold, badge: c.badge,
           a: Math.max(0.25, ca) * a,
         });
       }
       if (fixK > 0.3) {
-        K.stampSeal(fr, 1525, 270, ['万', '无', '一', '失'], (fixK - 0.3) / 0.7, { hw: 38 });
+        K.stampSeal(fr, 1525, 270, L(['万', '无', '一', '失'], ['SA', 'FE']), (fixK - 0.3) / 0.7, { hw: 38 });
       }
     });
   }

@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -35,11 +37,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '为什么爱排队' },
-    { t: bt('B03').a, no: '02', zh: '羊群效应' },
-    { t: bt('B05').a, no: '03', zh: '阿希线段实验' },
-    { t: bt('B09').a, no: '04', zh: '远古合群本能' },
-    { t: bt('B15').a, no: '05', zh: '十秒冷却一问' },
+    { t: 0,           no: '01', zh: L('为什么爱排队', 'Why Crowd Lines') },
+    { t: bt('B03').a, no: '02', zh: L('羊群效应', 'Herd Mentality') },
+    { t: bt('B05').a, no: '03', zh: L('阿希线段实验', 'Asch Line Study') },
+    { t: bt('B09').a, no: '04', zh: L('远古合群本能', 'Savanna Instinct') },
+    { t: bt('B15').a, no: '05', zh: L('十秒冷却一问', '10-Sec Pause') },
   ];
 
   /* Scene 1 (B01): Two identical shops — Empty A vs Queued B */
@@ -47,9 +49,11 @@
     const k = E.out3(seg(t, b01.a + 0.3, b01.a + 2.0));
     fr.g({ a }, () => {
       fr.line(W / 2, 230, W / 2, 660, { w: 1.2, color: PAL.faint });
-      K.nakedMetric(fr, W / 2 - 330, 445, '0 人', '面馆 A · 味道相同却门可罗雀', { color: PAL.dim, accent: PAL.faint, a });
-      K.nakedMetric(fr, W / 2 + 330, 445, `${Math.round(5 + k * 23)} 人`, '面馆 B · 5 人起队引爆全街跟风', {
-        color: PAL.goldHi, accent: PAL.gold, badge: '挤', a,
+      K.nakedMetric(fr, W / 2 - 330, 445, L('0 人', '0 Waiting'), L('面馆 A · 味道相同却门可罗雀', 'Shop A · Identical Food, Empty Seats'), {
+        font: isEn ? 'latinm' : 'latinl', size: isEn ? 72 : 104, labelSize: isEn ? 22 : 24, color: PAL.dim, accent: PAL.faint, a,
+      });
+      K.nakedMetric(fr, W / 2 + 330, 445, L(`${Math.round(5 + k * 23)} 人`, `${Math.round(5 + k * 23)} in Line`), L('面馆 B · 5 人起队引爆全街跟风', 'Shop B · 5 Strangers Trigger a Crowd'), {
+        font: isEn ? 'latinm' : 'latinl', size: isEn ? 72 : 104, labelSize: isEn ? 22 : 24, color: PAL.goldHi, accent: PAL.gold, badge: L('挤', '+'), a,
       });
     });
   }
@@ -59,7 +63,7 @@
     const lt = Math.max(0, t - b02.a);
     const snap = E.out3(seg(lt, 0.3, 2.8));
     fr.g({ a }, () => {
-      fr.text('抄作业按键 · 路人自动并入队伍末尾', W / 2, 225, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('抄作业按键 · 路人自动并入队伍末尾', 'Copy-the-Crowd Switch · Strangers Snap Into Line'), W / 2, 225, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.dim });
       for (let i = 0; i < 8; i++) {
         const targetX = 520 + i * 125;
         const startY = i < 5 ? 430 : lerp(280 + (i - 5) * 90, 430, snap);
@@ -68,24 +72,25 @@
           color: i < 5 ? PAL.gold : PAL.red, w: 2.2, fill: i < 5 ? '#1B1308' : '#240B07',
         });
       }
-      fr.text('人多 ≠ 更好，只是脑子偷了懒', W / 2, 585, { font: 'serifm', size: 28, color: PAL.red, a: ss(lt, 1.4, 2.5) });
+      fr.text(L('人多 ≠ 更好，只是脑子偷了懒', 'Crowded ≠ Better · Just Lazy Brains'), W / 2, 585, { font: 'serifm', size: 28, color: PAL.red, a: ss(lt, 1.4, 2.5) });
     });
   }
 
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'HERD MENTALITY';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · SOCIAL PSYCHOLOGY',
-      zh: '羊群效应',
-      size: 162,
-      track: 26,
-      tag: '从众是大脑最省力的偷懒 · 往往也最昂贵',
+      zh: L('羊群效应', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 26,
+      tag: L('从众是大脑最省力的偷懒 · 往往也最昂贵', 'Lazy Shortcut · Most Expensive Choice'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Asch Conformity Experiments (1951)', '所罗门·阿希', 'HERD MENTALITY', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Asch Conformity Experiments (1951)', L('所罗门·阿希', 'Solomon Asch'), 'HERD MENTALITY', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B08): Asch Line-Length Experiment & 75% Peer Conformity */
@@ -94,21 +99,21 @@
     const peerK = ss(t, b07.a, b08.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     fr.g({ a }, () => {
-      K.citation(fr, 'Solomon Asch (1951) · Group Pressure', '阿希线段实验', '75% CONFORMITY', a);
-      fr.text('1951 阿希线段实验 · 超过 75% 参与者违背亲眼所见跟着喊错', W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      K.citation(fr, 'Solomon Asch (1951) · Group Pressure', L('阿希线段实验', 'Asch Line Experiment'), '75% CONFORMITY', a);
+      fr.text(L('1951 阿希线段实验 · 超过 75% 参与者违背亲眼所见跟着喊错', '1951 Asch Study · 75% Denied Their Own Eyes to Fit In'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
 
       fr.line(480, 560, 480, 310, { w: 12, color: PAL.goldHi });
-      fr.text('标准线', 480, 610, { font: 'serifm', size: 24, color: PAL.goldHi });
+      fr.text(L('标准线', 'Target'), 480, 610, { font: 'serifm', size: 24, color: PAL.goldHi });
 
       const heights = [120, 250, 165];
       for (let i = 0; i < 3; i++) {
         const lx = 760 + i * 165;
         const match = i === 1;
         fr.line(lx, 560, lx, 560 - heights[i], { w: 12, color: match ? PAL.gold : PAL.red, a: 0.25 + 0.75 * showLines });
-        fr.text(match ? '真一样' : '明显短', lx, 610, { font: 'serifr', size: 22, color: match ? PAL.gold : PAL.red, a: showLines });
+        fr.text(match ? L('真一样', 'Match') : L('明显短', 'Shorter'), lx, 610, { font: 'serifr', size: 22, color: match ? PAL.gold : PAL.red, a: showLines });
       }
-      K.nakedMetric(fr, 1430, 460, `${Math.round(lerp(15, 75, peerK))}%`, '被演员齐声喊错带偏的比例', {
-        size: 112, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '从', a: 0.35 + 0.65 * peerK,
+      K.nakedMetric(fr, 1430, 460, `${Math.round(lerp(15, 75, peerK))}%`, L('被演员齐声喊错带偏的比例', 'Echoed Wrong Answer Under Pressure'), {
+        size: 112, labelSize: isEn ? 23 : 26, color: PAL.red, accent: PAL.red, badge: L('从', '%'), a: 0.35 + 0.65 * peerK,
       });
       fr.glow(1430, 460, 110 + pulse * 18, PAL.red, 0.12 * peerK);
     });
@@ -119,7 +124,7 @@
     const hypeK = ss(t, b11.a, b13.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
-      fr.text('荒野里合群等于安全，现代商家却用假排队和刷单收割本能', W / 2, 195, { font: 'serifm', size: 30, color: PAL.red });
+      fr.text(L('荒野里合群等于安全，现代商家却用假排队和刷单收割本能', 'Tribe = Safety Once · Today Fake Queues Harvest Instinct'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.red });
       // Cliff step illustration with rushing dots
       fr.line(320, 420, 1180, 420, { w: 4, color: PAL.gold });
       fr.line(1180, 420, 1260, 650, { w: 4, color: PAL.red });
@@ -128,8 +133,8 @@
         const py = px > 1180 ? lerp(420, 630, (px - 1180) / 80) : 395;
         fr.circle(px, py, 16, { color: px > 1050 ? PAL.red : PAL.goldHi, fill: '#1C140A', w: 2.5 });
       }
-      fr.text('蒙眼狂奔的羊群', 740, 355, { font: 'serifm', size: 26, color: PAL.gold });
-      fr.text('悬崖就在前方', 1420, 560, { font: 'serifm', size: 30, color: PAL.red, a: 0.4 + 0.6 * hypeK });
+      fr.text(L('蒙眼狂奔的羊群', 'Blindfolded Herd'), 740, 355, { font: 'serifm', size: 26, color: PAL.gold });
+      fr.text(L('悬崖就在前方', 'Cliff Ahead'), 1420, 560, { font: 'serifm', size: 30, color: PAL.red, a: 0.4 + 0.6 * hypeK });
       fr.glow(1260, 520, 120 + pulse * 20, PAL.red, 0.14 * hypeK);
     });
   }
@@ -140,20 +145,20 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 470, 260 + pulse * 20, PAL.gold, 0.14 * coolK);
-      fr.text('可以走在同一条路上 · 绝不把人生方向盘交给人群', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('可以走在同一条路上 · 绝不把人生方向盘交给人群', 'Walk Beside the Crowd · Never Hand Over Your Wheel'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
 
       // Steering wheel glyph left
       fr.circle(540, 470, 125, { color: PAL.goldHi, w: 4 });
       fr.circle(540, 470, 32, { color: PAL.gold, w: 3, fill: '#1B1308' });
       fr.line(415, 470, 665, 470, { w: 4, color: PAL.gold });
       fr.line(540, 470, 540, 595, { w: 4, color: PAL.gold });
-      fr.text('拿回方向盘', 540, 645, { font: 'serifm', size: 26, color: PAL.goldHi });
+      fr.text(L('拿回方向盘', 'Take the Wheel'), 540, 645, { font: 'serifm', size: 26, color: PAL.goldHi });
 
-      K.nakedMetric(fr, 1260, 470, '10 秒冷却键', '无人知道且无人点赞时，我还会选它吗？', {
-        font: 'serif', size: 78, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '醒', a: 0.4 + 0.6 * coolK,
+      K.nakedMetric(fr, 1260, 470, L('10 秒冷却键', '10-Sec Pause'), L('无人知道且无人点赞时，我还会选它吗？', 'If Nobody Knew or Applauded, Would I Still Pick It?'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 78, labelSize: isEn ? 23 : 28, color: PAL.goldHi, accent: PAL.gold, badge: L('醒', '!'), a: 0.4 + 0.6 * coolK,
       });
       if (coolK > 0.35) {
-        K.stampSeal(fr, 1525, 265, ['独', '立', '判', '断'], (coolK - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1525, 265, L(['独', '立', '判', '断'], ['FR', 'EE']), (coolK - 0.35) / 0.65, { hw: 38 });
       }
     });
   }

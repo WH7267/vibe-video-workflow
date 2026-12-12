@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,11 +36,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '滑到饿着睡着' },
-    { t: bt('B03').a, no: '02', zh: '选择瘫痪' },
-    { t: bt('B04').a, no: '03', zh: '艾扬格果酱实验' },
-    { t: bt('B08').a, no: '04', zh: '滑动透支快乐沙漏' },
-    { t: bt('B14').a, no: '05', zh: '三选一规则解药' },
+    { t: 0,           no: '01', zh: L('滑到饿着睡着', 'Scrolling Hungry') },
+    { t: bt('B03').a, no: '02', zh: L('选择瘫痪', 'Choice Overload') },
+    { t: bt('B04').a, no: '03', zh: L('艾扬格果酱实验', 'The Jam Study') },
+    { t: bt('B08').a, no: '04', zh: L('滑动透支快乐沙漏', 'Draining Joy Hourglass') },
+    { t: bt('B14').a, no: '05', zh: L('三选一规则解药', 'Rule of Three') },
   ];
 
   /* Scene 1 (B01): Food App Scrolling 60 mins -> 0 Orders Placed */
@@ -46,13 +48,13 @@
     const k = clamp((t - b01.a) / Math.max(1.5, b01.b - b01.a - 0.3), 0, 1);
     const mins = Math.round(lerp(1, 60, k));
     fr.g({ a }, () => {
-      fr.text('外卖软件深夜挑选现场', W / 2, 200, { font: 'serifm', size: 34, color: PAL.dim });
+      fr.text(L('外卖软件深夜挑选现场', 'Late-Night Food App Scrolling'), W / 2, 200, { font: isEn ? 'latinm' : 'serifm', size: 34, color: PAL.dim });
       fr.line(W / 2, 260, W / 2, 680, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 480, `${mins} min`, '反复对比划了整整一小时', {
-        size: 112, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '刷', a,
+      K.nakedMetric(fr, 540, 480, `${mins} min`, L('反复对比划了整整一小时', 'Scrolled Endless Menus for 1 Hour'), {
+        size: 112, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: L('刷', '~'), a,
       });
-      K.nakedMetric(fr, 1380, 480, '0 单', '最后关掉手机饿着睡着', {
-        size: 112, labelSize: 28, color: PAL.red, accent: PAL.red, badge: '饿', a: ss(k, 0.4, 0.9),
+      K.nakedMetric(fr, 1380, 480, L('0 单', '0 Orders'), L('最后关掉手机饿着睡着', 'Locked Phone & Went to Bed Hungry'), {
+        font: isEn ? 'latinm' : 'latinl', size: isEn ? 96 : 112, labelSize: 28, color: PAL.red, accent: PAL.red, badge: L('饿', '0'), a: ss(k, 0.4, 0.9),
       });
     });
   }
@@ -62,14 +64,14 @@
     const lt = Math.max(0, t - b02.a);
     const k = clamp(lt / 3.0, 0, 1);
     fr.g({ a }, () => {
-      fr.text('无数备选反复横向对比 · 注意力带宽归零', W / 2, 195, { font: 'serifm', size: 34, color: PAL.dim });
+      fr.text(L('无数备选反复横向对比 · 注意力带宽归零', 'Endless Menu Comparisons · Decision Bandwidth Crashes'), W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 34, color: PAL.dim });
       for (let i = 0; i < 12; i++) {
         const bx = 360 + (i % 6) * 240;
         const by = 325 + Math.floor(i / 6) * 125;
         fr.rect(bx - 92, by - 40, 184, 80, { r: 10, color: PAL.faint, w: 2, fill: '#120C08' });
-        fr.text(`备选店 #${i + 1}`, bx, by, { font: 'serifr', size: 24, color: PAL.dim });
+        fr.text(L(`备选店 #${i + 1}`, `Option #${i + 1}`), bx, by, { font: isEn ? 'latin' : 'serifr', size: isEn ? 22 : 24, color: PAL.dim });
       }
-      K.nakedMetric(fr, W / 2, 625, `${Math.round(lerp(95, 5, k))}%`, '剩余大脑决策能量', {
+      K.nakedMetric(fr, W / 2, 625, `${Math.round(lerp(95, 5, k))}%`, L('剩余大脑决策能量', 'Remaining Decision Energy'), {
         size: 86, labelSize: 24, color: PAL.red, accent: PAL.red, barPct: lerp(0.95, 0.05, k), barW: 440, barColor: PAL.red, a,
       });
     });
@@ -78,17 +80,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'CHOICE OVERLOAD';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · PARADOX OF CHOICE',
-      zh: '选择瘫痪',
-      size: 172,
-      track: 26,
-      tag: '选项越多 · 在挑选路上就把快乐提前花光了',
+      zh: L('选择瘫痪', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 172,
+      track: isEn ? 6 : 26,
+      tag: L('选项越多 · 在挑选路上就把快乐提前花光了', 'Too Many Choices Burn Your Joy Upfront'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'The Jam Study · Iyengar & Lepper (2000)', '艾扬格果酱实验', 'CHOICE OVERLOAD', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'The Jam Study · Iyengar & Lepper (2000)', L('艾扬格果酱实验', 'Iyengar & Lepper'), 'CHOICE OVERLOAD', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B07): Supermarket Jam Tasting Table (24 Jars = 3% Buy vs 6 Jars = 30% Buy!) */
@@ -99,7 +102,7 @@
       fr.rect(jx - 20, jy - 20, 40, 44, { r: 6, fill: '#190E08', color: col, w: 1.8 });
     };
     fr.g({ a }, () => {
-      fr.text('2000 哥伦比亚大学“果酱实验” · 真实掏钱购买率', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('2000 哥伦比亚大学“果酱实验” · 真实掏钱购买率', '2000 Columbia Jam Study · Real Purchase Rate'), W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.goldHi });
       fr.line(W / 2, 240, W / 2, 720, { w: 1.4, color: PAL.faint });
 
       // Left: 24 Jars grid + 3%
@@ -108,16 +111,16 @@
           drawJar(335 + c * 82, 310 + r * 72, PAL.red);
         }
       }
-      K.nakedMetric(fr, 540, 560, '3%', '摆 24 种口味（×2）→ 仅 3% 掏钱买单', {
-        size: 108, labelSize: 24, color: PAL.red, accent: PAL.red, badge: '瘫', barPct: 0.08, barW: 320, barColor: PAL.red, a,
+      K.nakedMetric(fr, 540, 560, '3%', L('摆 24 种口味（×2）→ 仅 3% 掏钱买单', '24 Jam Flavors → Only 3% Bought'), {
+        size: 108, labelSize: 24, color: PAL.red, accent: PAL.red, badge: L('瘫', '!'), barPct: 0.08, barW: 320, barColor: PAL.red, a,
       });
 
       // Right: 6 Jars neat row + 30%
       for (let c = 0; c < 6; c++) {
         drawJar(1175 + c * 82, 345, PAL.goldHi);
       }
-      K.nakedMetric(fr, 1380, 560, '30%', '砍到只剩 6 种口味 → 购买率暴涨 10 倍', {
-        size: 108, labelSize: 24, color: PAL.goldHi, accent: PAL.gold, badge: '买', barPct: 0.85 * k6, barW: 320, barColor: PAL.goldHi, a: 0.3 + 0.7 * k6,
+      K.nakedMetric(fr, 1380, 560, '30%', L('砍到只剩 6 种口味 → 购买率暴涨 10 倍', 'Cut to 6 Flavors → 30% Bought (10×)'), {
+        size: 108, labelSize: 24, color: PAL.goldHi, accent: PAL.gold, badge: L('买', '+'), barPct: 0.85 * k6, barW: 320, barColor: PAL.goldHi, a: 0.3 + 0.7 * k6,
       });
     });
   }
@@ -128,17 +131,18 @@
     const ghostK = ss(t, b12.a, b13.b);
 
     fr.g({ a }, () => {
-      K.citation(fr, 'Anticipatory Dopamine · Barry Schwartz (2004)', '寻找奖赏劫持体验奖赏', '99 GHOST REGRETS', a);
-      fr.text(ghostK > 0.3 ? '手里端着这碗面 · 身后站着 99 个没选的美食幽灵盯着你' :
-        '每往下划一屏，你的“期待快乐沙漏”就提前漏光一截',
-        W / 2, 195, { font: 'serifm', size: 30, color: PAL.red });
+      K.citation(fr, 'Anticipatory Dopamine · Barry Schwartz (2004)', L('寻找奖赏劫持体验奖赏', 'Barry Schwartz (2004)'), '99 GHOST REGRETS', a);
+      fr.text(ghostK > 0.3
+        ? L('手里端着这碗面 · 身后站着 99 个没选的美食幽灵盯着你', 'Eating Your Noodles · 99 Unchosen Meals Haunt You')
+        : L('每往下划一屏，你的“期待快乐沙漏”就提前漏光一截', 'Every Swipe Drains Your Excitement Hourglass Early'),
+        W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 30, color: PAL.red });
 
       K.hourglass(fr, 540, 475, 1.38, drain, { color: PAL.red, a });
-      fr.text(`下单瞬间快乐余量：${Math.round((1 - drain) * 100)}%`, 540, 665, { font: 'serifm', size: 28, color: PAL.red });
+      fr.text(isEn ? `Joy Left at Checkout: ${Math.round((1 - drain) * 100)}%` : `下单瞬间快乐余量：${Math.round((1 - drain) * 100)}%`, 540, 665, { font: isEn ? 'latinm' : 'serifm', size: 28, color: PAL.red });
 
       // Right: Chosen bowl vs 99 unchosen regret shadows
-      K.nakedMetric(fr, 1380, 480, '-99 次', '100 个选项 → 无论选谁都像亏了 99 个', {
-        size: 104, labelSize: 26, color: PAL.goldHi, accent: PAL.red, badge: '悔', a: 0.35 + 0.65 * ghostK,
+      K.nakedMetric(fr, 1380, 480, L('-99 次', '-99 Losses'), L('100 个选项 → 无论选谁都像亏了 99 个', '100 Options → Feels Like Losing 99 Others'), {
+        font: isEn ? 'latinm' : 'latinl', size: isEn ? 92 : 104, labelSize: 26, color: PAL.goldHi, accent: PAL.red, badge: L('悔', '-'), a: 0.35 + 0.65 * ghostK,
       });
     });
   }
@@ -147,15 +151,15 @@
   function drawB14to16(fr, t, a, b14, b15, b16) {
     const ruleK = ss(t, b15.a, b16.a + 1.0);
     fr.g({ a }, () => {
-      fr.text('把精力还给当下这口饭 · 主动关掉九成多余备选', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('把精力还给当下这口饭 · 主动关掉九成多余备选', 'Cut 90% of the Noise · Savor What You Choose'), W / 2, 195, { font: isEn ? 'latinm' : 'serifm', size: 32, color: PAL.goldHi });
       // Top 3 crisp golden picks vs blurred rest
       for (let i = 0; i < 3; i++) {
         const x = 580 + i * 380;
         fr.rect(x - 140, 320, 280, 120, { r: 14, fill: '#1C140A', color: PAL.goldHi, w: 3, glow: 12, glowColor: PAL.gold });
-        fr.text(`备选 #${i + 1}`, x, 380, { font: 'serifm', size: 34, color: PAL.goldHi });
+        fr.text(L(`备选 #${i + 1}`, `Top Pick #${i + 1}`), x, 380, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 28 : 34, color: PAL.goldHi });
       }
-      K.nakedMetric(fr, W / 2, 600, '三选一规则', '点餐选片只看前 3 个立刻拍板 · 找回真实满足感', {
-        font: 'serif', size: 84, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '诀', a: 0.4 + 0.6 * ruleK,
+      K.nakedMetric(fr, W / 2, 600, L('三选一规则', 'Rule of Three'), L('点餐选片只看前 3 个立刻拍板 · 找回真实满足感', 'Compare Only Your Top 3 Picks · Decide Fast & Enjoy'), {
+        font: isEn ? 'latinm' : 'serif', size: 84, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: L('诀', '3'), a: 0.4 + 0.6 * ruleK,
       });
     });
   }

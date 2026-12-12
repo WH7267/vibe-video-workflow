@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -35,11 +37,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '资源向头部集中' },
-    { t: bt('B03').a, no: '02', zh: '马太效应' },
-    { t: bt('B04').a, no: '03', zh: '莫顿科学荣誉研究' },
-    { t: bt('B09').a, no: '04', zh: '滚雪球正反馈' },
-    { t: bt('B14').a, no: '05', zh: '单点爆破法则' },
+    { t: 0,           no: '01', zh: L('资源向头部集中', 'Top 1% Takes All') },
+    { t: bt('B03').a, no: '02', zh: L('马太效应', 'Matthew Effect') },
+    { t: bt('B04').a, no: '03', zh: L('莫顿科学荣誉研究', "Merton's 1968 Study") },
+    { t: bt('B09').a, no: '04', zh: L('滚雪球正反馈', 'Snowball Loop') },
+    { t: bt('B14').a, no: '05', zh: L('单点爆破法则', 'One Sharp Edge') },
   ];
 
   /* Scene 1 (B01): 99% flat vs 1% siphoning golden resource pool */
@@ -47,10 +49,10 @@
     const k = E.out3(seg(t, b01.a + 0.2, b01.a + 2.0));
     fr.g({ a }, () => {
       fr.line(W / 2, 230, W / 2, 660, { w: 1.2, color: PAL.faint });
-      K.nakedMetric(fr, W / 2 - 330, 445, '99%', '平均分散 · 被遗忘的多数', {
+      K.nakedMetric(fr, W / 2 - 330, 445, '99%', L('平均分散 · 被遗忘的多数', 'Spread Thin · Forgotten Majority'), {
         color: PAL.dim, accent: PAL.faint, barPct: 0.12 * k, barColor: PAL.mute, a,
       });
-      K.nakedMetric(fr, W / 2 + 330, 445, '1%', '吸走绝大多数好机会', {
+      K.nakedMetric(fr, W / 2 + 330, 445, '1%', L('吸走绝大多数好机会', 'Captures Most Opportunities'), {
         color: PAL.goldHi, accent: PAL.gold, barPct: 0.96 * k, barColor: PAL.goldHi, a,
       });
     });
@@ -62,12 +64,12 @@
     const prog = E.out3(seg(lt, 0.4, 3.2));
     const views = Math.round(lerp(10, 1280000, prog * prog));
     fr.g({ a }, () => {
-      fr.text('两条一模一样的视频 · 正反馈雪球差异', W / 2, 225, { font: 'serifm', size: 32, color: PAL.dim });
-      K.nakedMetric(fr, W / 2 - 330, 445, views.toLocaleString(), '起手 10 赞 → 平台狂推破百万', {
-        color: PAL.goldHi, accent: PAL.gold, badge: '爆', barPct: prog, barColor: PAL.goldHi, a,
+      fr.text(L('两条一模一样的视频 · 正反馈雪球差异', 'Two Identical Videos · Runaway Feedback Gap'), W / 2, 225, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.dim });
+      K.nakedMetric(fr, W / 2 - 330, 445, views.toLocaleString(), L('起手 10 赞 → 平台狂推破百万', '10 Early Likes → 1M+ Viral Push'), {
+        color: PAL.goldHi, accent: PAL.gold, badge: L('爆', '+'), barPct: prog, barColor: PAL.goldHi, a,
       });
-      K.nakedMetric(fr, W / 2 + 330, 445, '0', '初始无人点 → 永远石沉大海', {
-        color: PAL.red, accent: PAL.red, badge: '沉', barPct: 0.02, barColor: PAL.red, a,
+      K.nakedMetric(fr, W / 2 + 330, 445, '0', L('初始无人点 → 永远石沉大海', '0 Early Likes → Buried Forever'), {
+        color: PAL.red, accent: PAL.red, badge: L('沉', '-'), barPct: 0.02, barColor: PAL.red, a,
       });
     });
   }
@@ -75,17 +77,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'MATTHEW EFFECT';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · CUMULATIVE ADVANTAGE',
-      zh: '马太效应',
-      size: 162,
-      track: 26,
-      tag: '强者愈强 · 全面平庸等于全面出局',
+      zh: L('马太效应', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 26,
+      tag: L('强者愈强 · 全面平庸等于全面出局', 'Winners Keep Winning · Average Loses'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'The Matthew Effect in Science (1968)', '罗伯特·莫顿', 'MATTHEW EFFECT', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'The Matthew Effect in Science (1968)', L('罗伯特·莫顿', 'Robert K. Merton'), 'MATTHEW EFFECT', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B08): Nobel Laureate magnet pulling credit & funding + Exponential Feedback Curve */
@@ -93,13 +96,13 @@
     const pull = E.out3(ss(t, b05.a + 0.1, b05.a + 1.8));
     const loopK = ss(t, b07.a, b08.b);
     fr.g({ a }, () => {
-      K.citation(fr, 'Robert K. Merton, Science (1968)', '科学界优势累积', 'CUMULATIVE ADVANTAGE', a);
-      fr.text(loopK > 0.3 ? '世界从不按直线发奖励：微弱领先立刻引爆正反馈循环' : '1968 年莫顿研究 · 科学界荣誉与经费分配', W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      K.citation(fr, 'Robert K. Merton, Science (1968)', L('科学界优势累积', 'Cumulative Advantage'), 'CUMULATIVE ADVANTAGE', a);
+      fr.text(loopK > 0.3 ? L('世界从不按直线发奖励：微弱领先立刻引爆正反馈循环', 'No Linear Rewards: A Tiny Edge Triggers Runaway Loops') : L('1968 年莫顿研究 · 科学界荣誉与经费分配', '1968 Merton Study · Credit & Grant Allocation'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
       K.giltCoin(fr, W / 2 - 240, 445, lerp(74, 114, pull), { a });
-      fr.text('诺奖得主', W / 2 - 240, 447, { font: 'serifm', size: 28, color: '#2B1D0A' });
+      fr.text(L('诺奖得主', 'Nobel Winner'), W / 2 - 240, 447, { font: 'serifm', size: isEn ? 21 : 28, color: '#2B1D0A' });
 
       fr.circle(W / 2 + 290, 445, 46, { color: PAL.dim, w: 1.8, fill: '#120D08' });
-      fr.text('无名学者', W / 2 + 290, 446, { font: 'serifr', size: 20, color: PAL.dim });
+      fr.text(L('无名学者', 'Unknown'), W / 2 + 290, 446, { font: 'serifr', size: isEn ? 17 : 20, color: PAL.dim });
 
       for (let i = 0; i < 6; i++) {
         const phase = ((t * 0.45 + i * 0.16) % 1);
@@ -107,7 +110,7 @@
         const py = 400 + (i % 3) * 45;
         fr.circle(px, py, 5.5, { fill: PAL.goldHi, a: 0.9 * (1 - phase * 0.5) });
       }
-      fr.text('掌声、引用与新经费全流向头部', W / 2, 625, { font: 'serifm', size: 28, color: PAL.gold, a: pull });
+      fr.text(L('掌声、引用与新经费全流向头部', 'Applause, Citations & Grants Flow to the Top'), W / 2, 625, { font: 'serifm', size: 28, color: PAL.gold, a: pull });
     });
   }
 
@@ -116,24 +119,24 @@
     const splitK = ss(t, b10.a, b11.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     fr.g({ a }, () => {
-      fr.text(splitK > 0.35 ? '把精力平均拆成 10 份，没有一件能跨过引爆门槛' : '山顶滚下的雪球越滚越大 · 孤立雪花瞬间融化', W / 2, 195, { font: 'serifm', size: 30, color: PAL.red });
+      fr.text(splitK > 0.35 ? L('把精力平均拆成 10 份，没有一件能跨过引爆门槛', 'Split Effort 10 Ways · None Crosses the Tipping Point') : L('山顶滚下的雪球越滚越大 · 孤立雪花瞬间融化', 'Rolling Snowball Compounds · Lone Snowflakes Melt'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.red });
       if (splitK < 0.35) {
         // Rolling snowball growing down slope
         const roll = clamp((t - b09.a) / 4.2, 0, 1);
         const bx = lerp(460, 1380, roll), by = lerp(330, 560, roll), br = lerp(34, 128, roll);
         fr.line(380, 355, 1520, 665, { w: 2, color: PAL.faint });
         fr.circle(bx, by - br * 0.6, br, { color: PAL.goldHi, fill: '#22180C', w: 3, glow: 18, glowColor: PAL.gold });
-        fr.text('雪球滚大', bx, by - br * 0.6, { font: 'serifm', size: clamp(br * 0.32, 18, 32), color: PAL.goldHi });
+        fr.text(L('雪球滚大', 'Snowball'), bx, by - br * 0.6, { font: 'serifm', size: clamp(br * (isEn ? 0.28 : 0.32), 16, 30), color: PAL.goldHi });
       } else {
         // 10 flat weak bars (10% each, none crossing tipping line)
         fr.line(340, 360, 1580, 360, { w: 2.5, dash: [10, 8], color: PAL.goldHi });
-        fr.text('引爆正反馈门槛线', 1430, 330, { font: 'serifm', size: 22, color: PAL.goldHi });
+        fr.text(L('引爆正反馈门槛线', 'Tipping Point Threshold'), 1430, 330, { font: 'serifm', size: 22, color: PAL.goldHi });
         for (let i = 0; i < 10; i++) {
           const bx = 400 + i * 120;
           const bh = 72 + Math.sin(t * 2 + i) * 10;
           fr.rect(bx - 26, 580 - bh, 52, bh, { r: 6, fill: '#220C08', color: PAL.red, w: 1.8 });
         }
-        fr.text('10 件事每件仅 10% 投入 → 全部出局', W / 2, 650, { font: 'serifm', size: 28, color: PAL.red });
+        fr.text(L('10 件事每件仅 10% 投入 → 全部出局', '10 Tasks at 10% Effort Each → All Fail'), W / 2, 650, { font: 'serifm', size: 28, color: PAL.red });
         fr.glow(W / 2, 480, 120 + pulse * 18, PAL.red, 0.10);
       }
     });
@@ -145,18 +148,18 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
       fr.glow(960, 560, 160 + pulse * 24, PAL.goldHi, 0.20 * focusK);
-      fr.text('普通人唯一的破局法：把所有阳光聚在一个放大镜下', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('普通人唯一的破局法：把所有阳光聚在一个放大镜下', 'The Only Play: Focus Every Beam Through One Lens'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
 
       // Converging sunbeams cleanly above the badge & headline
       for (let i = -3; i <= 3; i++) {
         fr.line(960 + i * 110, 245, 960, 445, { w: i === 0 ? 3.5 : 1.8, color: PAL.goldHi, a: 0.45 + 0.5 * focusK });
       }
       fr.circle(960, 335, 76, { color: PAL.goldHi, w: 3.5, fill: rgba('#F7E7BD', 0.08) });
-      K.nakedMetric(fr, 960, 620, '集中 80% 打爆单点', '先有一项杀入前十名，世界的正反馈就会为你滚雪球', {
-        font: 'serif', size: 68, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '聚', a: 0.4 + 0.6 * focusK,
+      K.nakedMetric(fr, 960, 620, L('集中 80% 打爆单点', 'Pour 80% Into One Edge'), L('先有一项杀入前十名，世界的正反馈就会为你滚雪球', 'Break Into the Top Tier Once · Let the System Compound'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 68, labelSize: isEn ? 24 : 26, color: PAL.goldHi, accent: PAL.gold, badge: L('聚', '+'), a: 0.4 + 0.6 * focusK,
       });
       if (focusK > 0.35) {
-        K.stampSeal(fr, 1525, 265, ['单', '点', '破', '局'], (focusK - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1525, 265, L(['单', '点', '破', '局'], ['PE', 'AK']), (focusK - 0.35) / 0.65, { hw: 38 });
       }
     });
   }

@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -35,11 +37,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '夹心批评失灵' },
-    { t: bt('B03').a, no: '02', zh: '三明治效应' },
-    { t: bt('B04').a, no: '03', zh: '舒服不等于有效' },
-    { t: bt('B06').a, no: '04', zh: '首因近因与信任危机' },
-    { t: bt('B15').a, no: '05', zh: '分离式真诚反馈' },
+    { t: 0,           no: '01', zh: L('夹心批评失灵', 'Why Sandwiches Fail') },
+    { t: bt('B03').a, no: '02', zh: L('三明治效应', 'Sandwich Effect') },
+    { t: bt('B04').a, no: '03', zh: L('舒服不等于有效', 'Polite ≠ Effective') },
+    { t: bt('B06').a, no: '04', zh: L('首因近因与信任危机', 'Memory Dip & Trust Loss') },
+    { t: bt('B15').a, no: '05', zh: L('分离式真诚反馈', 'Separated Feedback') },
   ];
 
   /* Scene 1 (B01): Two wide sweet bread slices squeezing a clearly readable red critique bar */
@@ -48,13 +50,13 @@
     const gap = lerp(128, 92, squeeze);
     fr.g({ a }, () => {
       fr.rect(W / 2 - 280, 440 - gap - 32, 560, 64, { r: 12, fill: PAL.goldHi, color: PAL.gold });
-      fr.text('开头猛夸一顿', W / 2, 440 - gap, { font: 'serifm', size: 28, color: '#2B1D0A' });
+      fr.text(L('开头猛夸一顿', 'Opening Compliment Layer'), W / 2, 440 - gap, { font: 'serifm', size: isEn ? 24 : 28, color: '#2B1D0A' });
 
       fr.rect(W / 2 - 250, 440 - 26, 500, 52, { r: 8, fill: '#260B07', color: PAL.red, w: 2.6 });
-      fr.text('核心错误：数据算错了（被两端挤到角落）', W / 2, 440, { font: 'serifm', size: 22, color: PAL.red });
+      fr.text(L('核心错误：数据算错了（被两端挤到角落）', 'Core Error: Numbers Off (Squeezed Out)'), W / 2, 440, { font: 'serifm', size: isEn ? 20 : 22, color: PAL.red });
 
       fr.rect(W / 2 - 280, 440 + gap - 32, 560, 64, { r: 12, fill: PAL.gold, color: PAL.goldLo });
-      fr.text('结尾再鼓励两句', W / 2, 440 + gap, { font: 'serifm', size: 28, color: '#2B1D0A' });
+      fr.text(L('结尾再鼓励两句', 'Closing Encouragement Layer'), W / 2, 440 + gap, { font: 'serifm', size: isEn ? 24 : 28, color: '#2B1D0A' });
     });
   }
 
@@ -63,27 +65,28 @@
     const lt = Math.max(0, t - b02.a);
     const fadeMid = ss(lt, 1.0, 2.5);
     fr.g({ a }, () => {
-      fr.text('听者大脑真实留存率', W / 2, 225, { font: 'serifm', size: 32, color: PAL.dim });
-      fr.text('① “幻灯片做得太漂亮了！”  —— 记住 95%', W / 2, 355, { font: 'serifm', size: 32, color: PAL.goldHi });
-      fr.text('② “不过核心数据好像算错了” —— 被自动弱化跳过', W / 2, 450, { font: 'serifm', size: 28, color: PAL.red, a: 1 - fadeMid * 0.25 });
-      fr.text('③ “但整体态度非常棒，加油！” —— 记住 95%', W / 2, 545, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('听者大脑真实留存率', 'What the Listener Actually Remembers'), W / 2, 225, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('① “幻灯片做得太漂亮了！”  —— 记住 95%', '① “Great slides!”  ——  95% Remembered'), W / 2, 355, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.goldHi });
+      fr.text(L('② “不过核心数据好像算错了” —— 被自动弱化跳过', '② “Though the numbers are off”  ——  Blurred & Skipped'), W / 2, 450, { font: 'serifm', size: isEn ? 26 : 28, color: PAL.red, a: 1 - fadeMid * 0.25 });
+      fr.text(L('③ “但整体态度非常棒，加油！” —— 记住 95%', '③ “Love your effort, keep it up!”  ——  95% Remembered'), W / 2, 545, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.goldHi });
     });
   }
 
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'SANDWICH EFFECT';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · COMMUNICATION',
-      zh: '三明治效应',
-      size: 146,
-      track: 22,
-      tag: '裹了太多糖衣的批评 · 往往连药效一起融化掉',
+      zh: L('三明治效应', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 146,
+      track: isEn ? 6 : 22,
+      tag: L('裹了太多糖衣的批评 · 往往连药效一起融化掉', 'SUGARCOATED CRITIQUES LOSE THE POINT'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Serial Position Effect · Murdock (1962)', '首因与近因效应', 'FEEDBACK SANDWICH', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Serial Position Effect · Murdock (1962)', L('首因与近因效应', 'Primacy & Recency Effect'), 'FEEDBACK SANDWICH', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B08): Comfort 90% vs Improvement 12% + U-shaped Serial Position Curve */
@@ -92,24 +95,26 @@
     const curveK = ss(t, b06.a, b07.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
-      K.citation(fr, 'Murdock (1962) · Henley & DiGennaro Reed (2015)', '首因与近因遗忘谷底', 'PRIMACY & RECENCY U-CURVE', a);
-      fr.text(curveK > 0.35 ? '大脑天然只记住最开头和最结尾 · 夹在中间的批评跌进遗忘谷底' : '管理心理学实证对照 · 舒服 ≠ 有效',
-        W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      K.citation(fr, 'Murdock (1962) · Henley & DiGennaro Reed (2015)', L('首因与近因遗忘谷底', 'Primacy & Recency Valley'), 'PRIMACY & RECENCY U-CURVE', a);
+      fr.text(curveK > 0.35
+        ? L('大脑天然只记住最开头和最结尾 · 夹在中间的批评跌进遗忘谷底', 'Brains Recall Openers & Closers · Buried Critiques Fade Away')
+        : L('管理心理学实证对照 · 舒服 ≠ 有效', 'Empirical Feedback Studies · Polite ≠ Effective'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
 
       if (curveK < 0.35) {
         fr.line(W / 2, 240, W / 2, 660, { w: 1.2, color: PAL.faint });
-        K.nakedMetric(fr, W / 2 - 330, 445, '90%', '表面听起来舒服不刺耳', {
-          color: PAL.gold, accent: PAL.gold, badge: '糖', barPct: 0.9, barColor: PAL.gold, a,
+        K.nakedMetric(fr, W / 2 - 330, 445, '90%', L('表面听起来舒服不刺耳', 'Feels Polite & Comfortable'), {
+          color: PAL.gold, accent: PAL.gold, badge: L('糖', '+'), barPct: 0.9, barColor: PAL.gold, a,
         });
-        K.nakedMetric(fr, W / 2 + 330, 445, '12%', '真正落地的行为改进度', {
-          color: PAL.red, accent: PAL.red, badge: '低', barPct: 0.12, barColor: PAL.red, a: 0.3 + 0.7 * k,
+        K.nakedMetric(fr, W / 2 + 330, 445, '12%', L('真正落地的行为改进度', 'Actual Behavior Change'), {
+          color: PAL.red, accent: PAL.red, badge: L('低', '↓'), barPct: 0.12, barColor: PAL.red, a: 0.3 + 0.7 * k,
         });
       } else {
         // U-shaped Serial Position memory curve
         K.luminaBranch(fr, [[420, 310], [640, 380], [960, 560], [1280, 380], [1500, 310]], 0.35 + 0.65 * curveK, { color: PAL.goldHi, w: 4 });
-        fr.text('开头夸奖（首因效应）', 460, 275, { font: 'serifm', size: 24, color: PAL.goldHi });
-        fr.text('夹心批评：遗忘谷底', 960, 610, { font: 'serifm', size: 28, color: PAL.red });
-        fr.text('结尾鼓励（近因效应）', 1460, 275, { font: 'serifm', size: 24, color: PAL.goldHi });
+        fr.text(L('开头夸奖（首因效应）', 'Opening Praise (Primacy)'), 460, 275, { font: 'serifm', size: 24, color: PAL.goldHi });
+        fr.text(L('夹心批评：遗忘谷底', 'Buried Critique: Forgotten Dip'), 960, 610, { font: 'serifm', size: 28, color: PAL.red });
+        fr.text(L('结尾鼓励（近因效应）', 'Closing Praise (Recency)'), 1460, 275, { font: 'serifm', size: 24, color: PAL.goldHi });
         fr.glow(960, 560, 90 + pulse * 18, PAL.red, 0.14);
       }
     });
@@ -120,14 +125,14 @@
     const alarmK = ss(t, b11.a, b12.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 3.0);
     fr.g({ a }, () => {
-      fr.text('副作用：一旦对方摸清套路，每次夸奖都会变成“要挨批”的警报', W / 2, 195, { font: 'serifm', size: 30, color: PAL.red });
+      fr.text(L('副作用：一旦对方摸清套路，每次夸奖都会变成“要挨批”的警报', 'Side Effect: Praise Becomes a Warning Siren for “Here Comes the But”'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.red });
       fr.glow(W / 2, 460, 170 + pulse * 30, PAL.red, 0.14 * alarmK);
 
-      K.nakedMetric(fr, 560, 470, '厚糖衣苦药', '甜腻糖衣被舔完 · 治病苦药却吐掉', {
-        font: 'serif', size: 68, labelSize: 26, color: PAL.gold, accent: PAL.goldLo, badge: '甜', a,
+      K.nakedMetric(fr, 560, 470, L('厚糖衣苦药', 'Sugarcoated Pill'), L('甜腻糖衣被舔完 · 治病苦药却吐掉', 'They Lick the Sugar & Spit Out the Cure'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 54 : 68, labelSize: isEn ? 23 : 26, color: PAL.gold, accent: PAL.goldLo, badge: L('甜', '~'), a,
       });
-      K.nakedMetric(fr, 1360, 470, '“后面要说但是了！”', '连真诚夸奖也彻底失去信任度', {
-        font: 'serif', size: 64, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '警', a: 0.4 + 0.6 * alarmK,
+      K.nakedMetric(fr, 1360, 470, L('“后面要说但是了！”', '“Here Comes the But!”'), L('连真诚夸奖也彻底失去信任度', 'Even Genuine Compliments Lose All Trust'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 50 : 64, labelSize: isEn ? 23 : 26, color: PAL.red, accent: PAL.red, badge: L('警', '!'), a: 0.4 + 0.6 * alarmK,
       });
     });
   }
@@ -138,17 +143,17 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 470, 260 + pulse * 20, PAL.gold, 0.14 * fixK);
-      fr.text('高情商分离式反馈：表扬纯粹给足 · 改错放第一句坦诚直说', W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      fr.text(L('高情商分离式反馈：表扬纯粹给足 · 改错放第一句坦诚直说', 'Separated Feedback: Pure Praise Alone · Calm Fixes Upfront'), W / 2, 195, { font: 'serifm', size: isEn ? 29 : 30, color: PAL.goldHi });
 
       fr.line(W / 2, 250, W / 2, 660, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 560, 470, '纯粹肯定', '“这次排版很扎实，辛苦了！” · 不夹私货', {
-        font: 'serif', size: 68, labelSize: 24, color: PAL.goldHi, accent: PAL.gold, badge: '夸', a,
+      K.nakedMetric(fr, 560, 470, L('纯粹肯定', 'Pure Praise'), L('“这次排版很扎实，辛苦了！” · 不夹私货', '“Clean layout, thank you!” — Zero Hidden Bait'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 68, labelSize: isEn ? 22 : 24, color: PAL.goldHi, accent: PAL.gold, badge: L('夸', '+'), a,
       });
-      K.nakedMetric(fr, 1360, 470, '直说改错', '“第3页核心数据错了，下午一起改完”', {
-        font: 'serif', size: 68, labelSize: 24, color: PAL.gold, accent: PAL.red, badge: '改', a: 0.4 + 0.6 * fixK,
+      K.nakedMetric(fr, 1360, 470, L('直说改错', 'Direct Fix'), L('“第3页核心数据错了，下午一起改完”', '“Page 3’s numbers are off — let’s fix together”'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 68, labelSize: isEn ? 22 : 24, color: PAL.gold, accent: PAL.red, badge: L('改', '!'), a: 0.4 + 0.6 * fixK,
       });
       if (fixK > 0.35) {
-        K.stampSeal(fr, 1535, 265, ['真', '诚', '透', '明'], (fixK - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1535, 265, L(['真', '诚', '透', '明'], ['TR', 'UE']), (fixK - 0.35) / 0.65, { hw: 38 });
       }
     });
   }

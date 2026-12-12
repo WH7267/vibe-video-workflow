@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,12 +36,12 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '利用人性重力' },
-    { t: bt('B03').a, no: '02', zh: '激励相容' },
-    { t: bt('B04').a, no: '03', zh: '切蛋糕铁律' },
-    { t: bt('B07').a, no: '04', zh: '废品回收自驱规则' },
-    { t: bt('B09').a, no: '05', zh: '澳洲运囚船改革' },
-    { t: bt('B16').a, no: '06', zh: '水电站共振' },
+    { t: 0,           no: '01', zh: L('利用人性重力', 'Harness Human Nature') },
+    { t: bt('B03').a, no: '02', zh: L('激励相容', 'Incentive Compatibility') },
+    { t: bt('B04').a, no: '03', zh: L('切蛋糕铁律', 'Cake-Cutting Rule') },
+    { t: bt('B07').a, no: '04', zh: L('废品回收自驱规则', 'Recycle Incentive') },
+    { t: bt('B09').a, no: '05', zh: L('澳洲运囚船改革', 'Convict Ship Reform') },
+    { t: bt('B16').a, no: '06', zh: L('水电站共振', 'Channel the Flow') },
   ];
 
   /* Scene 1 (B01): Large interlocking gears switching from red clash to golden resonance */
@@ -60,7 +62,7 @@
       };
       drawGear(W / 2 - 165, 420, 138, 12, spin, col);
       drawGear(W / 2 + 165, 420, 138, 12, flip > 0.4 ? -spin + 0.26 : spin * 0.35, col);
-      fr.text(flip > 0.5 ? '顺着人性共振运转' : '对抗人性 · 卡死内耗', W / 2, 660, { font: 'serifm', size: 34, color: col });
+      fr.text(flip > 0.5 ? L('顺着人性共振运转', 'Channel Self-Interest in Sync') : L('对抗人性 · 卡死内耗', 'Fight Human Nature · Jammed'), W / 2, 660, { font: 'serifm', size: 34, color: col });
     });
   }
 
@@ -70,11 +72,11 @@
     const k = E.out3(seg(lt, 0.4, 2.2));
     fr.g({ a }, () => {
       fr.line(W / 2, 220, W / 2, 700, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 485, '0 效率', '天天盯梢监督 · 员工反而摸鱼', {
-        color: PAL.red, accent: PAL.red, size: 108, labelSize: 28, badge: '盯', a,
+      K.nakedMetric(fr, 540, 485, L('0 效率', '0% Drive'), L('天天盯梢监督 · 员工反而摸鱼', 'Micromanaged Staff Slack More'), {
+        color: PAL.red, accent: PAL.red, size: isEn ? 94 : 108, labelSize: 28, badge: L('盯', '-'), a,
       });
-      K.nakedMetric(fr, 1380, 485, '照旧乱', '贴满环保标语 · 垃圾桶边依旧脏乱', {
-        font: 'serif', color: PAL.red, accent: PAL.red, size: 96, labelSize: 28, badge: '喊', a: ss(lt, 0.8, 1.8) * k + (1 - k) * 0.2,
+      K.nakedMetric(fr, 1380, 485, L('照旧乱', 'Still Trash'), L('贴满环保标语 · 垃圾桶边依旧脏乱', 'Signs Up · Bins Still Overflow'), {
+        font: isEn ? 'latinm' : 'serif', color: PAL.red, accent: PAL.red, size: isEn ? 78 : 96, labelSize: 28, badge: L('喊', '!'), a: ss(lt, 0.8, 1.8) * k + (1 - k) * 0.2,
       });
     });
   }
@@ -82,17 +84,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'INCENTIVE COMPATIBILITY';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · MECHANISM DESIGN',
-      zh: '激励相容',
-      size: 172,
-      track: 26,
-      tag: '顶级规则的秘密 · 让人只为自己打算时顺手做好事',
+      zh: L('激励相容', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 172,
+      track: isEn ? 6 : 26,
+      tag: L('顶级规则的秘密 · 让人只为自己打算时顺手做好事', 'Align Self-Interest With Group Win'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Mechanism Design Theory (1972)', '赫维茨 · 诺贝尔经济学奖', 'INCENTIVE COMPATIBILITY', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Mechanism Design Theory (1972)', L('赫维茨 · 诺贝尔经济学奖', 'Leonid Hurwicz · Nobel 2007'), 'INCENTIVE COMPATIBILITY', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B06): Enlarged 3D Layered Cake Cut by Kid A -> Picked by Kid B */
@@ -102,18 +105,20 @@
     const leftPct = Math.round(ratio * 100);
     const rightPct = 100 - leftPct;
     fr.g({ a }, () => {
-      fr.text(fixK > 0.35 ? '新规则：孩子 A 切蛋糕 · 孩子 B 先挑' : '旧做法：大人帮切 · 两个娃永远喊不平', W / 2, 200, {
+      fr.text(fixK > 0.35
+        ? L('新规则：孩子 A 切蛋糕 · 孩子 B 先挑', 'New Rule: Kid A Cuts · Kid B Picks First')
+        : L('旧做法：大人帮切 · 两个娃永远喊不平', 'Old Way: Parent Cuts · Both Kids Yell Unfair'), W / 2, 200, {
         font: 'serifm', size: 34, color: fixK > 0.35 ? PAL.goldHi : PAL.red,
       });
       K.cakeSlice(fr, W / 2, 465, 195, ratio, 1, { a, unfair: fixK <= 0.35, sep: 14 });
-      K.nakedMetric(fr, 395, 480, `${leftPct}%`, '孩子 A · 拿剩下一份', {
-        size: 112, labelSize: 26, color: fixK > 0.35 ? PAL.goldHi : PAL.dim, a,
+      K.nakedMetric(fr, 395, 480, `${leftPct}%`, L('孩子 A · 拿剩下一份', 'Kid A · Gets Leftover'), {
+        size: isEn ? 104 : 112, labelSize: 26, color: fixK > 0.35 ? PAL.goldHi : PAL.dim, a,
       });
-      K.nakedMetric(fr, 1525, 480, `${rightPct}%`, '孩子 B · 优先挑选', {
-        size: 112, labelSize: 26, color: fixK > 0.35 ? PAL.goldHi : PAL.red, accent: PAL.red, a,
+      K.nakedMetric(fr, 1525, 480, `${rightPct}%`, L('孩子 B · 优先挑选', 'Kid B · Picks First'), {
+        size: isEn ? 104 : 112, labelSize: 26, color: fixK > 0.35 ? PAL.goldHi : PAL.red, accent: PAL.red, a,
       });
       if (fixK > 0.65) {
-        K.stampSeal(fr, 1540, 260, ['绝', '对', '平', '衡'], (fixK - 0.65) / 0.35, { hw: 38 });
+        K.stampSeal(fr, 1540, 260, L(['绝', '对', '平', '衡'], ['FA', 'IR']), (fixK - 0.65) / 0.35, { hw: 38 });
       }
     });
   }
@@ -122,7 +127,7 @@
   function drawB07to08(fr, t, a, b07, b08) {
     const switchK = ss(t, b08.a, b08.a + 1.0);
     fr.g({ a }, () => {
-      fr.text('小区保洁难题 · 把外部盯梢换成内生收益', W / 2, 195, { font: 'serifm', size: 34, color: PAL.goldHi });
+      fr.text(L('小区保洁难题 · 把外部盯梢换成内生收益', 'Cleanup Fix · Replace Guards With Direct Rewards'), W / 2, 195, { font: 'serifm', size: isEn ? 30 : 34, color: PAL.goldHi });
       fr.line(W / 2, 250, W / 2, 690, { w: 1.4, color: PAL.faint });
 
       // Left: Old rule (Guards & Signs -> overflowing trash bin)
@@ -130,8 +135,8 @@
       fr.g({ at: [lx, 415] }, () => {
         fr.poly([[-54, -55], [54, -55], [44, 65], [-44, 65]], { close: true, fill: '#1C0B08', color: PAL.red, w: 2.5 });
         fr.line(-64, -55, 64, -55, { w: 4, color: PAL.red });
-        fr.text('贴标语 + 保安死盯', 0, -95, { font: 'serifm', size: 28, color: PAL.red });
-        fr.text('地上照样满是纸盒水瓶', 0, 115, { font: 'serifr', size: 25, color: PAL.dim });
+        fr.text(L('贴标语 + 保安死盯', 'Signs + Guards Watching'), 0, -95, { font: 'serifm', size: 28, color: PAL.red });
+        fr.text(L('地上照样满是纸盒水瓶', 'Bottles Still Pile Up'), 0, 115, { font: 'serifr', size: 25, color: PAL.dim });
       });
 
       // Right: New rule (Clean bin + Recycling revenue goes 100% to cleaner)
@@ -140,9 +145,9 @@
         fr.poly([[-54, -55], [54, -55], [44, 65], [-44, 65]], { close: true, fill: '#140E08', color: PAL.goldHi, w: 2.8, glow: 14, glowColor: PAL.gold });
         fr.line(-64, -55, 64, -55, { w: 4, color: PAL.goldHi });
         K.giltCoin(fr, 85, -35, 28, { a: switchK });
-        fr.text('¥', 85, -33, { font: 'latinm', size: 24, color: '#2B1D0A', a: switchK });
-        fr.text('废品卖钱归保洁员自己', 0, -95, { font: 'serifm', size: 28, color: PAL.goldHi });
-        fr.text('不用人催 · 垃圾桶天天干净', 0, 115, { font: 'serifr', size: 25, color: PAL.gold });
+        fr.text(L('¥', '$'), 85, -33, { font: 'latinm', size: 24, color: '#2B1D0A', a: switchK });
+        fr.text(L('废品卖钱归保洁员自己', 'Cleaners Keep 100% Recycle Cash'), 0, -95, { font: 'serifm', size: isEn ? 26 : 28, color: PAL.goldHi });
+        fr.text(L('不用人催 · 垃圾桶天天干净', 'No Supervision · Bins Spotless'), 0, 115, { font: 'serifr', size: 25, color: PAL.gold });
       });
     });
   }
@@ -155,9 +160,11 @@
     const shipCol = mix(PAL.red, PAL.goldHi, reformK);
 
     fr.g({ a }, () => {
-      K.citation(fr, 'British Convict Ship Reform (1790s)', '澳洲运囚船契约改革', 'INCENTIVE REFORM', a);
-      fr.text(reformK > 0.35 ? '改成“按活人下船结账”：船长自费请医生、加菜改善通风' : '十八世纪英国运囚船：按“上船人头”结账 → 克扣口粮狂死三成',
-        W / 2, 195, { font: 'serifm', size: 30, color: reformK > 0.35 ? PAL.goldHi : PAL.red });
+      K.citation(fr, 'British Convict Ship Reform (1790s)', L('澳洲运囚船契约改革', 'Australia Convict Ships'), 'INCENTIVE REFORM', a);
+      fr.text(reformK > 0.35
+        ? L('改成“按活人下船结账”：船长自费请医生、加菜改善通风', 'Paid Per Survivor: Captains Hired Doctors & Improved Food')
+        : L('十八世纪英国运囚船：按“上船人头”结账 → 克扣口粮狂死三成', '1790s Convict Ships: Paid Per Boarded → 30%+ Died'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: reformK > 0.35 ? PAL.goldHi : PAL.red });
 
       // 3-Masted Tall Sailing Vessel silhouette on waves (left center)
       fr.g({ at: [560, 445], rot: rock }, () => {
@@ -176,12 +183,12 @@
       });
 
       // Right: Live Survival Rate Climb
-      K.nakedMetric(fr, 1360, 480, `${survPct}%`, reformK > 0.35 ? '新规则（按活人下船结账）' : '旧规则（按上船人数先付）', {
-        size: 122, labelSize: 28, color: shipCol, accent: shipCol, badge: reformK > 0.35 ? '活' : '死',
+      K.nakedMetric(fr, 1360, 480, `${survPct}%`, reformK > 0.35 ? L('新规则（按活人下船结账）', 'New Rule: Paid Per Survivor') : L('旧规则（按上船人数先付）', 'Old Rule: Paid Upfront'), {
+        size: 122, labelSize: 28, color: shipCol, accent: shipCol, badge: reformK > 0.35 ? L('活', '+') : L('死', '-'),
         barPct: survPct / 100, barW: 360, barColor: shipCol,
       });
       if (reformK > 0.65) {
-        K.stampSeal(fr, 1550, 265, ['一', '字', '救', '人'], (reformK - 0.65) / 0.35, { hw: 38 });
+        K.stampSeal(fr, 1550, 265, L(['一', '字', '救', '人'], ['SA', 'FE']), (reformK - 0.65) / 0.35, { hw: 38 });
       }
     });
   }
@@ -191,7 +198,7 @@
     const spin = t * 2.4;
     const endK = ss(t, b17.a, b17.a + 1.0);
     fr.g({ a }, () => {
-      fr.text('别和奔腾江水硬顶 · 顺着人性重力去发电', W / 2, 195, { font: 'serifm', size: 34, color: PAL.goldHi });
+      fr.text(L('别和奔腾江水硬顶 · 顺着人性重力去发电', "Don't Fight the River · Channel Gravity Through Turbines"), W / 2, 195, { font: 'serifm', size: isEn ? 30 : 34, color: PAL.goldHi });
       // Flowing river arc powering central turbine wheel
       K.luminaBranch(fr, [[280, 455], [760, 455]], 1, { color: PAL.gold, w: 4, keepHead: true });
       fr.g({ at: [960, 455], rot: spin }, () => {
@@ -204,8 +211,8 @@
       K.luminaBranch(fr, [[1160, 455], [1620, 455]], 1, { color: PAL.goldHi, w: 4, keepHead: true });
 
       if (endK > 0.05) {
-        fr.text('最高级规则：他越为自己着想，集体的事越办好', W / 2, 680, {
-          font: 'serifm', size: 34, color: PAL.goldHi, a: endK,
+        fr.text(L('最高级规则：他越为自己着想，集体的事越办好', 'Best Rules Align Self-Interest With Collective Success'), W / 2, 680, {
+          font: 'serifm', size: isEn ? 30 : 34, color: PAL.goldHi, a: endK,
         });
       }
     });

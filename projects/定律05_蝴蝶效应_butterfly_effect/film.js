@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -35,11 +37,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '多按 5 分钟闹钟' },
-    { t: bt('B03').a, no: '02', zh: '蝴蝶效应' },
-    { t: bt('B04').a, no: '03', zh: '洛伦兹 0.506127' },
-    { t: bt('B09').a, no: '04', zh: '一毫米铁轨分岔' },
-    { t: bt('B14').a, no: '05', zh: '每天 1% 微调' },
+    { t: 0,           no: '01', zh: L('多按 5 分钟闹钟', '5-Min Snooze') },
+    { t: bt('B03').a, no: '02', zh: L('蝴蝶效应', 'Butterfly Effect') },
+    { t: bt('B04').a, no: '03', zh: L('洛伦兹 0.506127', 'Lorenz 0.506127') },
+    { t: bt('B09').a, no: '04', zh: L('一毫米铁轨分岔', '1mm Rail Switch') },
+    { t: bt('B14').a, no: '05', zh: L('每天 1% 微调', '1% Daily Shift') },
   ];
 
   /* Scene 1 (B01): +05:00 button tap splitting a golden life line */
@@ -48,14 +50,14 @@
     fr.g({ a }, () => {
       K.giltCoin(fr, W / 2 - 280, 420, 74, { a });
       fr.text('+05:00', W / 2 - 280, 422, { font: 'mono', size: 32, color: '#2B1D0A' });
-      fr.text('多按一次贪睡', W / 2 - 280, 535, { font: 'serifm', size: 26, color: PAL.dim });
+      fr.text(L('多按一次贪睡', 'Hit Snooze Once'), W / 2 - 280, 535, { font: 'serifm', size: 26, color: PAL.dim });
 
       K.luminaBranch(fr, [[W / 2 - 190, 420], [W / 2 + 40, 420], [W / 2 + 420, 310]], k, { color: PAL.goldHi, w: 2.5 });
       K.luminaBranch(fr, [[W / 2 + 40, 420], [W / 2 + 420, 530]], k, { color: PAL.red, w: 2.5 });
       if (k > 0.6) {
         const ka = (k - 0.6) / 0.4;
-        fr.text('贵人偶遇轨迹', W / 2 + 440, 310, { font: 'serifm', size: 24, color: PAL.goldHi, align: 'l', a: ka });
-        fr.text('错过关键机遇', W / 2 + 440, 530, { font: 'serifm', size: 24, color: PAL.red, align: 'l', a: ka });
+        fr.text(L('贵人偶遇轨迹', 'Key Breakthrough'), W / 2 + 440, 310, { font: 'serifm', size: 24, color: PAL.goldHi, align: 'l', a: ka });
+        fr.text(L('错过关键机遇', 'Missed Window'), W / 2 + 440, 530, { font: 'serifm', size: 24, color: PAL.red, align: 'l', a: ka });
       }
     });
   }
@@ -65,7 +67,7 @@
     const lt = Math.max(0, t - b02.a);
     const prog = clamp(lt / 3.2, 0, 1);
     fr.g({ a }, () => {
-      fr.text('微小选择的时间复利放大阵', W / 2, 225, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('微小选择的时间复利放大阵', 'Small Habits Compounding Over Time'), W / 2, 225, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.dim });
       for (let i = 0; i < 6; i++) {
         const bx = 460 + i * 195;
         const bh = 42 + i * 38;
@@ -75,24 +77,25 @@
           fr.line(0, 0, 0, -bh, { w: 18 + i * 3, color: i === 5 ? PAL.red : PAL.gold, glow: i === 5 ? 16 : 0, glowColor: PAL.red });
         });
       }
-      fr.text('第一块极小 · 最后一座掀起风暴', W / 2, 650, { font: 'serifm', size: 28, color: PAL.goldHi, a: ss(lt, 1.4, 2.5) });
+      fr.text(L('第一块极小 · 最后一座掀起风暴', 'Tiny First Domino · Massive Final Storm'), W / 2, 650, { font: 'serifm', size: 28, color: PAL.goldHi, a: ss(lt, 1.4, 2.5) });
     });
   }
 
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'BUTTERFLY EFFECT';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · CHAOS THEORY',
-      zh: '蝴蝶效应',
-      size: 162,
-      track: 26,
-      tag: '决定五年后位置的 · 是每天 1% 的微小偏航',
+      zh: L('蝴蝶效应', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 26,
+      tag: L('决定五年后位置的 · 是每天 1% 的微小偏航', 'A 1% Daily Drift Decides Your Future'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Deterministic Nonperiodic Flow (1963)', '爱德华·洛伦兹', 'BUTTERFLY EFFECT', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Deterministic Nonperiodic Flow (1963)', L('爱德华·洛伦兹', 'Edward N. Lorenz'), 'BUTTERFLY EFFECT', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B08): 0.506127 vs 0.506 diverging trajectories + Weather Chaos */
@@ -101,14 +104,14 @@
     const kDiv = E.out2(ss(t, b05.a + 1.4, b08.b));
     const wave = Math.sin(t * 2.4) * 14;
     fr.g({ a }, () => {
-      K.citation(fr, 'MIT Weather Simulation (1961)', '洛伦兹气候模型', 'SENSITIVE DEPENDENCE', a);
-      fr.text('1961 年洛伦兹天气模拟 · 省掉小数点后三位引发全球级巨变', W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
-      fr.text('原数据：0.506127', W / 2 - 280, 285, { font: 'mono', size: 32, color: PAL.goldHi });
-      fr.text('简写为：0.506', W / 2 + 280, 285, { font: 'mono', size: 32, color: PAL.red, a: kRound });
+      K.citation(fr, 'MIT Weather Simulation (1961)', L('洛伦兹气候模型', 'Lorenz Weather Model'), 'SENSITIVE DEPENDENCE', a);
+      fr.text(L('1961 年洛伦兹天气模拟 · 省掉小数点后三位引发全球级巨变', '1961 MIT Simulation · Rounding 3 Digits Changed Everything'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
+      fr.text(L('原数据：0.506127', 'Input: 0.506127'), W / 2 - 280, 285, { font: 'mono', size: 32, color: PAL.goldHi });
+      fr.text(L('简写为：0.506', 'Rounded: 0.506'), W / 2 + 280, 285, { font: 'mono', size: 32, color: PAL.red, a: kRound });
 
       K.luminaBranch(fr, [[360, 490], [720, 490], [1080, 395 + wave * 0.4], [1560, 320 + wave]], 0.35 + 0.65 * kDiv, { color: PAL.goldHi, w: 3.5 });
       K.luminaBranch(fr, [[360, 490], [720, 490], [1080, 565 - wave * 0.4], [1560, 645 - wave]], 0.35 + 0.65 * kDiv, { color: PAL.red, w: 3.5 });
-      fr.text('十天后天气彻底面目全非', W / 2, 690, { font: 'serifm', size: 28, color: PAL.red, a: kDiv });
+      fr.text(L('十天后天气彻底面目全非', 'Forecast Skies Unrecognizable Days Later'), W / 2, 690, { font: 'serifm', size: 28, color: PAL.red, a: kDiv });
     });
   }
 
@@ -117,20 +120,20 @@
     const forkK = E.out3(ss(t, b10.a, b11.b));
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
-      fr.text('起点只偏一毫米的铁道岔口 · 终点通往截然相反的两座城', W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      fr.text(L('起点只偏一毫米的铁道岔口 · 终点通往截然相反的两座城', 'A 1mm Rail Switch · Leading Two Trains to Opposite Cities'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
       // Rail track fork
       fr.line(300, 470, 740, 470, { w: 4, color: PAL.dim });
       fr.line(740, 470, 1520, 360, { w: 4, color: PAL.goldHi });
       fr.line(740, 470, 1520, 580, { w: 4, color: PAL.red });
       // Switch indicator glow at x=740
       fr.circle(740, 470, 14 + pulse * 4, { fill: PAL.goldHi });
-      fr.text('起点仅差 1mm', 660, 520, { font: 'serifm', size: 24, color: PAL.dim });
+      fr.text(L('起点仅差 1mm', '1mm Shift'), 660, 520, { font: 'serifm', size: 24, color: PAL.dim });
 
-      K.nakedMetric(fr, 1340, 285, '+10 页 / 勇敢一步', '一年后推开全新世界的大门', {
-        font: 'serif', size: 42, labelSize: 24, color: PAL.goldHi, accent: PAL.gold, a: 0.4 + 0.6 * forkK,
+      K.nakedMetric(fr, 1340, 285, L('+10 页 / 勇敢一步', '+10 Pages / Bold Step'), L('一年后推开全新世界的大门', 'Unlocks New Worlds in a Year'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 38 : 42, labelSize: isEn ? 22 : 24, color: PAL.goldHi, accent: PAL.gold, a: 0.4 + 0.6 * forkK,
       });
-      K.nakedMetric(fr, 1340, 675, '少睡半小时 / 算了吧', '半年后精力崩盘 · 连本带利索赔', {
-        font: 'serif', size: 42, labelSize: 24, color: PAL.red, accent: PAL.red, a: 0.4 + 0.6 * forkK,
+      K.nakedMetric(fr, 1340, 675, L('少睡半小时 / 算了吧', '-30m Sleep / "Whatever"'), L('半年后精力崩盘 · 连本带利索赔', 'Burnout Returns With Interest'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 38 : 42, labelSize: isEn ? 22 : 24, color: PAL.red, accent: PAL.red, a: 0.4 + 0.6 * forkK,
       });
     });
   }
@@ -141,16 +144,16 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 470, 260 + pulse * 20, PAL.gold, 0.14 * grow);
-      fr.text('别等惊天动地的大机会 · 敬畏每天 1% 的源头微调', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('别等惊天动地的大机会 · 敬畏每天 1% 的源头微调', 'Respect Tiny Daily Choices · Shift 1% Upward Today'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
 
-      K.nakedMetric(fr, 560, 475, '1.01³⁶⁵ = 37.8×', '每天正向微调 1% 的时间复利奇迹', {
-        font: 'mono', size: 68, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '升', a,
+      K.nakedMetric(fr, 560, 475, '1.01³⁶⁵ = 37.8×', L('每天正向微调 1% 的时间复利奇迹', '+1% Better Daily · Compound Miracle'), {
+        font: 'mono', size: isEn ? 58 : 68, labelSize: isEn ? 24 : 26, color: PAL.goldHi, accent: PAL.gold, badge: L('升', '+'), a,
       });
-      K.nakedMetric(fr, 1360, 475, '0.99³⁶⁵ = 0.03×', '每天随口“算了吧”的悄然归零', {
-        font: 'mono', size: 68, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '坠', a: 0.4 + 0.6 * grow,
+      K.nakedMetric(fr, 1360, 475, '0.99³⁶⁵ = 0.03×', L('每天随口“算了吧”的悄然归零', '-1% Slip Daily · Quiet Collapse'), {
+        font: 'mono', size: isEn ? 58 : 68, labelSize: isEn ? 24 : 26, color: PAL.red, accent: PAL.red, badge: L('坠', '-'), a: 0.4 + 0.6 * grow,
       });
       if (grow > 0.35) {
-        K.stampSeal(fr, 1525, 265, ['正', '向', '微', '调'], (grow - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1525, 265, L(['正', '向', '微', '调'], ['GR', 'OW']), (grow - 0.35) / 0.65, { hw: 38 });
       }
     });
   }

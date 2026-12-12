@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -45,32 +47,32 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '隐形扣款' },
-    { t: bt('B03').a, no: '02', zh: '机会成本' },
-    { t: bt('B04').a, no: '03', zh: '免费奶茶账本' },
-    { t: bt('B08').a, no: '04', zh: '最高价值标尺' },
-    { t: bt('B10').a, no: '05', zh: '大炮与黄油' },
-    { t: bt('B14').a, no: '06', zh: '看懂另一扇门' },
+    { t: 0,           no: '01', zh: L('隐形扣款', 'HIDDEN BILL') },
+    { t: bt('B03').a, no: '02', zh: L('机会成本', 'OPPORTUNITY COST') },
+    { t: bt('B04').a, no: '03', zh: L('免费奶茶账本', 'FREE TEA LEDGER') },
+    { t: bt('B08').a, no: '04', zh: L('最高价值标尺', 'BEST OPTION LOST') },
+    { t: bt('B10').a, no: '05', zh: L('大炮与黄油', 'GUNS VS. BUTTER') },
+    { t: bt('B14').a, no: '06', zh: L('看懂另一扇门', 'THE OTHER DOOR') },
   ];
 
-  /* Scene 1 (B01): Large center-stage ¥0 coin -> laser scan -> clean -30 min life bill */
+  /* Scene 1 (B01): Large center-stage ¥0 / $0 coin -> laser scan -> clean -30 min life bill */
   function drawB01(fr, t, a, b01) {
     const scanK = E.out3(seg(t, b01.a + 0.55, b01.a + 1.45));
     const shock = ss(t, b01.a + 1.05, b01.a + 1.65);
     fr.g({ a }, () => {
       const coinX = lerp(W / 2, 540, scanK);
       K.giltCoin(fr, coinX, 430, 134, { a, rot: Math.sin(t * 1.4) * 0.04 });
-      fr.text('¥ 0', coinX, 432, { font: 'latinm', size: 88, color: '#2B1D0A', a });
-      fr.text('表面标价', coinX, 615, { font: 'serifm', size: 30, track: 4, color: PAL.dim, a });
+      fr.text(L('¥ 0', '$ 0'), coinX, 432, { font: 'latinm', size: 88, color: '#2B1D0A', a });
+      fr.text(L('表面标价', 'PRICE TAG'), coinX, 615, { font: 'serifm', size: 30, track: 4, color: PAL.dim, a });
 
       if (scanK > 0.05) {
         const rx = 1310;
         fr.line(700, 430, lerp(700, 1020, scanK), 430, { w: 2, dash: [8, 8], color: PAL.gold, a: 0.65 * scanK });
         fr.line(rx - 190, 265, rx + 190, 265, { w: 2.2, color: PAL.gold, a: scanK });
-        fr.text('隐形时间扣款单', rx, 240, { font: 'serifm', size: 22, track: 3, color: PAL.gold, a: scanK });
+        fr.text(L('隐形时间扣款单', 'HIDDEN TIME INVOICE'), rx, 240, { font: 'serifm', size: 22, track: 3, color: PAL.gold, a: scanK });
         if (shock > 0.08) {
-          K.nakedMetric(fr, rx, 485, '-30 分钟', '实际扣除的生命时间', {
-            color: PAL.red, accent: PAL.red, size: 112, labelSize: 26, a: shock, badge: '隐',
+          K.nakedMetric(fr, rx, 485, L('-30 分钟', '-30 MIN'), L('实际扣除的生命时间', 'Actual Life Time Spent'), {
+            color: PAL.red, accent: PAL.red, size: 112, labelSize: 26, a: shock, badge: L('隐', '!'),
           });
         }
       }
@@ -81,7 +83,7 @@
     });
   }
 
-  /* Scene 2 (B02): Wide ¥5 coin vs Sculpted 30-min Golden Hourglass on balance beam */
+  /* Scene 2 (B02): Wide ¥5 / $5 coin vs Sculpted 30-min Golden Hourglass on balance beam */
   function drawB02(fr, t, a, b02) {
     const lt = Math.max(0, t - b02.a);
     const tilt = lerp(0, -0.20, E.out3(seg(lt, 0.7, 2.2)));
@@ -93,17 +95,17 @@
         fr.line(-490, 0, 490, 0, { w: 3.5, color: PAL.gold, glow: 12, glowColor: PAL.goldLo });
         fr.g({ at: [-380, -108], rot: -tilt }, () => {
           K.giltCoin(fr, 0, 0, 84, { a });
-          fr.text('¥ 5', 0, 2, { font: 'latinm', size: 54, color: '#2B1D0A' });
-          fr.text('省下的优惠券', 0, -124, { font: 'serifm', size: 28, color: PAL.dim });
+          fr.text(L('¥ 5', '$ 5'), 0, 2, { font: 'latinm', size: 54, color: '#2B1D0A' });
+          fr.text(L('省下的优惠券', 'Coupon Saved'), 0, -124, { font: 'serifm', size: 28, color: PAL.dim });
         });
         fr.g({ at: [380, -182], rot: -tilt }, () => {
           K.hourglass(fr, 0, -10, 1.22, sandProg, { color: PAL.red, a });
-          fr.text('30 分钟', 0, 148, { font: 'serifm', size: 42, color: PAL.red, glow: 10, glowColor: PAL.red });
-          fr.text('你花掉的黄金时间', 0, -162, { font: 'serifm', size: 28, color: PAL.dim });
+          fr.text(L('30 分钟', '30 MIN'), 0, 148, { font: 'serifm', size: 42, color: PAL.red, glow: 10, glowColor: PAL.red });
+          fr.text(L('你花掉的黄金时间', 'Prime Hours Spent'), 0, -162, { font: 'serifm', size: 28, color: PAL.dim });
         });
       });
       if (stampK > 0.02) {
-        K.stampSeal(fr, W / 2 + 540, 250, ['隐', '形', '巨', '亏'], stampK, { hw: 38 });
+        K.stampSeal(fr, W / 2 + 540, 250, L(['隐', '形', '巨', '亏'], ['CO', 'ST']), stampK, { hw: 38 });
       }
     });
   }
@@ -113,18 +115,18 @@
     const lt = Math.max(0, t - b03.a);
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · MICROECONOMICS',
-      zh: '机会成本',
-      size: 174,
-      track: 26,
-      tag: '世上没有免费的午餐 · 放弃的价值才是真实标价',
+      zh: L('机会成本', 'OPPORTUNITY COST'),
+      size: isEn ? 104 : 174,
+      track: isEn ? 7 : 26,
+      tag: L('世上没有免费的午餐 · 放弃的价值才是真实标价', 'NO FREE LUNCH · REAL COST IS WHAT YOU GIVE UP'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Theorie der gesellschaftlichen Wirtschaft (1914)', '维塞尔 · 弗里德曼', 'OPPORTUNITY COST', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Theorie der gesellschaftlichen Wirtschaft (1914)', L('维塞尔 · 弗里德曼', 'Wieser · Milton Friedman'), 'OPPORTUNITY COST', ss(lt, 0.3, 1.0) * a);
   }
 
-  /* Scene 4 (B04-B07): Large Sculpted Milk Tea Cup (¥0) vs Tall Hourglass (¥200 Forgone Value) */
+  /* Scene 4 (B04-B07): Large Sculpted Milk Tea Cup ($0) vs Tall Hourglass (Forgone Value) */
   function drawB04to07(fr, t, a, b04, b06, b07) {
     const revealCost = E.out3(ss(t, b06.a + 0.3, b06.a + 1.5));
     const crossK = ss(t, b07.a + 0.2, b07.a + 1.2);
@@ -133,16 +135,16 @@
     fr.g({ a }, () => {
       fr.line(W / 2, 200, W / 2, 740, { w: 1.4, color: PAL.faint, a: 0.75 });
       const lx = 540;
-      fr.text('选项 A · 周末排队 2 小时', lx, 220, { font: 'serifm', size: 32, track: 2, color: PAL.dim });
+      fr.text(L('选项 A · 周末排队 2 小时', 'OPTION A · 2H SUN QUEUE'), lx, 185, { font: 'serifm', size: 32, track: 2, color: PAL.dim });
       K.milkTeaCup(fr, lx, 395, 1.38, { a });
-      K.nakedMetric(fr, lx, 650, '¥ 0', '账面支出 · 省下 ¥15 奶茶', { color: PAL.goldHi, size: 106, labelSize: 26, a });
+      K.nakedMetric(fr, lx, 650, L('¥ 0', '$ 0'), L('账面支出 · 省下 ¥15 奶茶', 'Receipt Cost · One Free Tea'), { color: PAL.goldHi, size: 106, labelSize: 26, a });
 
       const rx = 1380;
-      fr.text('选项 B · 同等 2 小时价值', rx, 220, { font: 'serifm', size: 32, track: 2, color: PAL.gold });
+      fr.text(L('选项 B · 同等 2 小时价值', 'OPTION B · SAME 2 HOURS'), rx, 185, { font: 'serifm', size: 32, track: 2, color: PAL.gold });
       K.hourglass(fr, rx, 395, 1.32, sandProg, { color: crossK > 0.2 ? PAL.red : PAL.gold, a });
 
       if (revealCost > 0.02) {
-        K.nakedMetric(fr, rx, 650, '¥ 200', '接副业 / 深度休息的真实价值', {
+        K.nakedMetric(fr, rx, 650, L('¥ 200', '$ 60+'), L('接副业 / 深度休息的真实价值', 'Side Income or Deep Recovery'), {
           color: crossK > 0.2 ? PAL.red : PAL.gold, accent: crossK > 0.2 ? PAL.red : PAL.gold,
           size: 106, labelSize: 26, a: revealCost,
         });
@@ -160,19 +162,21 @@
     const revK = E.out3(ss(t, b09.a, b09.a + 1.4));
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     fr.g({ a }, () => {
-      fr.text('经济学核心公式 · 什么是真正的代价？', W / 2, 200, { font: 'serifm', size: 34, color: PAL.dim });
+      fr.text(L('经济学核心公式 · 什么是真正的代价？', 'CORE PRINCIPLE · WHAT IS THE REAL PRICE?'), W / 2, 200, { font: 'serifm', size: 34, color: PAL.dim });
       // Left faded cash price
-      K.nakedMetric(fr, 500, 470, '现金花销', '表面可见的价格账单', { size: 78, labelSize: 26, color: PAL.mute, a: 0.72 });
+      K.nakedMetric(fr, 500, 470, L('现金花销', 'CASH OUT'), L('表面可见的价格账单', 'Visible Receipt Expense'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 78, labelSize: 26, color: PAL.mute, a: 0.72,
+      });
       fr.line(350, 470, 650, 470, { w: 3.5, color: PAL.red, a: 0.85 * revK });
 
       // Arrow -> Right illuminated highest forgone option
       K.luminaBranch(fr, [[740, 470], [1020, 470]], 0.3 + 0.7 * revK, { color: PAL.goldHi, w: 2.5, keepHead: true });
       fr.glow(1370, 470, 210 + pulse * 24, PAL.gold, 0.14 * revK);
-      K.nakedMetric(fr, 1370, 470, '放弃的最高价值', '为了当前选择而失去的最优可能', {
-        font: 'serif', size: 76, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '真', a: revK,
+      K.nakedMetric(fr, 1370, 470, L('放弃的最高价值', 'BEST OPTION LOST'), L('为了当前选择而失去的最优可能', 'Highest Alternative Given Up'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 76, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: L('真', '$'), a: revK,
       });
       if (revK > 0.5) {
-        K.stampSeal(fr, 1590, 275, ['机', '会', '成', '本'], (revK - 0.5) * 2, { hw: 38 });
+        K.stampSeal(fr, 1590, 275, L(['机', '会', '成', '本'], ['CO', 'ST']), (revK - 0.5) * 2, { hw: 38 });
       }
     });
   }
@@ -185,8 +189,8 @@
     const butterRatio = 1 - cannonRatio;
 
     fr.g({ a }, () => {
-      K.citation(fr, 'Guns vs. Butter · Production Possibility Frontier', '大炮与黄油模型', 'NATIONAL SCARCITY', a);
-      fr.text('全国工人 · 钢铁 · 财政预算总量固定（100%）', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      K.citation(fr, 'Guns vs. Butter · Production Possibility Frontier', L('大炮与黄油模型', 'Guns vs. Butter Model'), 'NATIONAL SCARCITY', a);
+      fr.text(L('全国工人 · 钢铁 · 财政预算总量固定（100%）', 'FIXED NATIONAL POOL: WORKERS · STEEL · BUDGET (100%)'), W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
 
       // Top shared resource allocation bar spanning center
       const bx0 = 380, bw = 1160;
@@ -212,13 +216,13 @@
           fr.line(-18, 22, -18 + Math.cos(ang) * 44, 22 + Math.sin(ang) * 44, { w: 2, color: PAL.goldLo });
         }
       });
-      K.nakedMetric(fr, cx, 665, `${Math.round(cannonRatio * 100)}%`, '调去造大炮的人手与资金', {
+      K.nakedMetric(fr, cx, 665, `${Math.round(cannonRatio * 100)}%`, L('调去造大炮的人手与资金', 'Workers & Budget Diverted to Guns'), {
         size: 86, labelSize: 25, color: PAL.red, accent: PAL.red, a,
       });
 
       // Center flow arrow showing drain
       fr.line(780, 465, 1100, 465, { w: 2.5, dash: [8, 8], color: PAL.red, a: 0.75 });
-      fr.text('抽走工人与面粉预算 →', 940, 425, { font: 'serifm', size: 22, color: PAL.red });
+      fr.text(L('抽走工人与面粉预算 →', 'Drains Workers & Grain →'), 940, 425, { font: 'serifm', size: 22, color: PAL.red });
 
       // Right: Bespoke Bakery Bread Loaf + Butter Pat shrinking & price spiking
       const rx = 1380, ry = 465;
@@ -233,9 +237,9 @@
         fr.rect(52, 8, 62, 32, { r: 4, fill: '#DFBA6B', color: '#FFF5D6', w: 2 });
       });
       if (surge > 0.1) {
-        fr.text('食品厂停工减产 · 物价暴涨！', rx, 325, { font: 'serifm', size: 28, color: PAL.red, a: surge });
+        fr.text(L('食品厂停工减产 · 物价暴涨！', 'Bakeries Shrink · Prices Surge!'), rx, 325, { font: 'serifm', size: 28, color: PAL.red, a: surge });
       }
-      K.nakedMetric(fr, rx, 665, `${Math.round(butterRatio * 100)}%`, '餐桌上仅剩的面包与黄油', {
+      K.nakedMetric(fr, rx, 665, `${Math.round(butterRatio * 100)}%`, L('餐桌上仅剩的面包与黄油', 'Bread & Butter Left on Tables'), {
         size: 86, labelSize: 25, color: PAL.goldHi, accent: PAL.gold, a,
       });
     });
@@ -248,12 +252,14 @@
     const handAng = -Math.PI / 2 + t * 0.85;
 
     fr.g({ a }, () => {
-      K.citation(fr, 'Milton Friedman (1975) · No Free Lunch', '天下没有免费的午餐', 'TIME LEDGER', a);
+      K.citation(fr, 'Milton Friedman (1975) · No Free Lunch', L('天下没有免费的午餐', 'There Is No Free Lunch'), 'TIME LEDGER', a);
 
       if (showDoors < 0.99) {
         const subA = (1 - showDoors) * a;
         fr.g({ a: subA }, () => {
-          fr.text('“免费”从不刷银行卡 · 它直接从你的时间账户扣款', W / 2, 200, { font: 'serifm', size: 32, color: PAL.goldHi });
+          if (showDoors < 0.45) {
+            fr.text(L('“免费”从不刷银行卡 · 它直接从你的时间账户扣款', '“Free” Never Hits Your Card · It Charges Your Time Ledger'), W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi, a: 1 - showDoors / 0.45 });
+          }
           // Clock dial
           fr.circle(W / 2, 470, 170, { fill: '#120C07', color: PAL.gold, w: 3, glow: 14, glowColor: PAL.gold });
           for (let i = 0; i < 12; i++) {
@@ -263,26 +269,26 @@
           }
           fr.line(W / 2, 470, W / 2 + Math.cos(handAng) * 125, 470 + Math.sin(handAng) * 125, { w: 4, color: PAL.red });
           fr.circle(W / 2, 470, 8, { fill: PAL.goldHi });
-          fr.text('收银台跳过 ¥0 · 时间账户 -3 小时', W / 2, 705, { font: 'serifm', size: 30, color: PAL.red });
+          fr.text(L('收银台跳过 ¥0 · 时间账户 -3 小时', 'Register $0 · Time Ledger -3 Hours'), W / 2, 705, { font: 'serifm', size: 30, color: PAL.red });
         });
       }
 
       if (showDoors > 0.02) {
         fr.g({ a: showDoors }, () => {
-          fr.text('省小钱的人盯着标价 · 聪明人盯紧被关上的另一扇门', W / 2, 190, { font: 'serifm', size: 32, color: PAL.goldHi });
-          // Left Door: Saving ¥20 via 3h price comparison
+          fr.text(L('省小钱的人盯着标价 · 聪明人盯紧被关上的另一扇门', 'Price Watchers Count Cash · Wise Minds Watch the Closed Door'), W / 2, 190, { font: 'serifm', size: 32, color: PAL.goldHi });
+          // Left Door: Saving cash via 3h price comparison
           const lx = 560;
           fr.arc(lx, 410, 130, Math.PI, 0, { color: PAL.faint, w: 3 });
           fr.rect(lx - 130, 410, 260, 260, { color: PAL.faint, w: 3, fill: '#0E0906', fa: 0.75 });
-          K.nakedMetric(fr, lx, 510, '省 ¥20', '耗掉 3 小时全网比价', { size: 78, labelSize: 24, color: PAL.mute });
+          K.nakedMetric(fr, lx, 510, L('省 ¥20', 'SAVE $5'), L('耗掉 3 小时全网比价', '3H Hunting Deals'), { size: isEn ? 60 : 78, labelSize: 24, color: PAL.mute });
 
           // Right Door: Illuminated Opportunity Door
           const rx = 1360;
           fr.glow(rx, 470, 240, PAL.gold, 0.22 * hlRight);
           fr.arc(rx, 410, 130, Math.PI, 0, { color: mix(PAL.goldLo, PAL.goldHi, hlRight), w: 3.5 });
           fr.rect(rx - 130, 410, 260, 260, { color: mix(PAL.goldLo, PAL.goldHi, hlRight), w: 3.5, fill: '#1C1308', fa: 0.85 });
-          K.nakedMetric(fr, rx, 510, '另一扇门', '3 小时自由、睡眠与长期复利', {
-            font: 'serif', size: 68, labelSize: 24, color: PAL.goldHi, accent: PAL.gold,
+          K.nakedMetric(fr, rx, 510, L('另一扇门', 'OTHER DOOR'), L('3 小时自由、睡眠与长期复利', 'Freedom, Rest & Upside'), {
+            font: isEn ? 'latinm' : 'serif', size: isEn ? 38 : 68, labelSize: 24, color: PAL.goldHi, accent: PAL.gold,
           });
         });
       }
@@ -296,10 +302,10 @@
     const glowR = 260 + 28 * Math.sin(t * 2.0);
     fr.g({ a }, () => {
       fr.glow(W / 2, 440, glowR, PAL.gold, 0.16);
-      fr.text('下次做任何决定前，别再只问它要花多少钱', W / 2, 345, { font: 'serifm', size: 36, track: 3, color: PAL.dim });
+      fr.text(L('下次做任何决定前，别再只问它要花多少钱', 'Before Choosing, Stop Asking Only What It Costs in Cash'), W / 2, 345, { font: 'serifm', size: 36, track: isEn ? 1.5 : 3, color: PAL.dim });
       K.luminaBranch(fr, [[420, 430], [1500, 430]], ss(lt, 0.2, 1.4), { color: PAL.gold, w: 2 });
-      K.nakedMetric(fr, W / 2, 545, '为了拿到它，我到底放弃了什么？', 'Ask what highest option you had to give up', {
-        font: 'serif', size: 64, labelSize: 22, color: PAL.goldHi, accent: PAL.gold, a: k2,
+      K.nakedMetric(fr, W / 2, 545, L('为了拿到它，我到底放弃了什么？', 'WHAT DID I GIVE UP FOR THIS?'), L('Ask what highest option you had to give up', 'Every Yes Means Saying No to Your Best Alternative'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 64, labelSize: 22, color: PAL.goldHi, accent: PAL.gold, a: k2,
       });
     });
   }

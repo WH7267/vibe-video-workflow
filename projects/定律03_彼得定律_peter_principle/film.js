@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -35,11 +37,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '销冠变总监崩溃' },
-    { t: bt('B03').a, no: '02', zh: '彼得定律' },
-    { t: bt('B04').a, no: '03', zh: '逐级晋升直到卡死' },
-    { t: bt('B09').a, no: '04', zh: '游泳冠军走钢丝' },
-    { t: bt('B15').a, no: '05', zh: '专家与管理双通道' },
+    { t: 0,           no: '01', zh: L('销冠变总监崩溃', 'Top Rep Crashes') },
+    { t: bt('B03').a, no: '02', zh: L('彼得定律', 'The Peter Principle') },
+    { t: bt('B04').a, no: '03', zh: L('逐级晋升直到卡死', 'Stuck at Limit') },
+    { t: bt('B09').a, no: '04', zh: L('游泳冠军走钢丝', 'Swimmer on Tightrope') },
+    { t: bt('B15').a, no: '05', zh: L('专家与管理双通道', 'Dual Career Tracks') },
   ];
 
   /* Scene 1 (B01): #1 Sales Badge climbs to Director step -> performance crashes */
@@ -49,15 +51,15 @@
       fr.line(480, 565, 860, 565, { w: 2.5, color: PAL.gold });
       fr.line(860, 565, 860, 425, { w: 2.5, color: PAL.gold });
       fr.line(860, 425, 1440, 425, { w: 2.5, color: PAL.red });
-      fr.text('个人销冠岗位', 670, 602, { font: 'serifm', size: 26, color: PAL.goldHi });
-      fr.text('销售总监岗位', 1150, 462, { font: 'serifm', size: 26, color: PAL.red });
+      fr.text(L('个人销冠岗位', '#1 Sales Rep'), 670, 602, { font: 'serifm', size: 26, color: PAL.goldHi });
+      fr.text(L('销售总监岗位', 'Sales Director'), 1150, 462, { font: 'serifm', size: 26, color: PAL.red });
 
       const cx = lerp(670, 1100, k);
       const cy = k < 0.45 ? 498 : lerp(498, 358, (k - 0.45) / 0.55);
       K.giltCoin(fr, cx, cy, 48, { a });
-      fr.text('销冠', cx, cy + 2, { font: 'serifm', size: 24, color: '#2B1D0A' });
+      fr.text(L('销冠', '#1'), cx, cy + 2, { font: isEn ? 'mono' : 'serifm', size: 24, color: '#2B1D0A' });
       if (k > 0.65) {
-        K.nakedMetric(fr, 1340, 315, '业绩骤降', '个人卖货 ≠ 带领团队', { color: PAL.red, accent: PAL.red, a: (k - 0.65) / 0.35 });
+        K.nakedMetric(fr, 1340, 315, L('业绩骤降', 'Crash!'), L('个人卖货 ≠ 带领团队', 'Closing Deals ≠ Leading Teams'), { font: isEn ? 'latinm' : 'latinl', size: isEn ? 72 : 104, labelSize: isEn ? 22 : 24, color: PAL.red, accent: PAL.red, a: (k - 0.65) / 0.35 });
       }
     });
   }
@@ -68,35 +70,36 @@
     const k = E.out3(seg(lt, 0.3, 2.2));
     fr.g({ a }, () => {
       fr.line(W / 2, 230, W / 2, 650, { w: 1.2, color: PAL.faint });
-      K.nakedMetric(fr, W / 2 - 330, 430, '写代码 S+', '个人专业产出极致高效', { color: PAL.goldHi, accent: PAL.gold, badge: '专', a });
-      K.nakedMetric(fr, W / 2 + 330, 430, '开会管理 ✕', '硬塞进陌生赛道 → 领导变平庸', { color: PAL.red, accent: PAL.red, badge: '错', a: k });
+      K.nakedMetric(fr, W / 2 - 330, 430, L('写代码 S+', 'Coding S+'), L('个人专业产出极致高效', 'Peak Individual Craft'), { font: isEn ? 'latinm' : 'latinl', size: isEn ? 78 : 104, color: PAL.goldHi, accent: PAL.gold, badge: L('专', '+'), a });
+      K.nakedMetric(fr, W / 2 + 330, 430, L('开会管理 ✕', 'Meetings ✕'), L('硬塞进陌生赛道 → 领导变平庸', 'Wrong Track → Burnout Boss'), { font: isEn ? 'latinm' : 'latinl', size: isEn ? 78 : 104, color: PAL.red, accent: PAL.red, badge: L('错', '!'), a: k });
     });
   }
 
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'PETER PRINCIPLE';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · HIERARCHY PARADOX',
-      zh: '彼得定律',
-      size: 162,
-      track: 26,
-      tag: '用你过去的本事 · 把你推向最不胜任的坑',
+      zh: L('彼得定律', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 26,
+      tag: L('用你过去的本事 · 把你推向最不胜任的坑', 'Promoted to Your Level of Incompetence'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'The Peter Principle (1969)', '劳伦斯·彼得', 'LEVEL OF INCOMPETENCE', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'The Peter Principle (1969)', L('劳伦斯·彼得', 'Laurence J. Peter'), 'LEVEL OF INCOMPETENCE', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B08): Stepwise promotion ladder stalling at Incompetence Ceiling */
   function drawB04to08(fr, t, a, b04, b05, b07, b08) {
     const climb = clamp((t - b05.a) / Math.max(2, b07.b - b05.a), 0, 1);
     const step = Math.min(3, Math.floor(climb * 3.8));
-    const labels = ['初级专员 ✓', '资深骨干 ✓', '团队主管 ✓', '总监上限 ✕'];
+    const labels = isEn ? ['Junior ✓', 'Senior ✓', 'Manager ✓', 'Director ✕'] : ['初级专员 ✓', '资深骨干 ✓', '团队主管 ✓', '总监上限 ✕'];
     fr.g({ a }, () => {
-      K.citation(fr, 'Peter & Hull (1969) · Organizational Hierarchy', '组织晋升天花板', 'STUCK AT INCOMPETENCE', a);
-      fr.text('表现优异就往上一级推，直到所有人卡在“刚好不胜任”的位置', W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      K.citation(fr, 'Peter & Hull (1969) · Organizational Hierarchy', L('组织晋升天花板', 'Promotion Ceiling'), 'STUCK AT INCOMPETENCE', a);
+      fr.text(L('表现优异就往上一级推，直到所有人卡在“刚好不胜任”的位置', 'Promoted Until Everyone Sticks Where They Struggle'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
       for (let i = 0; i < 4; i++) {
         const x = 480 + i * 280;
         const y = 575 - i * 82;
@@ -107,7 +110,7 @@
         fr.text(labels[i], x, y - 36, { font: 'serifm', size: 26, color: col });
       }
       if (step >= 3) {
-        K.stampSeal(fr, 1440, 265, ['卡', '在', '瓶', '颈'], ss(t, b07.a, b07.a + 0.9), { hw: 36 });
+        K.stampSeal(fr, 1440, 265, L(['卡', '在', '瓶', '颈'], ['ST', 'OP']), ss(t, b07.a, b07.a + 0.9), { hw: 36 });
       }
     });
   }
@@ -118,18 +121,18 @@
     const wireK = ss(t, b10.a, b10.b);
     const meetK = ss(t, b11.a, b12.b);
     fr.g({ a }, () => {
-      fr.text('“自己把活干好” vs “带团队管好人” · 完全是两套系统', W / 2, 195, { font: 'serifm', size: 32, color: PAL.red });
+      fr.text(L('“自己把活干好” vs “带团队管好人” · 完全是两套系统', '"Doing the Craft" vs. "Leading a Team" · Different Skills'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.red });
 
       // Left: Swimmer inside calm wavy lane (Peak Zone)
       fr.line(310, 480, 770, 480, { w: 2, color: PAL.gold });
       fr.arc(540, 455, 65, Math.PI, 0, { w: 3, color: PAL.goldHi });
-      fr.text('泳池水里 · 绝对冠军', 540, 560, { font: 'serifm', size: 28, color: PAL.goldHi });
+      fr.text(L('泳池水里 · 绝对冠军', 'In the Pool · Champion'), 540, 560, { font: 'serifm', size: 28, color: PAL.goldHi });
 
       // Right: Forced onto shaky tightrope (High-Wire Wobble)
       fr.line(1060, 455, 1620, 455, { w: 2.5, color: PAL.red, dash: [8, 6] });
       fr.line(1240, 405 + sway, 1440, 405 - sway, { w: 5, color: PAL.red });
       fr.circle(1340, 405, 22, { color: PAL.red, fill: '#220B07', w: 2.5 });
-      fr.text(meetK > 0.3 ? '靠堆砌无尽会议掩盖慌张' : '被强行拖上高空走钢丝', 1340, 560, { font: 'serifm', size: 28, color: PAL.red, a: 0.4 + 0.6 * wireK });
+      fr.text(meetK > 0.3 ? L('靠堆砌无尽会议掩盖慌张', 'Masking Doubt With Endless Meetings') : L('被强行拖上高空走钢丝', 'Forced Onto a High Tightrope'), 1340, 560, { font: 'serifm', size: isEn ? 25 : 28, color: PAL.red, a: 0.4 + 0.6 * wireK });
     });
   }
 
@@ -139,17 +142,17 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 470, 260 + pulse * 20, PAL.gold, 0.14 * forkK);
-      fr.text('升职不是对过去的奖赏，而是对全新能力的考验', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('升职不是对过去的奖赏，而是对全新能力的考验', "Promotion Isn't a Trophy · It's a New Skill Test"), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
 
       fr.line(W / 2, 240, W / 2, 660, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 560, 470, '专家通道', '持续深耕核心真本事 · 越做越值钱', {
-        font: 'serif', size: 78, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '专', a,
+      K.nakedMetric(fr, 560, 470, L('专家通道', 'Specialist'), L('持续深耕核心真本事 · 越做越值钱', 'Deepen Core Craft · Zone of Genius'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 78, labelSize: isEn ? 24 : 28, color: PAL.goldHi, accent: PAL.gold, badge: L('专', '+'), a,
       });
-      K.nakedMetric(fr, 1360, 470, '管理通道', '只适合真正热爱带人与协调的系统型选手', {
-        font: 'serif', size: 78, labelSize: 28, color: PAL.dim, accent: PAL.dim, badge: '管', a: 0.4 + 0.6 * forkK,
+      K.nakedMetric(fr, 1360, 470, L('管理通道', 'Management'), L('只适合真正热爱带人与协调的系统型选手', 'Only for Those Who Love Leading Systems'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 78, labelSize: isEn ? 24 : 28, color: PAL.dim, accent: PAL.dim, badge: L('管', '%'), a: 0.4 + 0.6 * forkK,
       });
       if (forkK > 0.3) {
-        K.stampSeal(fr, 1525, 265, ['能', '力', '边', '界'], (forkK - 0.3) / 0.7, { hw: 38 });
+        K.stampSeal(fr, 1525, 265, L(['能', '力', '边', '界'], ['ZO', 'NE']), (forkK - 0.3) / 0.7, { hw: 38 });
       }
     });
   }

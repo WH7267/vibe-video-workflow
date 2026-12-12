@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -36,28 +38,30 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '凑单引爆全套消费' },
-    { t: bt('B03').a, no: '02', zh: '鸟笼效应' },
-    { t: bt('B04').a, no: '03', zh: '空鸟笼赌约' },
-    { t: bt('B08').a, no: '04', zh: '狄德罗红睡袍' },
-    { t: bt('B15').a, no: '05', zh: '清理空鸟笼' },
+    { t: 0,           no: '01', zh: L('凑单引爆全套消费', 'One Shirt, Full Overhaul') },
+    { t: bt('B03').a, no: '02', zh: L('鸟笼效应', 'The Birdcage Effect') },
+    { t: bt('B04').a, no: '03', zh: L('空鸟笼赌约', 'Empty Cage Bet') },
+    { t: bt('B08').a, no: '04', zh: L('狄德罗红睡袍', 'Diderot Scarlet Gown') },
+    { t: bt('B15').a, no: '05', zh: L('清理空鸟笼', 'Toss Empty Cages') },
   ];
 
   /* Scene 1 (B01): ¥99 Shirt triggers ¥399 Pants -> ¥699 Shoes -> ¥1299 Bag chain */
   function drawB01(fr, t, a, b01) {
     const k = clamp((t - b01.a) / Math.max(1.5, b01.b - b01.a - 0.3), 0, 1);
     const items = [
-      { name: '打折上衣', price: '¥ 99', col: PAL.goldHi },
-      { name: '配新裤子', price: '¥ 399', col: PAL.gold },
-      { name: '换新皮鞋', price: '¥ 699', col: PAL.red },
-      { name: '配新背包', price: '¥ 1,299', col: PAL.red },
+      { name: L('打折上衣', 'Sale Shirt'), price: L('¥ 99', '$19'), col: PAL.goldHi },
+      { name: L('配新裤子', 'New Pants'), price: L('¥ 399', '$69'), col: PAL.gold },
+      { name: L('换新皮鞋', 'New Shoes'), price: L('¥ 699', '$119'), col: PAL.red },
+      { name: L('配新背包', 'New Bag'), price: L('¥ 1,299', '$199'), col: PAL.red },
     ];
     const shown = Math.min(4, Math.floor(k * 4.5) + 1);
     fr.g({ a }, () => {
-      fr.text('连环配套消费链 · 省小钱变花大钱', W / 2, 225, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('连环配套消费链 · 省小钱变花大钱', 'Matching Consumption Chain · Small Bargain, Big Bill'), W / 2, 225, { font: 'serifm', size: 32, color: PAL.dim });
       for (let i = 0; i < shown; i++) {
         const ix = 420 + i * 360;
-        K.nakedMetric(fr, ix, 445, items[i].price, items[i].name, { color: items[i].col, accent: items[i].col, a: 1 });
+        K.nakedMetric(fr, ix, 445, items[i].price, items[i].name, {
+          size: isEn ? 78 : undefined, color: items[i].col, accent: items[i].col, a: 1,
+        });
         if (i < shown - 1) fr.line(ix + 115, 445, ix + 245, 445, { w: 2.2, color: PAL.goldLo });
       }
     });
@@ -68,7 +72,7 @@
     const lt = Math.max(0, t - b02.a);
     const sway = Math.sin(lt * 2.2) * 0.045;
     fr.g({ a }, () => {
-      fr.text('客厅正中央的“空鸟笼” · 心里总觉得缺了点什么', W / 2, 220, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('客厅正中央的“空鸟笼” · 心里总觉得缺了点什么', 'An Empty Birdcage in the Living Room · An Itch to Fill It'), W / 2, 220, { font: 'serifm', size: isEn ? 30 : 32, color: PAL.dim });
       fr.g({ at: [W / 2, 440], rot: sway }, () => {
         fr.line(0, -150, 0, -108, { w: 2.2, color: PAL.gold });
         fr.arc(0, -45, 82, Math.PI, 0, { w: 2.8, color: PAL.goldHi });
@@ -76,7 +80,7 @@
         for (let b = -48; b <= 48; b += 24) {
           fr.line(b, -45, b, 93, { w: 1.2, color: PAL.goldLo });
         }
-        fr.text('空', 0, 24, { font: 'serifm', size: 44, color: PAL.red });
+        fr.text(L('空', 'EMPTY'), 0, 24, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 28 : 44, color: PAL.red });
       });
     });
   }
@@ -84,30 +88,33 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'BIRDCAGE EFFECT';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · DIDEROT EFFECT',
-      zh: '鸟笼效应',
-      size: 162,
-      track: 26,
-      tag: '警惕看似“免费”的礼物 · 它常是长账单的入场券',
+      zh: L('鸟笼效应', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 26,
+      tag: L('警惕看似“免费”的礼物 · 它常是长账单的入场券', 'FREE GIFTS OFTEN TRIGGER LONG BILLS'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'Diderot (1769) · McCracken (1988)', '狄德罗效应与鸟笼效应', 'BIRDCAGE EFFECT', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'Diderot (1769) · McCracken (1988)', L('狄德罗效应与鸟笼效应', 'Diderot & Birdcage Effect'), 'BIRDCAGE EFFECT', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B07): Carlson Bet — Empty cage attracting bird -> seed -> perch -> cleaner */
   function drawB04to07(fr, t, a, b04, b06, b07) {
     const kFill = ss(t, b06.a, b07.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
-    const extras = ['买一只鸟', '买鸟食', '买站架', '清洁工具'];
+    const extras = isEn ? ['Buy a Bird', 'Birdseed', 'Perches', 'Cleaning Gear'] : ['买一只鸟', '买鸟食', '买站架', '清洁工具'];
     fr.g({ a }, () => {
-      K.citation(fr, 'James Carlson · Living Room Cage Bet', '空鸟笼心理刺痒', 'EMPTY CAGE PULL', a);
-      fr.text(kFill > 0.35 ? '每位客人都问“你的鸟呢？” · 不到一个月自动配齐整套' : '卡尔森赌约 · 客厅正中央挂一只精致空鸟笼',
-        W / 2, 195, { font: 'serifm', size: 30, color: PAL.goldHi });
+      K.citation(fr, 'James Carlson · Living Room Cage Bet', L('空鸟笼心理刺痒', 'Empty Cage Pull'), 'EMPTY CAGE PULL', a);
+      fr.text(kFill > 0.35
+        ? L('每位客人都问“你的鸟呢？” · 不到一个月自动配齐整套', 'Guests Ask “Where’s the Bird?” · Bought the Whole Setup in a Month')
+        : L('卡尔森赌约 · 客厅正中央挂一只精致空鸟笼', 'Carlson’s Bet · Hang One Ornate Empty Cage in the Living Room'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 28 : 30, color: PAL.goldHi });
       fr.rect(W / 2 - 86, 330, 172, 180, { r: 10, color: PAL.gold, w: 2.5, fill: '#171008' });
-      fr.text('空鸟笼', W / 2, 420, { font: 'serifm', size: 30, color: PAL.goldHi });
+      fr.text(L('空鸟笼', 'EMPTY CAGE'), W / 2, 420, { font: isEn ? 'latinm' : 'serifm', size: isEn ? 22 : 30, color: PAL.goldHi });
       fr.glow(W / 2, 420, 110 + pulse * 18, PAL.gold, 0.12);
       extras.forEach((ex, i) => {
         const rx = W / 2 + (i < 2 ? -350 : 350);
@@ -123,20 +130,24 @@
     const hookK = ss(t, b11.a, b12.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     fr.g({ a }, () => {
-      K.citation(fr, 'Denis Diderot (1769) · Regrets on Parting', '狄德罗红睡袍', 'DIDEROT CASCADE', a);
-      fr.text(hookK > 0.35 ? '现代商家钩子：低价卖打印机，天价墨盒把钱成倍赚走' : '1769 狄德罗获赠一件猩红睡袍 → 嫌旧家具配不上 → 换光全屋积蓄',
-        W / 2, 195, { font: 'serifm', size: 28, color: PAL.red });
+      K.citation(fr, 'Denis Diderot (1769) · Regrets on Parting', L('狄德罗红睡袍', "Diderot's Scarlet Gown"), 'DIDEROT CASCADE', a);
+      fr.text(hookK > 0.35
+        ? L('现代商家钩子：低价卖打印机，天价墨盒把钱成倍赚走', 'Modern Hook: Cheap Printer Upfront, Sky-High Ink Refills Forever')
+        : L('1769 狄德罗获赠一件猩红睡袍 → 嫌旧家具配不上 → 换光全屋积蓄', '1769: Gifted a Scarlet Gown → Replaced Rug, Desk & Art → Broke'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 27 : 28, color: PAL.red });
 
-      const chain = ['华丽红睡袍（赠）', '换新波斯地毯', '换新实木书桌', '换齐挂画椅子 → 破产'];
+      const chain = isEn
+        ? ['Scarlet Gown (Gift)', 'New Persian Rug', 'New Solid Oak Desk', 'Chairs & Art → Broke']
+        : ['华丽红睡袍（赠）', '换新波斯地毯', '换新实木书桌', '换齐挂画椅子 → 破产'];
       for (let i = 0; i < 4; i++) {
         const bx = 390 + i * 380;
         const c = i === 0 ? PAL.goldHi : PAL.red;
         fr.rect(bx - 130, 395, 260, 100, { r: 10, fill: i === 0 ? '#1B1308' : '#220B07', color: c, w: 2.2 });
-        fr.text(chain[i], bx, 445, { font: 'serifm', size: 22, color: c });
+        fr.text(chain[i], bx, 445, { font: 'serifm', size: isEn ? 21 : 22, color: c });
         if (i < 3) fr.line(bx + 130, 445, bx + 250, 445, { w: 2.5, color: PAL.goldLo });
       }
       fr.glow(960, 445, 160 + pulse * 20, PAL.red, 0.12 * hookK);
-      fr.text('你不是需要那只鸟 · 你只是受不了“不配套”的别扭感', W / 2, 625, { font: 'serifm', size: 28, color: PAL.goldHi });
+      fr.text(L('你不是需要那只鸟 · 你只是受不了“不配套”的别扭感', 'You Don’t Want the Bird · You Just Hate an Unmatched Empty Cage'), W / 2, 625, { font: 'serifm', size: isEn ? 27 : 28, color: PAL.goldHi });
     });
   }
 
@@ -146,16 +157,16 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 470, 260 + pulse * 20, PAL.gold, 0.14 * clearK);
-      fr.text('真正的奢侈不是配套齐全 · 而是不被物品反过来奴役', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('真正的奢侈不是配套齐全 · 而是不被物品反过来奴役', 'True Luxury Is Never Serving Your Stuff'), W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
 
-      K.nakedMetric(fr, 560, 475, '先算隐形成本', '买前先算清配套时间、金钱与维护精力', {
-        font: 'serif', size: 70, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '算', a,
+      K.nakedMetric(fr, 560, 475, L('先算隐形成本', 'Price Hidden Costs'), L('买前先算清配套时间、金钱与维护精力', 'Count Matching Time, Money & Upkeep First'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 52 : 70, labelSize: isEn ? 23 : 26, color: PAL.goldHi, accent: PAL.gold, badge: L('算', '$'), a,
       });
-      K.nakedMetric(fr, 1360, 475, '扔掉空鸟笼', '拒绝不合时宜的赠品 · 拿回钱包与时间主权', {
-        font: 'serif', size: 70, labelSize: 26, color: PAL.gold, accent: PAL.red, badge: '断', a: 0.4 + 0.6 * clearK,
+      K.nakedMetric(fr, 1360, 475, L('扔掉空鸟笼', 'Toss Empty Cages'), L('拒绝不合时宜的赠品 · 拿回钱包与时间主权', 'Decline Unneeded Gifts · Reclaim Your Wallet'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 52 : 70, labelSize: isEn ? 23 : 26, color: PAL.gold, accent: PAL.red, badge: L('断', '✕'), a: 0.4 + 0.6 * clearK,
       });
       if (clearK > 0.35) {
-        K.stampSeal(fr, 1525, 265, ['清', '理', '空', '笼'], (clearK - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1525, 265, L(['清', '理', '空', '笼'], ['FR', 'EE']), (clearK - 0.35) / 0.65, { hw: 38 });
       }
     });
   }

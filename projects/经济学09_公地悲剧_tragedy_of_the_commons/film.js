@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,11 +36,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '零门槛草地被啃光' },
-    { t: bt('B03').a, no: '02', zh: '公地悲剧' },
-    { t: bt('B04').a, no: '03', zh: '茶水间零食扫空' },
-    { t: bt('B07').a, no: '04', zh: '加勒特·哈丁牧场寓言' },
-    { t: bt('B12').a, no: '05', zh: '产权与按量定价' },
+    { t: 0,           no: '01', zh: L('零门槛草地被啃光', 'Free Pasture Stripped') },
+    { t: bt('B03').a, no: '02', zh: L('公地悲剧', 'Tragedy of Commons') },
+    { t: bt('B04').a, no: '03', zh: L('茶水间零食扫空', 'Office Fridge Raid') },
+    { t: bt('B07').a, no: '04', zh: L('加勒特·哈丁牧场寓言', "Hardin's Pasture") },
+    { t: bt('B12').a, no: '05', zh: L('产权与按量定价', 'Usage Pricing') },
   ];
 
   /* Scene 1 (B01): Sculpted Public Meadow with grass blades & shrinking pasture (NO cryptic abbreviations!) */
@@ -55,8 +57,8 @@
         const bh = lerp(42, 6, k);
         fr.line(bx, 415, bx - 6, 415 - bh, { w: 2.2, color: col, a: 1 - k * 0.5 });
       }
-      fr.text(`公共草地剩余：${Math.round((1 - k) * 100)}%`, W / 2, 470, { font: 'serifm', size: 32, color: col });
-      fr.text('完全免费开放 · 零标准无门槛', W / 2, 665, { font: 'serifm', size: 30, color: PAL.dim });
+      fr.text(L(`公共草地剩余：${Math.round((1 - k) * 100)}%`, `Public Grass Left: ${Math.round((1 - k) * 100)}%`), W / 2, 470, { font: 'serifm', size: isEn ? 28 : 32, color: col });
+      fr.text(L('完全免费开放 · 零标准无门槛', 'Free & Open · Zero Usage Limit'), W / 2, 665, { font: 'serifm', size: 30, color: PAL.dim });
     });
   }
 
@@ -66,20 +68,20 @@
     const filled = Math.min(6, Math.floor(clamp(lt / 2.8, 0, 1) * 6.5));
     const day = Math.min(3, Math.floor(clamp(lt / 2.8, 0, 1) * 3) + 1);
     fr.g({ a }, () => {
-      fr.text(`免费停车牌立起 · 第 ${day} 天`, W / 2, 200, { font: 'serifm', size: 34, color: filled >= 6 ? PAL.red : PAL.goldHi });
+      fr.text(L(`免费停车牌立起 · 第 ${day} 天`, `Free Parking Lot · Day ${day}`), W / 2, 200, { font: 'serifm', size: 34, color: filled >= 6 ? PAL.red : PAL.goldHi });
       for (let i = 0; i < 6; i++) {
         const x = 410 + i * 220;
         const isFull = i < filled;
         fr.rect(x - 82, 330, 164, 240, { r: 8, color: PAL.faint, w: 2, fill: isFull ? '#1C0B07' : '#0E0A07' });
         if (isFull) {
           fr.rect(x - 54, 375, 108, 150, { r: 12, fill: '#2B0D08', color: PAL.red, w: 2.5 });
-          fr.text('占满', x, 450, { font: 'serifm', size: 28, color: PAL.red });
+          fr.text(L('占满', 'FULL'), x, 450, { font: 'serifm', size: isEn ? 24 : 28, color: PAL.red });
         } else {
-          fr.text('空车位', x, 450, { font: 'serifr', size: 26, color: PAL.mute });
+          fr.text(L('空车位', 'OPEN'), x, 450, { font: 'serifr', size: isEn ? 24 : 26, color: PAL.mute });
         }
       }
       if (filled >= 6) {
-        K.stampSeal(fr, 1540, 265, ['全', '员', '堵', '死'], ss(lt, 2.4, 3.2), { hw: 38 });
+        K.stampSeal(fr, 1540, 265, L(['全', '员', '堵', '死'], ['FU', 'LL']), ss(lt, 2.4, 3.2), { hw: 38 });
       }
     });
   }
@@ -87,17 +89,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'TRAGEDY OF COMMONS';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · COLLECTIVE DILEMMA',
-      zh: '公地悲剧',
-      size: 172,
-      track: 26,
-      tag: '好处归自己 · 代价归大家 · 聪明人也会造就毁灭',
+      zh: L('公地悲剧', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 172,
+      track: isEn ? 6 : 26,
+      tag: L('好处归自己 · 代价归大家 · 聪明人也会造就毁灭', 'Private Gain · Shared Cost · Ruin'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'The Tragedy of the Commons (1968)', '加勒特·哈丁', 'COMMONS DILEMMA', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'The Tragedy of the Commons (1968)', L('加勒特·哈丁', 'Garrett Hardin'), 'COMMONS DILEMMA', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B06): Shared Office Pantry Snacks Emptied in 1 Hour */
@@ -105,8 +108,10 @@
     const drainK = clamp((t - b05.a) / Math.max(2, b06.b - b05.a - 0.5), 0, 1);
     const level = lerp(1, 0, E.out2(drainK));
     fr.g({ a }, () => {
-      fr.text('茶水间免费零食冰箱 · “我不拿就亏了”', W / 2, 200, { font: 'serifm', size: 34, color: PAL.goldHi });
-      K.nakedMetric(fr, W / 2, 470, `${Math.round(level * 100)}%`, drainK > 0.7 ? '1 小时被扫空 → 一半放进抽屉过期' : '所有人抢先拿走囤在抽屉', {
+      fr.text(L('茶水间免费零食冰箱 · “我不拿就亏了”', 'Office Free-Snack Fridge · "Grab Before It\'s Gone"'), W / 2, 200, { font: 'serifm', size: isEn ? 30 : 34, color: PAL.goldHi });
+      K.nakedMetric(fr, W / 2, 470, `${Math.round(level * 100)}%`, drainK > 0.7
+        ? L('1 小时被扫空 → 一半放进抽屉过期', 'Emptied in 1 hr → Half expires in drawers')
+        : L('所有人抢先拿走囤在抽屉', 'Everyone grabs and hoards first'), {
         size: 118, labelSize: 28, color: mix(PAL.goldHi, PAL.red, drainK), accent: PAL.red,
         barPct: level, barW: 480, barColor: mix(PAL.gold, PAL.red, drainK),
       });
@@ -122,19 +127,21 @@
     const ruinK = ss(t, b11.a, b11.b - 0.3);
     const sheepCnt = Math.round(lerp(100, 240, ruinK));
     fr.g({ a }, () => {
-      K.citation(fr, 'Garrett Hardin · Science (1968)', '公共牧场寓言', 'PRIVATE GAIN VS SOCIAL COST', a);
-      fr.text(ruinK > 0.3 ? '每户抢着拼命加羊 → 草地啃秃成荒漠，全村羊群饿死' : '草量极限 100 只羊 · 每位牧民心里的算盘：',
-        W / 2, 195, { font: 'serifm', size: 32, color: ruinK > 0.3 ? PAL.red : PAL.goldHi });
+      K.citation(fr, 'Garrett Hardin · Science (1968)', L('公共牧场寓言', 'Hardin Pasture Parable'), 'PRIVATE GAIN VS SOCIAL COST', a);
+      fr.text(ruinK > 0.3
+        ? L('每户抢着拼命加羊 → 草地啃秃成荒漠，全村羊群饿死', 'Every Herder Adds Sheep → Grass Dies, Whole Herd Starves')
+        : L('草量极限 100 只羊 · 每位牧民心里的算盘：', "Capacity: 100 Sheep · Each Herder's Math:"),
+        W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: ruinK > 0.3 ? PAL.red : PAL.goldHi });
 
       fr.line(W / 2, 250, W / 2, 610, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 540, 445, '+100%', '多放 1 只羊卖钱：收益全归我自己', {
-        size: 106, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '赚',
+      K.nakedMetric(fr, 540, 445, '+100%', L('多放 1 只羊卖钱：收益全归我自己', '+1 Sheep Profit: 100% Mine'), {
+        size: 106, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: L('赚', '+'),
       });
-      K.nakedMetric(fr, 1380, 445, '1 / 30', '草地被啃坏一点：全村三十户均摊', {
-        size: 106, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '摊',
+      K.nakedMetric(fr, 1380, 445, '1 / 30', L('草地被啃坏一点：全村三十户均摊', 'Overgrazing Cost: Split 30 Ways'), {
+        size: 106, labelSize: 26, color: PAL.red, accent: PAL.red, badge: L('摊', '%'),
       });
-      fr.text(`牧场现存羊数：${sheepCnt} 只（承载极限：100 只）`, W / 2, 680, {
-        font: 'serifm', size: 32, color: ruinK > 0.2 ? PAL.red : PAL.gold,
+      fr.text(L(`牧场现存羊数：${sheepCnt} 只（承载极限：100 只）`, `Herd Size: ${sheepCnt} Sheep (Sustainable Limit: 100)`), W / 2, 680, {
+        font: 'serifm', size: isEn ? 28 : 32, color: ruinK > 0.2 ? PAL.red : PAL.gold,
       });
     });
   }
@@ -145,11 +152,11 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(1360, 450, 220 + pulse * 20, PAL.gold, 0.16 * fixK);
-      fr.text('保护公共资源从不靠喊口号 · 而是让每个人付清自己那份代价', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('保护公共资源从不靠喊口号 · 而是让每个人付清自己那份代价', 'Signs Never Save Commons · Make Every User Feel the True Cost'), W / 2, 195, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
       fr.line(W / 2, 250, W / 2, 680, { w: 1.4, color: PAL.faint });
 
-      K.nakedMetric(fr, 540, 470, '靠标语觉悟', '属于所有人 = 没一个人真正爱惜', {
-        font: 'serif', size: 78, labelSize: 25, color: PAL.red, accent: PAL.red, badge: '乱',
+      K.nakedMetric(fr, 540, 470, L('靠标语觉悟', 'Polite Signs'), L('属于所有人 = 没一个人真正爱惜', 'Owned by all = Cared for by none'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 78, labelSize: 25, color: PAL.red, accent: PAL.red, badge: L('乱', '!'),
       });
 
       // Right: Bespoke Parking Meter Silhouette + Clear Boundaries
@@ -157,12 +164,12 @@
         fr.line(0, 120, 0, -20, { w: 6, color: PAL.goldLo });
         fr.arc(0, -45, 55, Math.PI, 0, { fill: '#1C1309', color: PAL.goldHi, w: 3 });
         fr.rect(-55, -45, 110, 45, { fill: '#1C1309', color: PAL.goldHi, w: 3 });
-        fr.text('¥/h 计费', 0, -35, { font: 'serifm', size: 22, color: PAL.goldHi });
-        fr.text('明确产权 · 按量计费', 0, 165, { font: 'serifm', size: 30, color: PAL.goldHi });
+        fr.text(L('¥/h 计费', '$/hr'), 0, -35, { font: 'serifm', size: isEn ? 24 : 22, color: PAL.goldHi });
+        fr.text(L('明确产权 · 按量计费', 'Clear Ownership · Usage Pricing'), 0, 165, { font: 'serifm', size: isEn ? 26 : 30, color: PAL.goldHi });
       });
 
       if (fixK > 0.5) {
-        K.stampSeal(fr, 1545, 260, ['产', '权', '边', '界'], (fixK - 0.5) * 2, { hw: 38 });
+        K.stampSeal(fr, 1545, 260, L(['产', '权', '边', '界'], ['RU', 'LE']), (fixK - 0.5) * 2, { hw: 38 });
       }
     });
   }

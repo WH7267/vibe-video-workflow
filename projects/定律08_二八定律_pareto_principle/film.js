@@ -9,6 +9,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -35,18 +37,18 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '闲置的大多数' },
-    { t: bt('B03').a, no: '02', zh: '二八定律' },
-    { t: bt('B04').a, no: '03', zh: '饱满豆荚 vs 土地账本' },
-    { t: bt('B08').a, no: '04', zh: '低水平勤奋' },
-    { t: bt('B14').a, no: '05', zh: '减法聚焦 20%' },
+    { t: 0,           no: '01', zh: L('闲置的大多数', 'The Idle Majority') },
+    { t: bt('B03').a, no: '02', zh: L('二八定律', 'Pareto Principle') },
+    { t: bt('B04').a, no: '03', zh: L('饱满豆荚 vs 土地账本', 'Plump Pods & Land Ledger') },
+    { t: bt('B08').a, no: '04', zh: L('低水平勤奋', 'Low-Value Hustle') },
+    { t: bt('B14').a, no: '05', zh: L('减法聚焦 20%', 'Subtract & Focus 20%') },
   ];
 
   /* Scene 1 (B01): 20 app grid where 16 stay dark and only 4 glow bright */
   function drawB01(fr, t, a, b01) {
     const k = E.out3(seg(t, b01.a + 0.2, b01.a + 2.0));
     fr.g({ a }, () => {
-      fr.text('手机里的 20 个常用软件 · 真实使用率', W / 2, 215, { font: 'serifm', size: 32, color: PAL.dim });
+      fr.text(L('手机里的 20 个常用软件 · 真实使用率', '20 Apps on Your Phone · Real Daily Usage'), W / 2, 215, { font: 'serifm', size: 32, color: PAL.dim });
       for (let i = 0; i < 20; i++) {
         const col = i % 5, row = Math.floor(i / 5);
         const ax = W / 2 - 220 + col * 110;
@@ -57,7 +59,7 @@
           fill: isActive ? '#261B0A' : '#0E0A07', glow: isActive ? 14 * k : 0, glowColor: PAL.gold,
         });
       }
-      fr.text('80% 几乎闲置 · 仅 20% 天天打开', W / 2, 635, { font: 'serifm', size: 28, color: PAL.goldHi, a: k });
+      fr.text(L('80% 几乎闲置 · 仅 20% 天天打开', '80% Sit Idle · Only 20% Opened Daily'), W / 2, 635, { font: 'serifm', size: 28, color: PAL.goldHi, a: k });
     });
   }
 
@@ -67,11 +69,11 @@
     const k = E.out3(seg(lt, 0.3, 2.2));
     fr.g({ a }, () => {
       fr.line(W / 2, 230, W / 2, 660, { w: 1.2, color: PAL.faint });
-      K.nakedMetric(fr, W / 2 - 330, 445, '80%', '低价值重复忙碌 · 产出极微', {
-        color: PAL.red, accent: PAL.red, badge: '忙', barPct: 0.8 * k, barColor: PAL.red, a,
+      K.nakedMetric(fr, W / 2 - 330, 445, '80%', L('低价值重复忙碌 · 产出极微', 'Low-Value Busywork · Tiny Yield'), {
+        color: PAL.red, accent: PAL.red, badge: L('忙', '-'), barPct: 0.8 * k, barColor: PAL.red, a,
       });
-      K.nakedMetric(fr, W / 2 + 330, 445, '20%', '关键动作 · 产出占绝大部分', {
-        color: PAL.goldHi, accent: PAL.gold, badge: '核', barPct: 0.2 * k, barColor: PAL.goldHi, a,
+      K.nakedMetric(fr, W / 2 + 330, 445, '20%', L('关键动作 · 产出占绝大部分', 'Key Moves · Drive Most Results'), {
+        color: PAL.goldHi, accent: PAL.gold, badge: L('核', '+'), barPct: 0.2 * k, barColor: PAL.goldHi, a,
       });
     });
   }
@@ -79,17 +81,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'PARETO PRINCIPLE';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · POWER LAW',
-      zh: '二八定律',
-      size: 162,
-      track: 26,
-      tag: '真正的高效 · 是只做最值钱的那 20%',
+      zh: L('二八定律', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 162,
+      track: isEn ? 6 : 26,
+      tag: L('真正的高效 · 是只做最值钱的那 20%', 'DO ONLY THE 20% THAT TRULY PAYS OFF'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, "Cours d'économie politique (1896)", '维尔弗雷多·帕累托', '80 / 20 RULE', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, "Cours d'économie politique (1896)", L('维尔弗雷多·帕累托', 'Vilfredo Pareto'), '80 / 20 RULE', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B07): Plump 20% Pea Pods vs Skinny 80% Pods + National Land Ledger */
@@ -98,9 +101,11 @@
     const taxK = ss(t, b06.a, b07.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
-      K.citation(fr, 'Vilfredo Pareto (1896) · Power Law', '帕累托观察记录', 'PLUMP PODS & LAND LEDGER', a);
-      fr.text(taxK > 0.35 ? '查全国税收与土地账本：20% 人口稳握 80%+ 土地财富' : '两成最饱满豌豆荚剥出八成豌豆 · 其余八成瘦瘪豆荚只结两成',
-        W / 2, 195, { font: 'serifm', size: 28, color: PAL.goldHi });
+      K.citation(fr, 'Vilfredo Pareto (1896) · Power Law', L('帕累托观察记录', "Pareto's Field Notes"), 'PLUMP PODS & LAND LEDGER', a);
+      fr.text(taxK > 0.35
+        ? L('查全国税收与土地账本：20% 人口稳握 80%+ 土地财富', 'National Tax & Land Ledgers: 20% Held 80%+ of All Wealth')
+        : L('两成最饱满豌豆荚剥出八成豌豆 · 其余八成瘦瘪豆荚只结两成', '20% Plump Pea Pods Yielded 80% of Peas · 80% Skinny Pods Yielded Little'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 26 : 28, color: PAL.goldHi });
 
       if (taxK < 0.35) {
         // 10 Pea Pods: 2 plump golden pods packed with peas vs 8 skinny thin pods
@@ -121,14 +126,14 @@
             fr.circle(px, 415, 4, { fill: PAL.mute, a: 0.65 });
           }
         }
-        fr.text('2 颗饱满豆荚 → 80% 豌豆', 480, 535, { font: 'serifm', size: 24, color: PAL.goldHi });
-        fr.text('8 颗瘦瘪豆荚 → 仅 20%', 1180, 535, { font: 'serifm', size: 24, color: PAL.dim });
+        fr.text(L('2 颗饱满豆荚 → 80% 豌豆', '2 Plump Pods → 80% Peas'), 480, 535, { font: 'serifm', size: 24, color: PAL.goldHi });
+        fr.text(L('8 颗瘦瘪豆荚 → 仅 20%', '8 Skinny Pods → Only 20%'), 1180, 535, { font: 'serifm', size: 24, color: PAL.dim });
       } else {
-        K.nakedMetric(fr, 560, 480, '20% 人口', '稳握全国八成以上土地与财富', {
-          size: 86, labelSize: 28, color: PAL.goldHi, accent: PAL.gold, badge: '富', barPct: 0.2, barColor: PAL.goldHi, a,
+        K.nakedMetric(fr, 560, 480, L('20% 人口', '20% People'), L('稳握全国八成以上土地与财富', 'Held Over 80% of Land & Wealth'), {
+          font: isEn ? 'latinm' : undefined, size: isEn ? 64 : 86, labelSize: isEn ? 24 : 28, color: PAL.goldHi, accent: PAL.gold, badge: L('富', '$'), barPct: 0.2, barColor: PAL.goldHi, a,
         });
-        K.nakedMetric(fr, 1360, 480, '80%+ 财富', '冷酷幂律不等式从不平均分布', {
-          size: 86, labelSize: 28, color: PAL.red, accent: PAL.red, badge: '集', barPct: 0.85, barColor: PAL.red, a: 0.4 + 0.6 * taxK,
+        K.nakedMetric(fr, 1360, 480, L('80%+ 财富', '80%+ Wealth'), L('冷酷幂律不等式从不平均分布', 'A Ruthless Power-Law Distribution'), {
+          font: isEn ? 'latinm' : undefined, size: isEn ? 64 : 86, labelSize: isEn ? 24 : 28, color: PAL.red, accent: PAL.red, badge: L('集', '%'), barPct: 0.85, barColor: PAL.red, a: 0.4 + 0.6 * taxK,
         });
       }
     });
@@ -139,13 +144,13 @@
     const k = ss(t, b09.a, b12.b);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5);
     fr.g({ a }, () => {
-      fr.text('别用战术上的疯狂忙碌，掩盖战略上的懒惰', W / 2, 195, { font: 'serifm', size: 32, color: PAL.red });
+      fr.text(L('别用战术上的疯狂忙碌，掩盖战略上的懒惰', 'Never Use Frantic Busyness to Hide Strategic Laziness'), W / 2, 195, { font: 'serifm', size: 32, color: PAL.red });
       fr.line(W / 2, 240, W / 2, 660, { w: 1.4, color: PAL.faint });
-      K.nakedMetric(fr, 560, 480, '80% 精力喂杂事', '排版笔记 · 回无关消息 · 死抠边角', {
-        font: 'serif', size: 64, labelSize: 26, color: PAL.red, accent: PAL.red, badge: '耗', barPct: 0.8, barColor: PAL.red, a,
+      K.nakedMetric(fr, 560, 480, L('80% 精力喂杂事', '80% on Noise'), L('排版笔记 · 回无关消息 · 死抠边角', 'Formatting Notes · Pings · Minor Polish'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 56 : 64, labelSize: isEn ? 23 : 26, color: PAL.red, accent: PAL.red, badge: L('耗', '-'), barPct: 0.8, barColor: PAL.red, a,
       });
-      K.nakedMetric(fr, 1360, 480, '20% 留残羹剩饭', '决定收入与突破的核心大事反而倦怠', {
-        font: 'serif', size: 64, labelSize: 26, color: PAL.dim, accent: PAL.dim, badge: '缺', barPct: 0.2, barColor: PAL.dim, a: 0.4 + 0.6 * k,
+      K.nakedMetric(fr, 1360, 480, L('20% 留残羹剩饭', '20% Gets Scraps'), L('决定收入与突破的核心大事反而倦怠', 'Exhausted Scraps for High-Leverage Work'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 56 : 64, labelSize: isEn ? 23 : 26, color: PAL.dim, accent: PAL.dim, badge: L('缺', '!'), barPct: 0.2, barColor: PAL.dim, a: 0.4 + 0.6 * k,
       });
       fr.glow(560, 480, 120 + pulse * 18, PAL.red, 0.12);
     });
@@ -157,16 +162,16 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
     fr.g({ a }, () => {
       fr.glow(W / 2, 470, 260 + pulse * 20, PAL.gold, 0.14 * cutK);
-      fr.text('做一回人生“减法大师” · 早晨只圈最值钱的 1–2 件事', W / 2, 195, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('做一回人生“减法大师” · 早晨只圈最值钱的 1–2 件事', 'Master Ruthless Subtraction · Circle 1–2 Top Tasks Every Morning'), W / 2, 195, { font: 'serifm', size: isEn ? 29 : 32, color: PAL.goldHi });
 
-      K.nakedMetric(fr, 560, 480, '黄金前 2 小时', '精力巅峰只攻克那两成核心大事', {
-        font: 'serif', size: 74, labelSize: 26, color: PAL.goldHi, accent: PAL.gold, badge: '攻', a,
+      K.nakedMetric(fr, 560, 480, L('黄金前 2 小时', 'Peak 2 Hours'), L('精力巅峰只攻克那两成核心大事', 'Hit Highest-Leverage 20% at Peak Energy'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 74, labelSize: isEn ? 23 : 26, color: PAL.goldHi, accent: PAL.gold, badge: L('攻', '+'), a,
       });
-      K.nakedMetric(fr, 1360, 480, '放过 80% 杂事', '理直气壮做减法 · 核心竞争力才能冒头', {
-        font: 'serif', size: 74, labelSize: 26, color: PAL.dim, accent: PAL.goldLo, badge: '舍', a: 0.4 + 0.6 * cutK,
+      K.nakedMetric(fr, 1360, 480, L('放过 80% 杂事', 'Cut 80% Noise'), L('理直气壮做减法 · 核心竞争力才能冒头', 'Drop Busywork Guiltlessly · Real Edge Shines'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 58 : 74, labelSize: isEn ? 23 : 26, color: PAL.dim, accent: PAL.goldLo, badge: L('舍', '-'), a: 0.4 + 0.6 * cutK,
       });
       if (cutK > 0.35) {
-        K.stampSeal(fr, 1525, 265, ['精', '准', '聚', '焦'], (cutK - 0.35) / 0.65, { hw: 38 });
+        K.stampSeal(fr, 1525, 265, L(['精', '准', '聚', '焦'], ['80', '20']), (cutK - 0.35) / 0.65, { hw: 38 });
       }
     });
   }

@@ -10,6 +10,8 @@
 
   const QS = new URLSearchParams(location.search);
   const LANG = QS.get('lang') === 'en' ? 'en' : 'zh';
+  const isEn = LANG === 'en';
+  const L = (zh, en) => (isEn ? en : zh);
   const BPM = 112.9;
 
   const PAL = {
@@ -34,11 +36,11 @@
   const DUR = T.dur;
 
   const MARKS = [
-    { t: 0,           no: '01', zh: '外表看不出真假' },
-    { t: bt('B03').a, no: '02', zh: '柠檬市场' },
-    { t: bt('B04').a, no: '03', zh: '水货简历踩踏' },
-    { t: bt('B07').a, no: '04', zh: '二手车柠檬模型' },
-    { t: bt('B13').a, no: '05', zh: '拿出硬核质保' },
+    { t: 0,           no: '01', zh: L('外表看不出真假', 'Identical Outside') },
+    { t: bt('B03').a, no: '02', zh: L('柠檬市场', 'Market for Lemons') },
+    { t: bt('B04').a, no: '03', zh: L('水货简历踩踏', 'Inflated Resumes') },
+    { t: bt('B07').a, no: '04', zh: L('二手车柠檬模型', 'Used-Car Model') },
+    { t: bt('B13').a, no: '05', zh: L('拿出硬核质保', 'Verifiable Proof') },
   ];
 
   /* Scene 1 (B01): Sculpted Smartphone cards — Honest Mint vs Packaged Junk looking identical outside */
@@ -50,13 +52,13 @@
         fr.g({ at: [cx, 440], a: alpha }, () => {
           fr.rect(-115, -145, 230, 290, { r: 22, fill: '#150F09', color: PAL.goldHi, w: 3 });
           fr.line(-28, -125, 28, -125, { w: 3, color: PAL.mute });
-          fr.text(label, 0, -10, { font: 'serifm', size: 32, color: col });
-          fr.text('外观看起来一模一样', 0, 42, { font: 'serifr', size: 19, color: PAL.dim });
+          fr.text(label, 0, -10, { font: 'serifm', size: isEn ? 28 : 32, color: col });
+          fr.text(L('外观看起来一模一样', 'Looks Identical Outside'), 0, 42, { font: 'serifr', size: isEn ? 17 : 19, color: PAL.dim });
           fr.text(sub, 0, 200, { font: 'serifm', size: 28, color: col });
         });
       };
-      drawPhone(540, '真材实料', '老实卖家 · 极品好货', PAL.goldHi, 1);
-      drawPhone(1380, '外表同款', '包装套路 · 暗藏翻新', PAL.red, k);
+      drawPhone(540, L('真材实料', 'Mint Phone'), L('老实卖家 · 极品好货', 'Honest Seller · Gem'), PAL.goldHi, 1);
+      drawPhone(1380, L('外表同款', 'Same Shell'), L('包装套路 · 暗藏翻新', 'Hype · Hidden Dud'), PAL.red, k);
     });
   }
 
@@ -65,13 +67,16 @@
     const lt = Math.max(0, t - b02.a);
     const slashK = E.out3(seg(lt, 0.8, 2.0));
     const price = Math.round(lerp(3000, 1500, slashK));
+    const enPrice = Math.round(lerp(800, 400, slashK));
     fr.g({ a }, () => {
-      fr.text('极品二手手机挂牌 · 买家怕踩雷只按半价还价', W / 2, 200, { font: 'serifm', size: 34, color: PAL.dim });
-      K.nakedMetric(fr, W / 2, 480, `¥ ${price}`, slashK > 0.4 ? '按翻新机半价狠砍 → 好卖家被迫撤走' : '原装无拆无修真实估值', {
-        size: 118, labelSize: 28, color: mix(PAL.goldHi, PAL.red, slashK), accent: PAL.red, badge: slashK > 0.4 ? '砍' : '好',
+      fr.text(L('极品二手手机挂牌 · 买家怕踩雷只按半价还价', 'Mint Phone Listed · Suspicious Buyers Offer Half Price'), W / 2, 200, { font: 'serifm', size: isEn ? 30 : 34, color: PAL.dim });
+      K.nakedMetric(fr, W / 2, 480, L(`¥ ${price}`, `$${enPrice}`), slashK > 0.4
+        ? L('按翻新机半价狠砍 → 好卖家被迫撤走', 'Half-price dud offer → Good seller walks away')
+        : L('原装无拆无修真实估值', 'True Mint Value'), {
+        size: 118, labelSize: 28, color: mix(PAL.goldHi, PAL.red, slashK), accent: PAL.red, badge: slashK > 0.4 ? L('砍', '%') : L('好', '$'),
       });
       if (slashK > 0.5) {
-        K.stampSeal(fr, 1490, 275, ['好', '货', '撤', '场'], (slashK - 0.5) * 2, { hw: 38 });
+        K.stampSeal(fr, 1490, 275, L(['好', '货', '撤', '场'], ['EX', 'IT']), (slashK - 0.5) * 2, { hw: 38 });
       }
     });
   }
@@ -79,17 +84,18 @@
   /* Scene 3 (B03): Gilded Title Card */
   function drawB03(fr, t, a, b03) {
     const lt = Math.max(0, t - b03.a);
+    const enTitle = 'MARKET FOR LEMONS';
     K.titleGilt(fr, lt, {
       la: 'VIBE CATPEDIA · INFORMATION ASYMMETRY',
-      zh: '柠檬市场',
-      size: 172,
-      track: 26,
-      tag: '当真假难辨 · 坏东西就会把好东西挤出市场',
+      zh: L('柠檬市场', enTitle),
+      size: isEn ? Math.min(110, Math.round(1320 / Math.max(10, enTitle.length))) : 172,
+      track: isEn ? 6 : 26,
+      tag: L('当真假难辨 · 坏东西就会把好东西挤出市场', 'Junk Drives Out Quality'),
       tagDy: 245,
       cy: 430,
       a,
     });
-    K.citation(fr, 'The Market for "Lemons" (1970)', '乔治·阿克洛夫', 'ADVERSE SELECTION', ss(lt, 0.3, 1.0) * a);
+    K.citation(fr, 'The Market for "Lemons" (1970)', L('乔治·阿克洛夫', 'George Akerlof'), 'ADVERSE SELECTION', ss(lt, 0.3, 1.0) * a);
   }
 
   /* Scene 4 (B04-B06): Identical Resumes -> Flat Base Pay -> Real Talent Leaves */
@@ -97,7 +103,7 @@
     const kBase = ss(t, b05.a, b05.a + 1.0);
     const kExit = E.out3(ss(t, b06.a, b06.a + 1.5));
     fr.g({ a }, () => {
-      fr.text('简历全写“精通抗压” → 面试官分不清真假，只能拉平底薪', W / 2, 200, { font: 'serifm', size: 32, color: PAL.goldHi });
+      fr.text(L('简历全写“精通抗压” → 面试官分不清真假，只能拉平底薪', 'Every Resume Claims "Top Performer" → Employers Offer Flat Pay'), W / 2, 200, { font: 'serifm', size: isEn ? 28 : 32, color: PAL.goldHi });
       for (let i = 0; i < 4; i++) {
         const rx = 435 + i * 350;
         const isReal = i === 0;
@@ -105,14 +111,14 @@
         const exitAlpha = isReal ? 1 - kExit * 0.72 : 1;
         fr.g({ at: [rx, 430 + exitShift], a: exitAlpha }, () => {
           fr.rect(-115, -105, 230, 210, { r: 10, fill: '#140E09', color: isReal ? PAL.goldHi : PAL.faint, w: 2 });
-          fr.text(isReal ? '真高手简历' : '注水简历', 0, -55, { font: 'serifm', size: 22, color: isReal ? PAL.gold : PAL.mute });
-          fr.text('“精通业务”', 0, 4, { font: 'serifm', size: 28, color: PAL.ink });
-          fr.text('“抗压极强”', 0, 50, { font: 'serifr', size: 24, color: PAL.dim });
+          fr.text(isReal ? L('真高手简历', 'True Star') : L('注水简历', 'Inflated'), 0, -55, { font: 'serifm', size: isEn ? 20 : 22, color: isReal ? PAL.gold : PAL.mute });
+          fr.text(L('“精通业务”', '"Expert Skills"'), 0, 4, { font: 'serifm', size: isEn ? 22 : 28, color: PAL.ink });
+          fr.text(L('“抗压极强”', '"Top Performer"'), 0, 50, { font: 'serifr', size: isEn ? 20 : 24, color: PAL.dim });
         });
       }
       if (kBase > 0.05) {
-        fr.text('顶尖人才觉得委屈直接退出 → 池子里最后只剩水货', W / 2, 650, {
-          font: 'serifm', size: 32, color: kExit > 0.2 ? PAL.red : PAL.gold, a: kBase,
+        fr.text(L('顶尖人才觉得委屈直接退出 → 池子里最后只剩水货', 'Top Talent Walks Out → Only Inflated Resumes Remain'), W / 2, 650, {
+          font: 'serifm', size: isEn ? 28 : 32, color: kExit > 0.2 ? PAL.red : PAL.gold, a: kBase,
         });
       }
     });
@@ -126,11 +132,13 @@
     const offer = collapse > 0.2 ? Math.round(lerp(15000, 10000, collapse)) : Math.round(lerp(20000, 15000, midK));
 
     fr.g({ a }, () => {
-      K.citation(fr, 'George Akerlof (1970) · Nobel Prize 2001', '阿克洛夫二手车模型', 'AVERAGE BID SPIRAL', a);
-      fr.text(collapse > 0.2 ? '好车撤走 → 坏车比例飙升 → 买家继续压价，市场烂光' :
-        midK > 0.2 ? '买家只愿出均价 ¥15,000 → 好车车主转身撤下架' :
-          '二手车市场里：一半好车值 2 万，一半柠檬烂车只值 1 万',
-        W / 2, 195, { font: 'serifm', size: 30, color: collapse > 0.2 ? PAL.red : PAL.goldHi });
+      K.citation(fr, 'George Akerlof (1970) · Nobel Prize 2001', L('阿克洛夫二手车模型', "Akerlof's Used-Car Model"), 'AVERAGE BID SPIRAL', a);
+      fr.text(collapse > 0.2
+        ? L('好车撤走 → 坏车比例飙升 → 买家继续压价，市场烂光', 'Gems Exit → Lemons Dominate → Prices Crash to $10K')
+        : midK > 0.2
+          ? L('买家只愿出均价 ¥15,000 → 好车车主转身撤下架', 'Buyers Bid Average $15,000 → Gem Owners Pull Out')
+          : L('二手车市场里：一半好车值 2 万，一半柠檬烂车只值 1 万', 'Used Cars: Half Worth $20,000 (Gems) · Half Worth $10,000 (Lemons)'),
+        W / 2, 195, { font: 'serifm', size: isEn ? 26 : 30, color: collapse > 0.2 ? PAL.red : PAL.goldHi });
 
       // Left: Good Car Sedan (exits upward/fades at B11)
       fr.g({ at: [520, 420 - gemExit * 75], a: 1 - gemExit * 0.78 }, () => {
@@ -139,7 +147,7 @@
         });
         fr.circle(-68, 28, 22, { fill: '#120C07', color: PAL.gold, w: 3 });
         fr.circle(68, 28, 22, { fill: '#120C07', color: PAL.gold, w: 3 });
-        fr.text('精品好车 ¥20,000', 0, 88, { font: 'serifm', size: 28, color: PAL.goldHi });
+        fr.text(L('精品好车 ¥20,000', 'Gem Car $20,000'), 0, 88, { font: 'serifm', size: 28, color: PAL.goldHi });
       });
 
       // Right: Sour Lemon Car
@@ -149,10 +157,10 @@
         });
         fr.circle(-68, 28, 22, { fill: '#120C07', color: PAL.red, w: 3 });
         fr.circle(68, 28, 22, { fill: '#120C07', color: PAL.red, w: 3 });
-        fr.text('🍋 柠檬坏车 ¥10,000', 0, 88, { font: 'serifm', size: 28, color: PAL.red });
+        fr.text(L('🍋 柠檬坏车 ¥10,000', '🍋 Lemon Car $10,000'), 0, 88, { font: 'serifm', size: 28, color: PAL.red });
       });
 
-      K.nakedMetric(fr, W / 2, 650, `买家出价 ¥${offer.toLocaleString()}`, collapse > 0.2 ? '只剩坏车成交' : '平均防踩雷出价', {
+      K.nakedMetric(fr, W / 2, 650, L(`买家出价 ¥${offer.toLocaleString()}`, `Buyer Bid $${offer.toLocaleString()}`), collapse > 0.2 ? L('只剩坏车成交', 'Only Lemons Left') : L('平均防踩雷出价', 'Average Risk Bid'), {
         size: 74, labelSize: 24, color: collapse > 0.2 ? PAL.red : PAL.goldHi, accent: PAL.red,
       });
     });
@@ -164,17 +172,17 @@
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
     fr.g({ a }, () => {
       fr.glow(1360, 440, 220 + pulse * 20, PAL.gold, 0.16 * fixK);
-      fr.text('老实人不是败给骗子 · 而是败给买家的怀疑', W / 2, 195, { font: 'serifm', size: 34, color: PAL.goldHi });
+      fr.text(L('老实人不是败给骗子 · 而是败给买家的怀疑', 'Honest Sellers Lose to Buyer Suspicion'), W / 2, 195, { font: 'serifm', size: 34, color: PAL.goldHi });
       fr.line(W / 2, 250, W / 2, 680, { w: 1.4, color: PAL.faint });
 
-      K.nakedMetric(fr, 540, 470, '空口自夸', '“我绝对靠谱”→ 零伪造成本，无人信', {
-        font: 'serif', size: 78, labelSize: 25, color: PAL.red, accent: PAL.red, badge: '虚',
+      K.nakedMetric(fr, 540, 470, L('空口自夸', 'Empty Bragging'), L('“我绝对靠谱”→ 零伪造成本，无人信', '"Trust me!" → Zero cost to fake'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 78, labelSize: 25, color: PAL.red, accent: PAL.red, badge: L('虚', '!'),
       });
-      K.nakedMetric(fr, 1380, 470, '硬核证明', '拿真实作品 + 白纸黑字兜底质保', {
-        font: 'serif', size: 78, labelSize: 25, color: PAL.goldHi, accent: PAL.gold, badge: '实', a: 0.4 + 0.6 * fixK,
+      K.nakedMetric(fr, 1380, 470, L('硬核证明', 'Hard Proof'), L('拿真实作品 + 白纸黑字兜底质保', 'Work samples + ironclad guarantee'), {
+        font: isEn ? 'latinm' : 'serif', size: isEn ? 68 : 78, labelSize: 25, color: PAL.goldHi, accent: PAL.gold, badge: L('实', '+'), a: 0.4 + 0.6 * fixK,
       });
       if (fixK > 0.4) {
-        K.stampSeal(fr, 1525, 260, ['兜', '底', '质', '保'], (fixK - 0.4) / 0.6, { hw: 38 });
+        K.stampSeal(fr, 1525, 260, L(['兜', '底', '质', '保'], ['RE', 'AL']), (fixK - 0.4) / 0.6, { hw: 38 });
       }
     });
   }
