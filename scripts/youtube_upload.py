@@ -195,6 +195,7 @@ def main():
     parser.add_argument("--post-comment", action="store_true", help="Post pinned-comment draft as top-level comment (requires force-ssl)")
     parser.add_argument("--dry-run", action="store_true", help="Validate all files, titles, and schedule timestamps without API calls")
     parser.add_argument("--expect-channel", default="", help="Abort and clear token if authenticated channel title does not contain this substring")
+    parser.add_argument("--exclude-channel", default="", help="Abort and clear token if authenticated channel title contains this substring")
     args = parser.parse_args()
 
     start_dt = datetime.fromisoformat(args.start_at)
@@ -259,6 +260,12 @@ def main():
             ch = ch_items[0]
             ch_title = ch["snippet"]["title"]
             print(f"Authenticated YouTube Channel: {ch_title} (id={ch['id']})")
+            if args.exclude_channel and args.exclude_channel.lower() in ch_title.lower():
+                token_file.unlink(missing_ok=True)
+                raise RuntimeError(
+                    f"Excluded channel selected ('{ch_title}', contains '{args.exclude_channel}'). "
+                    "Cleared token; please re-run and pick the right Brand Account."
+                )
             if args.expect_channel and args.expect_channel.lower() not in ch_title.lower():
                 token_file.unlink(missing_ok=True)
                 raise RuntimeError(
