@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 108.502,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 5.39,
+      "dur": 5.04,
+      "zh": "为什么你想讨好所有人，最后反而把所有人都得罪了？",
+      "en": "Why does trying to please everyone end up upsetting everyone?"
+    },
+    {
+      "id": "B02",
+      "start": 5.64,
+      "end": 11.184,
+      "dur": 5.544,
+      "zh": "就像盖一条太短的棉被：往上拉盖住肩膀，脚底立刻暴露在冷风里。",
+      "en": "Like a short blanket: pull it over your shoulders, and your feet freeze instantly."
+    },
+    {
+      "id": "B03",
+      "start": 11.434,
+      "end": 17.626,
+      "dur": 6.192,
+      "zh": "当所有多余空间被榨干，完美双赢根本不存在，经济学叫它帕累托最优。",
+      "en": "Once all slack is gone, win-win stops—economists call this Pareto Optimality."
+    },
+    {
+      "id": "B04",
+      "start": 17.876,
+      "end": 22.94,
+      "dur": 5.064,
+      "zh": "如果桌子上只有一块固定大小的蛋糕，想要多给左边切厚一寸。",
+      "en": "With one fixed-size cake on the table, cutting a thicker slice for the left side"
+    },
+    {
+      "id": "B05",
+      "start": 23.19,
+      "end": 28.302,
+      "dur": 5.112,
+      "zh": "唯一的办法，就是从右边那个人盘子里实实在在挖走一块。",
+      "en": "leaves only one option: taking a piece straight off the plate on the right."
+    },
+    {
+      "id": "B06",
+      "start": 28.552,
+      "end": 35.416,
+      "dur": 6.864,
+      "zh": "生活里处处都是这种零和边界：比如四个性格不同的室友合租同一间大学宿舍。",
+      "en": "Daily life hits this ceiling too—like four different roommates sharing one college dorm."
+    },
+    {
+      "id": "B07",
+      "start": 35.666,
+      "end": 41.066,
+      "dur": 5.4,
+      "zh": "晚上一个人想开大灯复习看书，另外几个室友却急着关灯早睡。",
+      "en": "One wants the ceiling light on late to study, while the others need darkness to sleep early."
+    },
+    {
+      "id": "B08",
+      "start": 41.316,
+      "end": 49.044,
+      "dur": 7.728,
+      "zh": "因为房间统共就这么大、头顶只有这一盏灯，你多开一小时灯，室友就实打实少睡一小时觉。",
+      "en": "Because they share one room and one light switch, every extra study hour steals an hour of sleep."
+    },
+    {
+      "id": "B09",
+      "start": 49.294,
+      "end": 55.678,
+      "dur": 6.384,
+      "zh": "意大利经济学家维尔弗雷多·帕累托，曾用苹果和面包的交换讲透了这个极限。",
+      "en": "Italian economist Vilfredo Pareto explained this boundary with apples and bread."
+    },
+    {
+      "id": "B10",
+      "start": 55.928,
+      "end": 62.672,
+      "dur": 6.744,
+      "zh": "起初你手里多余苹果，我手里多余面包，互相换一换，两人都比原来更开心。",
+      "en": "At first, trading my extra bread for your extra apples makes both of us happier."
+    },
+    {
+      "id": "B11",
+      "start": 62.922,
+      "end": 69.09,
+      "dur": 6.168,
+      "zh": "经济学把这种“不伤害任何人、还能让至少一方变好”的调整，叫做帕累托改进。",
+      "en": "Economists call any zero-harm gain like this a Pareto Improvement."
+    },
+    {
+      "id": "B12",
+      "start": 69.34,
+      "end": 77.932,
+      "dur": 8.592,
+      "zh": "但交换总有尽头——当桌上的多余苹果和多余面包正好换完，双方手里留下的都是自己刚需的那一份。",
+      "en": "Yet mutual trades end—once all spare apples and bread are swapped, both hold only what they truly need."
+    },
+    {
+      "id": "B13",
+      "start": 78.182,
+      "end": 86.75,
+      "dur": 8.568,
+      "zh": "从这一刻起，你手里已经没有多余东西去补偿对方，再想多咬一口，就只能从对方盘子里硬抢走一口面包。",
+      "en": "With nothing spare left to trade, taking one extra bite now forces the other person to lose bread."
+    },
+    {
+      "id": "B14",
+      "start": 87.0,
+      "end": 93.744,
+      "dur": 6.744,
+      "zh": "所谓成熟，就是终于承认“既要、又要、还要”在现实天花板面前根本不存在。",
+      "en": "Maturity is accepting that having everything without trade-offs simply does not exist."
+    },
+    {
+      "id": "B15",
+      "start": 93.994,
+      "end": 100.402,
+      "dur": 6.408,
+      "zh": "当不伤害任何人就再也无法往前一步时，你真正的人生选择才刚刚开始。",
+      "en": "Your real choices begin the moment no painless step forward remains."
+    },
+    {
+      "id": "B16",
+      "start": 100.652,
+      "end": 107.252,
+      "dur": 6.6,
+      "zh": "先榨干双赢交换的改进空间；一旦撞上天花板，就果断排序、承担取舍。",
+      "en": "Capture every painless gain first; once you hit the ceiling, rank priorities cleanly."
+    }
+  ]
+}

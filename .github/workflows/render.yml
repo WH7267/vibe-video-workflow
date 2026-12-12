@@ -117,10 +117,21 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           pip install --upgrade pip modal
-          modal run engine/modal_render.py \
-            --project "${{ steps.cfg.outputs.project }}" \
-            --lang "${{ steps.cfg.outputs.lang }}" \
-            --bgm-preset "${{ steps.cfg.outputs.bgm_preset }}"
+          for attempt in 1 2 3; do
+            if modal run engine/modal_render.py \
+              --project "${{ steps.cfg.outputs.project }}" \
+              --lang "${{ steps.cfg.outputs.lang }}" \
+              --bgm-preset "${{ steps.cfg.outputs.bgm_preset }}"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Modal run failed after 3 attempts"
+              exit 1
+            fi
+            WAIT=$((15 + RANDOM % 15))
+            echo "Transient Modal error on attempt $attempt, retrying in ${WAIT}s..."
+            sleep "$WAIT"
+          done
 
       - name: Fallback - Install system deps for GitHub Runner
         if: steps.cfg.outputs.use_modal != 'true'

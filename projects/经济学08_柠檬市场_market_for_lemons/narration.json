@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "为什么真诚老实的好人，反而总被套路逼出局？",
+      "en": "Why do honest, reliable people keep getting pushed out by hype?"
+    },
+    {
+      "id": "B02",
+      "text": "你想卖掉一台成色极好的二手手机，买家却只肯按翻新机的一半价格收。",
+      "en": "You try selling a mint phone, yet buyers only offer half price—the rate for a dud."
+    },
+    {
+      "id": "B03",
+      "text": "好货被迫退出、满街只剩次品，经济学管这叫柠檬市场。",
+      "en": "Good sellers walk away leaving only junk: economists call this The Market for Lemons."
+    },
+    {
+      "id": "B04",
+      "text": "每天投出去的简历上，几乎人人都写着“精通业务、抗压超强”。",
+      "en": "Look at job applications: almost every resume claims 'expert skills' and 'top performer.'"
+    },
+    {
+      "id": "B05",
+      "text": "面试官根本分不清谁是真高手、谁在吹牛注水，干脆统统按普通水平开底薪。",
+      "en": "Unable to separate real stars from exaggeration, employers just offer average base pay."
+    },
+    {
+      "id": "B06",
+      "text": "结果真正有本事的人觉得受了委屈直接不来了，留下来的反而全是水货简历。",
+      "en": "True top talent walks away insulted—leaving mostly inflated resumes behind."
+    },
+    {
+      "id": "B07",
+      "text": "一九七零年，经济学家乔治·阿克洛夫凭一篇二手车论文拿下了诺贝尔奖。",
+      "en": "In 1970, economist George Akerlof won a Nobel Prize over a simple used-car model."
+    },
+    {
+      "id": "B08",
+      "text": "美国俚语把买回去就毛病不断的二手烂车，统称为酸涩的柠檬。",
+      "en": "American slang calls a defective used car a sour 'lemon.'"
+    },
+    {
+      "id": "B09",
+      "text": "市场里一半好车值两万，一半柠檬坏车只值一万，但只有卖家自己知道车况好坏。",
+      "en": "Half the cars are gems worth twenty grand and half are lemons worth ten—only sellers know."
+    },
+    {
+      "id": "B10",
+      "text": "买家怕踩雷，最多只愿意按两者的平均价，也就是一万五出钱。",
+      "en": "Afraid of getting burned, buyers will only pay the average price: fifteen grand."
+    },
+    {
+      "id": "B11",
+      "text": "一听只给一万五，好车车主觉得亏大了，转身就把车撤下架不卖了。",
+      "en": "Hearing fifteen grand, gem owners feel cheated and pull their great cars off the market."
+    },
+    {
+      "id": "B12",
+      "text": "好车一撤走，市场里烂车比例飙升，买家只能继续砍价到一万——最终整个市场彻底烂光。",
+      "en": "Once gems exit, lemons dominate, prices collapse to ten, and the market dies."
+    },
+    {
+      "id": "B13",
+      "text": "记住这句话：当真假难辨时，老实人不是败给骗子，而是败给了买家的怀疑。",
+      "en": "When truth looks identical to hype, honest people lose to buyer suspicion."
+    },
+    {
+      "id": "B14",
+      "text": "坏东西之所以能把好东西挤走，是因为骗子假装好人的成本实在太低了。",
+      "en": "Junk drives out quality whenever faking excellence costs almost nothing."
+    },
+    {
+      "id": "B15",
+      "text": "想打破柠檬市场，靠嘴上自夸“我真靠谱”完全没用。",
+      "en": "Breaking out of a lemon market never works by simply bragging that you're honest."
+    },
+    {
+      "id": "B16",
+      "text": "真正值钱的人和产品，必须掏出骗子不敢模仿的硬核作品证明，或白纸黑字的质保承诺。",
+      "en": "Offer verifiable work samples or ironclad guarantees that fakes cannot afford to copy."
+    }
+  ]
+}

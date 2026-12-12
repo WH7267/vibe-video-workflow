@@ -1,0 +1,143 @@
+{
+  "lang": "zh",
+  "total_dur": 110.048,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 4.238,
+      "dur": 3.888,
+      "zh": "为什么越累越辛苦的活，往往反而越不值钱？",
+      "en": "Why does the hardest, sweatiest work often pay the least?"
+    },
+    {
+      "id": "B02",
+      "start": 4.488,
+      "end": 10.632,
+      "dur": 6.144,
+      "zh": "同样忙到半夜，有的人一小时值几千块，有的人忙一整天却只够温饱。",
+      "en": "Both work past midnight, yet one earns thousands an hour while one barely scrapes by."
+    },
+    {
+      "id": "B03",
+      "start": 10.882,
+      "end": 16.714,
+      "dur": 5.832,
+      "zh": "市场从来不按汗水定价，背后的这只看不见的手，叫做供需法则。",
+      "en": "Markets never price sweat; the invisible hand obeys the Law of Supply and Demand."
+    },
+    {
+      "id": "B04",
+      "start": 16.964,
+      "end": 22.244,
+      "dur": 5.28,
+      "zh": "看街边同一把普通的红雨伞，大晴天挂在店里打五折都没人理。",
+      "en": "Take one ordinary umbrella: on a sunny day, nobody wants it even half off."
+    },
+    {
+      "id": "B05",
+      "start": 22.494,
+      "end": 28.422,
+      "dur": 5.928,
+      "zh": "可一旦暴雨突袭，全城抢伞却买不到货，这把伞的价格瞬间翻倍。",
+      "en": "The second a downpour hits and shelves empty, that same umbrella doubles in price."
+    },
+    {
+      "id": "B06",
+      "start": 28.672,
+      "end": 35.272,
+      "dur": 6.6,
+      "zh": "雨伞成本没变，做工没变，唯一变的是想要的人骤增、能拿出的货太少。",
+      "en": "Its cost and build didn't change—only buyers surged while supply froze."
+    },
+    {
+      "id": "B07",
+      "start": 35.522,
+      "end": 43.13,
+      "dur": 7.608,
+      "zh": "放到个人赚钱上也一模一样：满大街人人都会干的苦力，供给过剩，价格只能压到底。",
+      "en": "In careers it's identical: skills anyone can supply face a glut that crushes pay."
+    },
+    {
+      "id": "B08",
+      "start": 43.38,
+      "end": 50.316,
+      "dur": 6.936,
+      "zh": "相反，只要某个难题火烧眉毛、偏偏全公司只有你能解决，你的时间就会卖出天价。",
+      "en": "When an urgent problem burns and only you can fix it, your hour commands a premium."
+    },
+    {
+      "id": "B09",
+      "start": 50.566,
+      "end": 56.806,
+      "dur": 6.24,
+      "zh": "早在十七世纪的荷兰，供需失衡甚至制造过人类史上著名的郁金香狂热。",
+      "en": "In 17th-century Holland, skewed supply and demand sparked the famous Tulip Mania."
+    },
+    {
+      "id": "B10",
+      "start": 57.056,
+      "end": 63.296,
+      "dur": 6.24,
+      "zh": "一六三七年，全荷兰人疯狂追捧一种带有罕见条纹的变异郁金香球茎。",
+      "en": "In 1637, collectors across the Dutch Republic chased rare striped tulip bulbs."
+    },
+    {
+      "id": "B11",
+      "start": 63.546,
+      "end": 71.01,
+      "dur": 7.464,
+      "zh": "因为繁殖极慢、人人都想抢，最巅峰时一颗球茎居然能换下一整栋运河豪宅。",
+      "en": "Because supply was tiny and demand frenzied, one bulb traded for a whole canal house."
+    },
+    {
+      "id": "B12",
+      "start": 71.26,
+      "end": 78.388,
+      "dur": 7.128,
+      "zh": "可一旦春天花农扩种消息传开、买家冷静撤退，几周之内价格直接崩跌超过九成。",
+      "en": "Once supply expectations shifted and buyers vanished, prices crashed in weeks."
+    },
+    {
+      "id": "B13",
+      "start": 78.638,
+      "end": 84.95,
+      "dur": 6.312,
+      "zh": "记住这句扎心但管用的实话：市场不为你的汗水买单，只为你的不可替代买单。",
+      "en": "Here is the blunt truth: the market doesn't pay for sweat—it pays for scarcity."
+    },
+    {
+      "id": "B14",
+      "start": 85.2,
+      "end": 90.744,
+      "dur": 5.544,
+      "zh": "当所有人都挤在同一扇门前抢工作，门外的站票都能被卷成天价。",
+      "en": "When everyone crowds one narrow door, even standing in line gets expensive."
+    },
+    {
+      "id": "B15",
+      "start": 90.994,
+      "end": 97.906,
+      "dur": 6.912,
+      "zh": "真正赚大钱的诀窍，不是比谁熬夜更狠，而是站在需求刚爆发、供给还没跟上的风口。",
+      "en": "Real upside comes not from grinding harder, but standing where demand surges ahead of supply."
+    },
+    {
+      "id": "B16",
+      "start": 98.156,
+      "end": 104.42,
+      "dur": 6.264,
+      "zh": "少在人挤人的红海赛道里盲目内卷，主动挑一个难而少有人做的技能组合。",
+      "en": "Stop fighting inside crowded lanes—build a rare mix of skills others skip."
+    },
+    {
+      "id": "B17",
+      "start": 104.67,
+      "end": 108.798,
+      "dur": 4.128,
+      "zh": "当你变成稀缺本身，定价权才会真正回到你手里。",
+      "en": "The moment you become scarce, pricing power finally returns to you."
+    }
+  ]
+}

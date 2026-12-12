@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "为什么你想讨好所有人，最后反而把所有人都得罪了？",
+      "en": "Why does trying to please everyone end up upsetting everyone?"
+    },
+    {
+      "id": "B02",
+      "text": "就像盖一条太短的棉被：往上拉盖住肩膀，脚底立刻暴露在冷风里。",
+      "en": "Like a short blanket: pull it over your shoulders, and your feet freeze instantly."
+    },
+    {
+      "id": "B03",
+      "text": "当所有多余空间被榨干，完美双赢根本不存在，经济学叫它帕累托最优。",
+      "en": "Once all slack is gone, win-win stops—economists call this Pareto Optimality."
+    },
+    {
+      "id": "B04",
+      "text": "如果桌子上只有一块固定大小的蛋糕，想要多给左边切厚一寸。",
+      "en": "With one fixed-size cake on the table, cutting a thicker slice for the left side"
+    },
+    {
+      "id": "B05",
+      "text": "唯一的办法，就是从右边那个人盘子里实实在在挖走一块。",
+      "en": "leaves only one option: taking a piece straight off the plate on the right."
+    },
+    {
+      "id": "B06",
+      "text": "生活里处处都是这种零和边界：比如四个性格不同的室友合租同一间大学宿舍。",
+      "en": "Daily life hits this ceiling too—like four different roommates sharing one college dorm."
+    },
+    {
+      "id": "B07",
+      "text": "晚上一个人想开大灯复习看书，另外几个室友却急着关灯早睡。",
+      "en": "One wants the ceiling light on late to study, while the others need darkness to sleep early."
+    },
+    {
+      "id": "B08",
+      "text": "因为房间统共就这么大、头顶只有这一盏灯，你多开一小时灯，室友就实打实少睡一小时觉。",
+      "en": "Because they share one room and one light switch, every extra study hour steals an hour of sleep."
+    },
+    {
+      "id": "B09",
+      "text": "意大利经济学家维尔弗雷多·帕累托，曾用苹果和面包的交换讲透了这个极限。",
+      "en": "Italian economist Vilfredo Pareto explained this boundary with apples and bread."
+    },
+    {
+      "id": "B10",
+      "text": "起初你手里多余苹果，我手里多余面包，互相换一换，两人都比原来更开心。",
+      "en": "At first, trading my extra bread for your extra apples makes both of us happier."
+    },
+    {
+      "id": "B11",
+      "text": "经济学把这种“不伤害任何人、还能让至少一方变好”的调整，叫做帕累托改进。",
+      "en": "Economists call any zero-harm gain like this a Pareto Improvement."
+    },
+    {
+      "id": "B12",
+      "text": "但交换总有尽头——当桌上的多余苹果和多余面包正好换完，双方手里留下的都是自己刚需的那一份。",
+      "en": "Yet mutual trades end—once all spare apples and bread are swapped, both hold only what they truly need."
+    },
+    {
+      "id": "B13",
+      "text": "从这一刻起，你手里已经没有多余东西去补偿对方，再想多咬一口，就只能从对方盘子里硬抢走一口面包。",
+      "en": "With nothing spare left to trade, taking one extra bite now forces the other person to lose bread."
+    },
+    {
+      "id": "B14",
+      "text": "所谓成熟，就是终于承认“既要、又要、还要”在现实天花板面前根本不存在。",
+      "en": "Maturity is accepting that having everything without trade-offs simply does not exist."
+    },
+    {
+      "id": "B15",
+      "text": "当不伤害任何人就再也无法往前一步时，你真正的人生选择才刚刚开始。",
+      "en": "Your real choices begin the moment no painless step forward remains."
+    },
+    {
+      "id": "B16",
+      "text": "先榨干双赢交换的改进空间；一旦撞上天花板，就果断排序、承担取舍。",
+      "en": "Capture every painless gain first; once you hit the ceiling, rank priorities cleanly."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "lang": "zh",
+  "total_dur": 119.552,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 4.262,
+      "dur": 3.912,
+      "zh": "千万别去考验人性，而要学会利用人性！",
+      "en": "Never test human nature—learn to harness it!"
+    },
+    {
+      "id": "B02",
+      "start": 4.512,
+      "end": 11.712,
+      "dur": 7.2,
+      "zh": "老板天天盯梢，员工反而越爱摸鱼；小区贴满环保标语，垃圾桶边还是一团糟。",
+      "en": "Micromanaged staff slack more; posting clean-neighborhood signs still leaves trash piled around bins."
+    },
+    {
+      "id": "B03",
+      "start": 11.962,
+      "end": 18.754,
+      "dur": 6.792,
+      "zh": "改对一条规则，让私心自动替集体干活，经济学把这顶级魔法叫激励相容。",
+      "en": "Flip one rule so self-interest serves the group: economists call this Incentive Compatibility."
+    },
+    {
+      "id": "B04",
+      "start": 19.004,
+      "end": 25.82,
+      "dur": 6.816,
+      "zh": "看两个孩子分一块蛋糕的经典难题：不管家长怎么帮切，两个娃永远喊不公平。",
+      "en": "Watch two kids split one cake: no matter how a parent cuts it, both yell unfair."
+    },
+    {
+      "id": "B05",
+      "start": 26.07,
+      "end": 31.854,
+      "dur": 5.784,
+      "zh": "其实只需要改一条简单规则：由一个孩子动手切蛋糕，让另一个孩子先挑。",
+      "en": "Just change one rule: one child slices the cake, and the other picks first."
+    },
+    {
+      "id": "B06",
+      "start": 32.104,
+      "end": 38.008,
+      "dur": 5.904,
+      "zh": "为了让自己最后剩的那块别太小，切蛋糕的孩子一定会切得比尺子量得还平。",
+      "en": "To protect his own leftover slice, the cutter splits it with laser precision."
+    },
+    {
+      "id": "B07",
+      "start": 38.258,
+      "end": 46.418,
+      "dur": 8.16,
+      "zh": "小区保洁管理也一样：贴一百张标语、派保安天天盯着保洁员，地上照样随处可见塑料瓶和快递盒。",
+      "en": "Neighborhood cleanup works the same: endless warning signs and guards watching still leave bottles everywhere."
+    },
+    {
+      "id": "B08",
+      "start": 46.668,
+      "end": 55.26,
+      "dur": 8.592,
+      "zh": "后来物业只改了一条规矩：分类攒下的废品卖掉，钱全归保洁员自己——不用人催，垃圾桶边天天干干净净。",
+      "en": "Just change one rule—let cleaners keep every dollar from recycled bottles—and bins stay spotless without supervision."
+    },
+    {
+      "id": "B09",
+      "start": 55.51,
+      "end": 60.718,
+      "dur": 5.208,
+      "zh": "十八世纪的英国，曾经用这条法则救下了成千上万条人命。",
+      "en": "In the 18th century, Britain used this exact rule to save thousands of lives at sea."
+    },
+    {
+      "id": "B10",
+      "start": 60.968,
+      "end": 67.88,
+      "dur": 6.912,
+      "zh": "当时英国雇私营商船把囚犯运往澳洲，最早是按“上船时的人头数”付船长运费。",
+      "en": "Private ships carried convicts to Australia, paid upfront per prisoner boarded."
+    },
+    {
+      "id": "B11",
+      "start": 68.13,
+      "end": 75.666,
+      "dur": 7.536,
+      "zh": "船长为了省粮食和医药费疯狂克扣口粮，结果航程中囚犯死亡率高达三成以上。",
+      "en": "To cut food costs, captains starved passengers—death rates soared past thirty percent."
+    },
+    {
+      "id": "B12",
+      "start": 75.916,
+      "end": 82.42,
+      "dur": 6.504,
+      "zh": "政府开天价罚单、严厉道德谴责全没用；后来经济学家只改了短短一句话：",
+      "en": "Heavy fines and moral lectures failed—until economists changed just one line of the contract:"
+    },
+    {
+      "id": "B13",
+      "start": 82.67,
+      "end": 88.43,
+      "dur": 5.76,
+      "zh": "不再按上船人数付钱，改成只按安全抵达澳洲下船的活人人数结账。",
+      "en": "Pay captains strictly for every prisoner who steps off the ship alive in Australia."
+    },
+    {
+      "id": "B14",
+      "start": 88.68,
+      "end": 96.408,
+      "dur": 7.728,
+      "zh": "规则一改，奇迹发生：船长为了多拿运费，主动自费请医生、改善伙食、加装通风。",
+      "en": "Overnight, captains hired doctors, improved food, and ventilated decks to protect profits."
+    },
+    {
+      "id": "B15",
+      "start": 96.658,
+      "end": 103.354,
+      "dur": 6.696,
+      "zh": "没有任何说教，囚犯的航程存活率瞬间从不到七成飙升到百分之九十八以上。",
+      "en": "With zero lectures, survival rates jumped from under seventy percent to over ninety-eight."
+    },
+    {
+      "id": "B16",
+      "start": 103.604,
+      "end": 110.42,
+      "dur": 6.816,
+      "zh": "别去跟奔腾的江水硬顶，要像水电站修一条导流渠，顺着人性的重力去发电。",
+      "en": "Don't fight the river—channel human nature's gravity through turbines like a dam."
+    },
+    {
+      "id": "B17",
+      "start": 110.67,
+      "end": 118.302,
+      "dur": 7.632,
+      "zh": "最高级的管理不是盯死每个人别偷懒，而是把规则调成：他越为自己着想，事越办好。",
+      "en": "Great design makes self-interest and collective success point in the exact same direction."
+    }
+  ]
+}

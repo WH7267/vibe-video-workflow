@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "免费的草地，为什么总是被最先啃光？",
+      "en": "Why is a free public pasture always the first to be stripped bare?"
+    },
+    {
+      "id": "B02",
+      "text": "小区门口一旦宣布免费停车，不出三天就一定被僵尸车和杂物彻底堵死。",
+      "en": "Declare a lot 'free parking,' and within three days it's jammed with abandoned cars."
+    },
+    {
+      "id": "B03",
+      "text": "人人精明算计却一起毁掉资源，经济学管这叫公地悲剧。",
+      "en": "Smart individuals causing collective ruin: economists call this Tragedy of the Commons."
+    },
+    {
+      "id": "B04",
+      "text": "在公司茶水间放一冰箱免费零食，要是完全没人登记管理。",
+      "en": "Stock an office fridge with unmonitored free snacks."
+    },
+    {
+      "id": "B05",
+      "text": "几乎每个人心里都会冒出一句：我要是不拿，马上就被别人拿光了。",
+      "en": "Almost everyone thinks the same line: if I don't grab it now, somebody else will."
+    },
+    {
+      "id": "B06",
+      "text": "结果不到一小时冰箱被扫荡一空，大家抽屉里囤了一堆，最后一半放到过期。",
+      "en": "Within an hour the fridge is empty, drawers overflow, and half the snacks expire."
+    },
+    {
+      "id": "B07",
+      "text": "一九六八年，学者加勒特·哈丁用一片公共牧场写下了这则著名寓言。",
+      "en": "In 1968, Garrett Hardin captured this trap in a famous pasture parable."
+    },
+    {
+      "id": "B08",
+      "text": "村里有一片谁都能免费放羊的公共大草地，草量刚好够养一百只羊。",
+      "en": "A village shares a free public pasture with enough grass to feed one hundred sheep."
+    },
+    {
+      "id": "B09",
+      "text": "牧民心里算着一笔账：多放一只羊，卖羊的钱百分之百归我自己。",
+      "en": "Each herder does the math: adding one more sheep puts one hundred percent of the profit in my pocket."
+    },
+    {
+      "id": "B10",
+      "text": "而草地被啃秃一点的损失，却由全村几十户人一起分摊。",
+      "en": "Meanwhile, the cost of overgrazed grass gets split across the entire village."
+    },
+    {
+      "id": "B11",
+      "text": "于是每个人都抢着拼命加羊，直到整片草皮被啃成荒漠，全村羊群一起饿死。",
+      "en": "So every herder keeps adding sheep until the grass dies—and the whole herd starves."
+    },
+    {
+      "id": "B12",
+      "text": "属于所有人的东西，往往就是最没人真正爱惜的东西。",
+      "en": "What belongs to everyone is almost always cared for by no one."
+    },
+    {
+      "id": "B13",
+      "text": "当好处独享、代价平摊，哪怕一屋子聪明人，也会联手做出最愚蠢的毁灭。",
+      "en": "When gains are private and costs are shared, even smart people trigger collective ruin."
+    },
+    {
+      "id": "B14",
+      "text": "保护公共资源从来不能只靠贴标语、喊觉悟。",
+      "en": "Saving shared resources never works by simply putting up polite reminder signs."
+    },
+    {
+      "id": "B15",
+      "text": "划清产权归属或者按量收费，比如路边装上按小时计费的停车咪表。",
+      "en": "Set clear ownership boundaries or usage pricing, like metered street parking."
+    },
+    {
+      "id": "B16",
+      "text": "让每个使用者亲手承担自己那份真实代价，稀缺资源才能留给真正需要的人。",
+      "en": "Make every user feel the true cost—that's how scarce resources stay alive for all."
+    }
+  ]
+}

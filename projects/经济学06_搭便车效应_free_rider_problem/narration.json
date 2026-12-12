@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "五人小组作业，为什么最后总只有一个人熬夜爆肝？",
+      "en": "In a five-person group project, why does only one person pull the all-nighter?"
+    },
+    {
+      "id": "B02",
+      "text": "另外四个队友全程只在群里回复“收到，辛苦了”，交作业时照样全员拿一样的满分。",
+      "en": "Four teammates only type 'Thanks!' in chat—yet everyone collects the exact same grade."
+    },
+    {
+      "id": "B03",
+      "text": "人越多反而越容易摆烂，经济学把这个集体毒药叫做搭便车效应。",
+      "en": "Bigger groups slack harder: economists call this the Free-Rider Problem."
+    },
+    {
+      "id": "B04",
+      "text": "合租公寓的公共厨房就是最真实的现场：谁主动洗碗，谁就白亏二十分钟休息。",
+      "en": "A shared apartment kitchen proves it: whoever washes dishes loses twenty minutes."
+    },
+    {
+      "id": "B05",
+      "text": "不洗碗的人不用出力，明天照样有干净盘子用，白白享受到一模一样的好处。",
+      "en": "Roommates who do nothing still grab clean plates and enjoy the exact same benefit."
+    },
+    {
+      "id": "B06",
+      "text": "用不了几个星期，连最爱干净的勤快人也会寒心罢工，水槽瞬间堆成灾难。",
+      "en": "Within weeks, even the neatest roommate quits—and the sink turns into chaos."
+    },
+    {
+      "id": "B07",
+      "text": "一九六五年，经济学家奥尔森在集体行动的逻辑里一针见血地指出了原因。",
+      "en": "In 1965, economist Mancur Olson nailed why in The Logic of Collective Action."
+    },
+    {
+      "id": "B08",
+      "text": "只要成果归大家平分、偷懒又不扣一分钱，偷懒就会像病毒一样快速传染。",
+      "en": "Whenever rewards are shared equally and slacking carries zero penalty, slacking spreads."
+    },
+    {
+      "id": "B09",
+      "text": "甚至有一座经典的海边灯塔，让所有商人都陷入了死结。",
+      "en": "Even a simple coastal lighthouse traps rational shipowners in the same deadlock."
+    },
+    {
+      "id": "B10",
+      "text": "黑夜里每艘船都靠灯塔保命，可灯光照出去拦不住任何人免费看。",
+      "en": "Every ship needs the beam to survive, yet you cannot stop non-payers from seeing it."
+    },
+    {
+      "id": "B11",
+      "text": "每个船主都想等别人掏钱建好自己直接蹭光，结果全港口没有一个商人肯出钱。",
+      "en": "Every captain waits for someone else to pay—so nobody ever builds the lighthouse."
+    },
+    {
+      "id": "B12",
+      "text": "记住这句残酷的真相：当偷懒不用付出代价时，努力就会变成一种惩罚。",
+      "en": "When slacking costs nothing, hard work turns into a punishment."
+    },
+    {
+      "id": "B13",
+      "text": "集体冷漠从来不是人性突然变坏，而是好人寒了心，懒人尝到了甜头。",
+      "en": "Collective apathy happens when contributors burn out while free-riders taste easy wins."
+    },
+    {
+      "id": "B14",
+      "text": "指望靠良心和觉悟维持的合作撑不过三天，靠规则锁死的利益才能走长久。",
+      "en": "Cooperation built on guilt breaks in days; cooperation locked by clear rules lasts."
+    },
+    {
+      "id": "B15",
+      "text": "无论带团队还是定分工，千万别只画大饼谈情怀。",
+      "en": "When leading a team or splitting chores, never rely solely on pep talks."
+    },
+    {
+      "id": "B16",
+      "text": "把每块任务拆清署名，让谁干活谁独享红利、不出力就出局，合作才能真正长青。",
+      "en": "Assign clear ownership so rewards follow real output—that's how teamwork survives."
+    }
+  ]
+}

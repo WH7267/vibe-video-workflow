@@ -1,0 +1,95 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "样样都比别人强，为什么还要花钱请人干？",
+      "en": "If you do everything better than others, why still pay someone else?"
+    },
+    {
+      "id": "B02",
+      "text": "用最精密的外科手术刀去削土豆皮，看着很快，其实每切一刀都在巨亏。",
+      "en": "Peeling potatoes with a surgical scalpel looks fast—yet every slice burns fortune."
+    },
+    {
+      "id": "B03",
+      "text": "反直觉的秘密在于：全能亲力亲为反而亏钱，经济学叫这比较优势。",
+      "en": "Doing it all yourself loses money; economists call this Comparative Advantage."
+    },
+    {
+      "id": "B04",
+      "text": "假设一位金牌律师一小时能赚两千块，同时他打字也比专业秘书快一倍。",
+      "en": "Suppose a top lawyer earns two thousand an hour and types twice as fast as an assistant."
+    },
+    {
+      "id": "B05",
+      "text": "那么他该自己打合同，还是花一百块请秘书代劳？",
+      "en": "Should he type his own briefs, or pay an assistant one hundred an hour?"
+    },
+    {
+      "id": "B06",
+      "text": "账一算就惊了：如果他自己花一小时打字，虽省了一百块工资，却少接一单两千块的案子。",
+      "en": "Do the math: typing saves a hundred, yet costs him a two-thousand-yuan legal case."
+    },
+    {
+      "id": "B07",
+      "text": "明明他打字比秘书还快，自己动手照样净亏一千九百块。",
+      "en": "Even though he types faster than the assistant, doing it himself loses nineteen hundred."
+    },
+    {
+      "id": "B08",
+      "text": "一八一七年，英国经济学家大卫·李嘉图用英葡贸易证明了这个颠覆世界的道理。",
+      "en": "In 1817, economist David Ricardo proved this with a famous England-Portugal trade model."
+    },
+    {
+      "id": "B09",
+      "text": "假设葡萄牙不管酿葡萄酒还是织布，效率全比英国高出一截。",
+      "en": "Suppose Portugal makes both wine and cloth faster than England does."
+    },
+    {
+      "id": "B10",
+      "text": "直觉会说，葡萄牙全自己造不就行了吗，何必跟效率更低的英国做买卖？",
+      "en": "Intuition says Portugal should make both itself—why trade with a slower partner?"
+    },
+    {
+      "id": "B11",
+      "text": "李嘉图算出，葡萄牙酿酒比织布更划算，而英国织布的相对代价更低。",
+      "en": "Ricardo showed Portugal's edge is biggest in wine, while England forfeits less in cloth."
+    },
+    {
+      "id": "B12",
+      "text": "于是葡萄牙专心酿酒，英国专心织布再互相交换，两国拿到的酒和布居然双双变多。",
+      "en": "When each specializes and trades, both countries end up with more wine and more cloth."
+    },
+    {
+      "id": "B13",
+      "text": "平庸的人总忙着补齐所有短板，真正的高手只把最锋利的那块长板捅破天。",
+      "en": "Average folks exhaust themselves fixing weak spots; pros push their sharpest edge skyward."
+    },
+    {
+      "id": "B14",
+      "text": "什么杂活都亲力亲为，很多时候不是勤奋，而是根本没算清自己的时间身价。",
+      "en": "Doing every chore yourself isn't diligence—it's forgetting what your best hour is worth."
+    },
+    {
+      "id": "B15",
+      "text": "合作从来不需要“我比你弱”，而是每个人各自挥出最值钱的那一刀。",
+      "en": "Collaboration never requires weakness—it means each person swings their highest-value blade."
+    },
+    {
+      "id": "B16",
+      "text": "今天就给自己算清每小时的最高产值，把低于这个价的琐事果断外包或交给工具。",
+      "en": "Price your highest-value hour today, and delegate or automate everything below it."
+    },
+    {
+      "id": "B17",
+      "text": "把宝贵精力留给唯一不可替代的战场，你才能把产出放大十倍。",
+      "en": "Guard your energy for your sharpest arena, and multiply your real output."
+    }
+  ]
+}
