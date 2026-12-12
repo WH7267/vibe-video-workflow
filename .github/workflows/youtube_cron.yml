@@ -1,0 +1,116 @@
+name: YouTube Scheduled Auto-Upload
+
+on:
+  schedule:
+    # Daily at 09:00 AM Beijing Time (+08:00)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      zh_limit:
+        description: "Max Chinese videos to upload this run"
+        required: true
+        default: "3"
+      en_limit:
+        description: "Max English videos to upload this run"
+        required: true
+        default: "2"
+      dry_run:
+        description: "Dry run only (no API upload)"
+        required: true
+        default: false
+        type: boolean
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install YouTube API dependencies
+        run: pip install --quiet google-api-python-client google-auth-oauthlib
+
+      - name: Restore OAuth credentials and state checkpoint
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_ZH: ${{ secrets.YT_TOKEN_ZH }}
+          YT_TOKEN_EN: ${{ secrets.YT_TOKEN_EN }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$YT_CLIENT_SECRET" > secrets/youtube_client_secret.json
+          printf '%s' "$YT_TOKEN_ZH" > secrets/token_zh.json
+          printf '%s' "$YT_TOKEN_EN" > secrets/token_en.json
+          if gh release view yt-upload-state >/dev/null 2>&1; then
+            gh release download yt-upload-state -D secrets --clobber || true
+          fi
+          [ -f secrets/youtube_state_zh.json ] || echo '{"uploaded":{}}' > secrets/youtube_state_zh.json
+          [ -f secrets/youtube_state_en.json ] || echo '{"uploaded":{}}' > secrets/youtube_state_en.json
+
+      - name: Upload & schedule next Chinese videos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ZH_LIMIT="${{ inputs.zh_limit || '3' }}"
+          DRY_ARG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY_ARG="--dry-run"; fi
+          python scripts/youtube_upload.py \
+            --lang zh \
+            --start-at 2026-12-13T10:00:00+08:00 \
+            --slots "10:00,17:00" \
+            --expect-channel "猫知大赏" \
+            --from-releases \
+            --limit "$ZH_LIMIT" \
+            $DRY_ARG
+
+      - name: Upload & schedule next English videos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EN_LIMIT="${{ inputs.en_limit || '2' }}"
+          DRY_ARG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY_ARG="--dry-run"; fi
+          python scripts/youtube_upload.py \
+            --lang en \
+            --start-at 2026-12-13T10:00:00+08:00 \
+            --slots "10:00,17:00" \
+            --expect-channel "Vibe Catpedia" \
+            --exclude-channel "猫知" \
+            --from-releases \
+            --limit "$EN_LIMIT" \
+            $DRY_ARG
+
+      - name: Persist upload checkpoints to yt-upload-state release
+        if: always() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view yt-upload-state >/dev/null 2>&1; then
+            gh release upload yt-upload-state secrets/youtube_state_zh.json secrets/youtube_state_en.json --clobber
+          else
+            gh release create yt-upload-state secrets/youtube_state_zh.json secrets/youtube_state_en.json \
+              --title "YouTube Scheduled Upload State Checkpoints" \
+              --notes "Automated checkpoint store (contains only public video IDs and schedule timestamps)."
+          fi
+
+      - name: Write run summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          for label, p in [("Chinese Channel", "secrets/youtube_state_zh.json"), ("English Channel", "secrets/youtube_state_en.json")]:
+              data = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
+              ups = data.get("uploaded", {})
+              print(f"### {label}: {len(ups)} / 30 uploaded")
+              for k, v in sorted(ups.items(), key=lambda x: x[1].get("idx", 0)):
+                  print(f"- [{v.get('idx',0):02d}] `{v.get('video_id')}` — {v.get('title')} (`{v.get('publish_at')}`)")
+              print("")
+          PY

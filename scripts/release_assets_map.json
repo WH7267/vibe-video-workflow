@@ -1,0 +1,350 @@
+{
+  "定律01_墨菲定律_murphys_law": {
+    "en": {
+      "tag": "render-projects-01__murphys_law-56",
+      "asset": "Murphys_Law_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-01__murphys_law-56/Murphys_Law_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-01__murphys_law-31",
+      "asset": "MoFeiDingLv_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-01__murphys_law-31/MoFeiDingLv_zh.mp4"
+    }
+  },
+  "定律02_帕金森定律_parkinsons_law": {
+    "en": {
+      "tag": "render-projects-02__parkinsons_law-57",
+      "asset": "Parkinsons_Law_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-02__parkinsons_law-57/Parkinsons_Law_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-02__parkinsons_law-32",
+      "asset": "PaJinSenDingLv_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-02__parkinsons_law-32/PaJinSenDingLv_zh.mp4"
+    }
+  },
+  "定律03_彼得定律_peter_principle": {
+    "en": {
+      "tag": "render-projects-03__peter_principle-70",
+      "asset": "Peter_Principle_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-03__peter_principle-70/Peter_Principle_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-03__peter_principle-33",
+      "asset": "BiDeDingLv_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-03__peter_principle-33/BiDeDingLv_zh.mp4"
+    }
+  },
+  "定律04_马太效应_matthew_effect": {
+    "en": {
+      "tag": "render-projects-04__matthew_effect-77",
+      "asset": "Matthew_Effect_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-04__matthew_effect-77/Matthew_Effect_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-04__matthew_effect-34",
+      "asset": "MaTaiXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-04__matthew_effect-34/MaTaiXiaoYing_zh.mp4"
+    }
+  },
+  "定律05_蝴蝶效应_butterfly_effect": {
+    "en": {
+      "tag": "render-projects-05__butterfly_effect-66",
+      "asset": "Butterfly_Effect_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-05__butterfly_effect-66/Butterfly_Effect_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-05__butterfly_effect-35",
+      "asset": "HuDieXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-05__butterfly_effect-35/HuDieXiaoYing_zh.mp4"
+    }
+  },
+  "定律06_鳄鱼法则_alligator_principle": {
+    "en": {
+      "tag": "render-projects-06__alligator_principle-67",
+      "asset": "Alligator_Principle_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-06__alligator_principle-67/Alligator_Principle_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-06__alligator_principle-36",
+      "asset": "EYuFaZe_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-06__alligator_principle-36/EYuFaZe_zh.mp4"
+    }
+  },
+  "定律07_羊群效应_herd_mentality": {
+    "en": {
+      "tag": "render-projects-07__herd_mentality-68",
+      "asset": "Herd_Mentality_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-07__herd_mentality-68/Herd_Mentality_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-07__herd_mentality-37",
+      "asset": "YangQunXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-07__herd_mentality-37/YangQunXiaoYing_zh.mp4"
+    }
+  },
+  "定律08_二八定律_pareto_principle": {
+    "en": {
+      "tag": "render-projects-08__pareto_principle-78",
+      "asset": "Pareto_Principle_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-08__pareto_principle-78/Pareto_Principle_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-08__pareto_principle-38",
+      "asset": "ErBaDingLv_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-08__pareto_principle-38/ErBaDingLv_zh.mp4"
+    }
+  },
+  "定律09_破窗效应_broken_windows_theory": {
+    "en": {
+      "tag": "render-projects-09__broken_windows_theory-72",
+      "asset": "Broken_Windows_Theory_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-09__broken_windows_theory-72/Broken_Windows_Theory_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-09__broken_windows_theory-39",
+      "asset": "PoChuangXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-09__broken_windows_theory-39/PoChuangXiaoYing_zh.mp4"
+    }
+  },
+  "定律10_木桶定律_wooden_bucket_theory": {
+    "en": {
+      "tag": "render-projects-10__wooden_bucket_theory-73",
+      "asset": "Wooden_Bucket_Theory_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-10__wooden_bucket_theory-73/Wooden_Bucket_Theory_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-10__wooden_bucket_theory-40",
+      "asset": "MuTongDingLv_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-10__wooden_bucket_theory-40/MuTongDingLv_zh.mp4"
+    }
+  },
+  "定律11_贝勃定律_weber_fechner_law": {
+    "en": {
+      "tag": "render-projects-11__weber_fechner_law-74",
+      "asset": "Weber_Fechner_Law_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-11__weber_fechner_law-74/Weber_Fechner_Law_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-11__weber_fechner_law-41",
+      "asset": "BeiBoDingLv_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-11__weber_fechner_law-41/BeiBoDingLv_zh.mp4"
+    }
+  },
+  "定律12_巴纳姆效应_barnum_effect": {
+    "en": {
+      "tag": "render-projects-12__barnum_effect-75",
+      "asset": "Barnum_Effect_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-12__barnum_effect-75/Barnum_Effect_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-12__barnum_effect-42",
+      "asset": "BaNaMuXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-12__barnum_effect-42/BaNaMuXiaoYing_zh.mp4"
+    }
+  },
+  "定律13_三明治效应_sandwich_feedback_effect": {
+    "en": {
+      "tag": "render-projects-13__sandwich_feedback_effect-79",
+      "asset": "Sandwich_Feedback_Effect_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-13__sandwich_feedback_effect-79/Sandwich_Feedback_Effect_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-13__sandwich_feedback_effect-43",
+      "asset": "SanMingZhiXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-13__sandwich_feedback_effect-43/SanMingZhiXiaoYing_zh.mp4"
+    }
+  },
+  "定律14_鸟笼效应_birdcage_diderot_effect": {
+    "en": {
+      "tag": "render-projects-14__birdcage_diderot_effect-80",
+      "asset": "Birdcage_Effect_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-14__birdcage_diderot_effect-80/Birdcage_Effect_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-14__birdcage_diderot_effect-44",
+      "asset": "NiaoLongXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-14__birdcage_diderot_effect-44/NiaoLongXiaoYing_zh.mp4"
+    }
+  },
+  "经济学01_机会成本_opportunity_cost": {
+    "en": {
+      "tag": "render-projects-01__opportunity_cost-58",
+      "asset": "Opportunity_Cost_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-01__opportunity_cost-58/Opportunity_Cost_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-01__opportunity_cost-22",
+      "asset": "JiHuiChengBen_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-01__opportunity_cost-22/JiHuiChengBen_zh.mp4"
+    }
+  },
+  "经济学02_边际递减效应_diminishing_marginal_utility": {
+    "en": {
+      "tag": "render-projects-02__diminishing_marginal_utility-47",
+      "asset": "Diminishing_Marginal_Utility_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-02__diminishing_marginal_utility-47/Diminishing_Marginal_Utility_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-02__diminishing_marginal_utility-19",
+      "asset": "BianJiDiJianXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-02__diminishing_marginal_utility-19/BianJiDiJianXiaoYing_zh.mp4"
+    }
+  },
+  "经济学03_沉没成本_sunk_cost_fallacy": {
+    "en": {
+      "tag": "render-projects-03__sunk_cost_fallacy-76",
+      "asset": "Sunk_Cost_Fallacy_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-03__sunk_cost_fallacy-76/Sunk_Cost_Fallacy_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-03__sunk_cost_fallacy-20",
+      "asset": "ChenMoChengBen_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-03__sunk_cost_fallacy-20/ChenMoChengBen_zh.mp4"
+    }
+  },
+  "经济学04_供需法则_supply_and_demand": {
+    "en": {
+      "tag": "render-projects-04__supply_and_demand-61",
+      "asset": "Supply_and_Demand_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-04__supply_and_demand-61/Supply_and_Demand_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-04__supply_and_demand-23",
+      "asset": "GongXuFaZe_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-04__supply_and_demand-23/GongXuFaZe_zh.mp4"
+    }
+  },
+  "经济学05_比较优势_comparative_advantage": {
+    "en": {
+      "tag": "render-projects-05__comparative_advantage-62",
+      "asset": "Comparative_Advantage_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-05__comparative_advantage-62/Comparative_Advantage_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-05__comparative_advantage-24",
+      "asset": "BiJiaoYouShi_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-05__comparative_advantage-24/BiJiaoYouShi_zh.mp4"
+    }
+  },
+  "经济学06_搭便车效应_free_rider_problem": {
+    "en": {
+      "tag": "render-projects-06__free_rider_problem-63",
+      "asset": "Free_Rider_Problem_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-06__free_rider_problem-63/Free_Rider_Problem_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-06__free_rider_problem-25",
+      "asset": "DaBianCheXiaoYing_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-06__free_rider_problem-25/DaBianCheXiaoYing_zh.mp4"
+    }
+  },
+  "经济学07_帕累托最优_pareto_optimality": {
+    "en": {
+      "tag": "render-projects-07__pareto_optimality-52",
+      "asset": "Pareto_Optimality_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-07__pareto_optimality-52/Pareto_Optimality_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-07__pareto_optimality-26",
+      "asset": "PaLeiTuoZuiYou_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-07__pareto_optimality-26/PaLeiTuoZuiYou_zh.mp4"
+    }
+  },
+  "经济学08_柠檬市场_market_for_lemons": {
+    "en": {
+      "tag": "render-projects-08__market_for_lemons-53",
+      "asset": "Market_for_Lemons_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-08__market_for_lemons-53/Market_for_Lemons_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-08__market_for_lemons-27",
+      "asset": "NingMengShiChang_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-08__market_for_lemons-27/NingMengShiChang_zh.mp4"
+    }
+  },
+  "经济学09_公地悲剧_tragedy_of_the_commons": {
+    "en": {
+      "tag": "render-projects-09__tragedy_of_the_commons-64",
+      "asset": "Tragedy_of_the_Commons_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-09__tragedy_of_the_commons-64/Tragedy_of_the_Commons_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-09__tragedy_of_the_commons-28",
+      "asset": "GongDiBeiJu_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-09__tragedy_of_the_commons-28/GongDiBeiJu_zh.mp4"
+    }
+  },
+  "经济学10_激励相容_incentive_compatibility": {
+    "en": {
+      "tag": "render-projects-10__incentive_compatibility-55",
+      "asset": "Incentive_Compatibility_en.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-10__incentive_compatibility-55/Incentive_Compatibility_en.mp4"
+    },
+    "zh": {
+      "tag": "render-projects-10__incentive_compatibility-29",
+      "asset": "JiLiXiangRong_zh.mp4",
+      "url": "https://github.com/WH7267/vibe-video-workflow/releases/download/render-projects-10__incentive_compatibility-29/JiLiXiangRong_zh.mp4"
+    }
+  },
+  "心理01_假性休息与躺平疲惫_rest_burnout": {
+    "zh": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych01_Rest_Burnout_zh.mp4"
+    },
+    "en": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych01_Rest_Burnout_en.mp4"
+    }
+  },
+  "心理02_报复性熬夜_revenge_bedtime_procrastination": {
+    "zh": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych02_Revenge_Bedtime_Procrastination_zh.mp4"
+    },
+    "en": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych02_Revenge_Bedtime_Procrastination_en.mp4"
+    }
+  },
+  "心理03_过度独立伪装_hyper_independence": {
+    "zh": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych03_Hyper_Independence_zh.mp4"
+    },
+    "en": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych03_Hyper_Independence_en.mp4"
+    }
+  },
+  "心理04_选择瘫痪与快乐透支_choice_overload": {
+    "zh": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych04_Choice_Overload_zh.mp4"
+    },
+    "en": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych04_Choice_Overload_en.mp4"
+    }
+  },
+  "心理05_收藏夹吃灰与学习型拖延_collectors_fallacy": {
+    "zh": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych05_Collectors_Fallacy_zh.mp4"
+    },
+    "en": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych05_Collectors_Fallacy_en.mp4"
+    }
+  },
+  "心理06_情绪劳动隐形透支_emotional_labor": {
+    "zh": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych06_Emotional_Labor_zh.mp4"
+    },
+    "en": {
+      "tag": "media-psych-30pack",
+      "asset": "Psych06_Emotional_Labor_en.mp4"
+    }
+  }
+}
