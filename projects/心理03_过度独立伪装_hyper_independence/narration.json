@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "生病自己去医院，搬家从不找朋友，这真的是内心强大吗？",
+      "en": "Going to the hospital alone, moving without asking a soul—is that really pure strength?"
+    },
+    {
+      "id": "B02",
+      "text": "嘴上总说着“我一个人挺好、不想麻烦任何人”，但其实心底只是怕靠不住别人罢了。",
+      "en": "Saying 'I'm fine, I hate bothering people' often just hides the fear of being let down."
+    },
+    {
+      "id": "B03",
+      "text": "把不敢依赖包装成享受孤独，心理学管这种防弹衣叫过度独立。",
+      "en": "Dressing emotional avoidance up as pride: psychologists call this Hyper-Independence."
+    },
+    {
+      "id": "B04",
+      "text": "这几年网络上特别流行一句话：“智者不入爱河，独处最清醒。”",
+      "en": "Online culture loves praising total detachment as the ultimate sign of maturity."
+    },
+    {
+      "id": "B05",
+      "text": "我们开始把“谁也不需要”当成一枚值得炫耀的勋章，甚至为从不向朋友吐露脆弱而自豪。",
+      "en": "We wear 'needing nobody' like a badge of honor, proud of never showing vulnerability."
+    },
+    {
+      "id": "B06",
+      "text": "但拆开心理学家鲍尔比的依恋理论就会发现，极端自力更生往往不是天性孤傲。",
+      "en": "Yet Bowlby's attachment research shows extreme self-reliance rarely comes from calm superiority."
+    },
+    {
+      "id": "B07",
+      "text": "它是大脑在经历过期待落空或关系流动性太高后，算出来的一笔“预期损失厌恶账”。",
+      "en": "After repeated disappointments, your brain runs a cold calculation to prevent future pain."
+    },
+    {
+      "id": "B08",
+      "text": "大脑心想：既然向别人伸手可能会扑空、被敷衍、甚至被辜负，不如提前把需求彻底关掉。",
+      "en": "If reaching out risks being ignored or hurt, the safest shortcut is shutting down the need upfront."
+    },
+    {
+      "id": "B09",
+      "text": "于是你给自己修了一座精致又冰冷的透明玻璃罩，每次有一丝可能失望，就往上再加一块砖。",
+      "en": "So you build a sleek glass fortress, stacking another brick each time a cloud of disappointment appears."
+    },
+    {
+      "id": "B10",
+      "text": "确实，从那以后再也没有人能轻易伤害到你。",
+      "en": "True—from that day on, nobody gets close enough to hurt you easily."
+    },
+    {
+      "id": "B11",
+      "text": "但代价是，你就像把双人自行车生生锯掉一半骑着赶路，虽然不用配合任何人，却累得喘不过气。",
+      "en": "Yet it's like sawing a tandem bike in half: no need to coordinate, but twice as exhausting to pedal."
+    },
+    {
+      "id": "B12",
+      "text": "记住这句话：过度独立从来不是性格骄傲，而是受过伤的大脑穿上的防弹衣。",
+      "en": "Hyper-independence isn't a personality flex; it is bulletproof armor forged by past letdowns."
+    },
+    {
+      "id": "B13",
+      "text": "当你把心门锁得连一丝风都吹不进来时，外面的阳光也同样照不进去了。",
+      "en": "When you lock your door so tight that no wind enters, no sunlight gets inside either."
+    },
+    {
+      "id": "B14",
+      "text": "真正的强大，从来不是硬扛着“谁也不需要”。",
+      "en": "Real strength isn't proving you can endure everything completely alone."
+    },
+    {
+      "id": "B15",
+      "text": "而是练习“低风险的微小依赖”——从请信任的朋友顺手帮一个小忙、或者分担一句烦心事开始。",
+      "en": "Practice small, low-risk trust: ask a reliable friend for one minor favor or share an honest worry."
+    },
+    {
+      "id": "B16",
+      "text": "最高级的成熟，是既能一个人安稳走过黑夜，也敢在天亮时放心把手伸给别人。",
+      "en": "True maturity is walking through the dark alone, while still daring to lean on someone in the light."
+    }
+  ]
+}

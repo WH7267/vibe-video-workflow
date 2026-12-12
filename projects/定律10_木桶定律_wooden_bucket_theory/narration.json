@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "九块木板都有两米高，唯独一块只有二十厘米，这只木桶能装多少水？",
+      "en": "Nine planks stand two meters tall, one is twenty centimeters—how much water can this barrel hold?"
+    },
+    {
+      "id": "B02",
+      "text": "不管上面开多大的水龙头拼命灌水，水位也永远只能锁死在二十厘米。",
+      "en": "No matter how hard you pour water in from above, the level stays locked at twenty centimeters."
+    },
+    {
+      "id": "B03",
+      "text": "决定上限的往往不是你最长的板，而是最短那块，这叫木桶定律。",
+      "en": "Your limit isn't set by your tallest strength, but your shortest weak link: The Bucket Theory."
+    },
+    {
+      "id": "B04",
+      "text": "其实这个道理早在十九世纪就被德国化学家李比希用庄稼验证过。",
+      "en": "Back in the nineteenth century, German chemist Justus von Liebig proved this on crops."
+    },
+    {
+      "id": "B05",
+      "text": "李比希在田里做实验发现：氮磷钾各种肥料就算拼命猛加到过量，",
+      "en": "In field tests, Liebig saw that even dumping extra nitrogen and potash onto soil"
+    },
+    {
+      "id": "B06",
+      "text": "只要土壤里缺了最关键的一丁点微量元素，整片庄稼就死活再也长不高一寸。",
+      "en": "meant nothing if one single trace mineral ran low—crop yield hit an immediate ceiling."
+    },
+    {
+      "id": "B07",
+      "text": "科学家把它叫做“最小因子定律”，后来变成家喻户晓的漏水木桶。",
+      "en": "Scientists named it the Law of the Minimum—famously pictured as a leaking wooden barrel."
+    },
+    {
+      "id": "B08",
+      "text": "放到人生和团队里更扎心：很多非常有才华的人，最后全都输在一块致命短板上。",
+      "en": "In life and work, it hurts even more: brilliant people often crash over one fatal blind spot."
+    },
+    {
+      "id": "B09",
+      "text": "有人专业技术全公司第一，却因为一点小事当场脾气爆炸，亲手毁掉大项目合作。",
+      "en": "A top expert blows up over a minor critique and burns down a major partnership."
+    },
+    {
+      "id": "B10",
+      "text": "有人赚钱能力极强，却靠长期熬夜和高压把身体彻底拖垮，最后一切归零。",
+      "en": "A high earner grinds without sleep until poor health wipes out everything built."
+    },
+    {
+      "id": "B11",
+      "text": "还有人产品打磨得极其惊艳，却因为死活不肯开口宣传，好东西永远没人看见。",
+      "en": "A creator builds a gem, yet stays completely invisible for refusing to communicate."
+    },
+    {
+      "id": "B12",
+      "text": "决定一只木桶最多能装多少水的，从来不是最长那块板有多高，而是最短那块板有多低——水只要漫过缺口，就会哗哗流光。",
+      "en": "How much water a wooden barrel holds isn't set by its tallest plank, but its shortest—once water hits that notch, it pours straight out."
+    },
+    {
+      "id": "B13",
+      "text": "在底部那个漏水的缺口没补上之前，长板的每一次加高都是徒劳。",
+      "en": "Until you patch the leak at the bottom, piling more effort on top is wasted energy."
+    },
+    {
+      "id": "B14",
+      "text": "当然，补短板不是让你变成样样平庸的全才。",
+      "en": "Fixing your weak spot doesn't mean chasing boring perfection across every skill."
+    },
+    {
+      "id": "B15",
+      "text": "先分清“无关痛痒的弱项”和“拖垮全局的致命短板”——比如情绪失控、健康预警、基础沟通。",
+      "en": "Separate harmless flaws from fatal bottlenecks—like burnout, temper, or basic communication."
+    },
+    {
+      "id": "B16",
+      "text": "把致命短板补齐到及格线，再把长板发挥到极致，这只木桶才能装满你应得的财富。",
+      "en": "Bring the bottleneck up to passing grade—then let your tallest strengths fill the barrel."
+    }
+  ]
+}

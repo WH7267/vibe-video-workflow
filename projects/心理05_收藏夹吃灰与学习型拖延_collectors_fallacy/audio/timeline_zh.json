@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 106.822,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 6.086,
+      "dur": 5.736,
+      "zh": "手机收藏夹里存了几百个干货视频，为什么从头到尾一个都没看？",
+      "en": "You saved hundreds of life-changing tutorials—why haven't you rewatched a single one?"
+    },
+    {
+      "id": "B02",
+      "start": 6.336,
+      "end": 15.36,
+      "dur": 9.024,
+      "zh": "刷到必看书单、大神教程，手指条件反射点一下收藏，心里瞬间踏实；几个月后再看，全在吃灰。",
+      "en": "Bookmarking a study guide feels great for five seconds—months later, it just collects digital dust."
+    },
+    {
+      "id": "B03",
+      "start": 15.61,
+      "end": 20.722,
+      "dur": 5.112,
+      "zh": "把“存起来”误以为“学会了”，心理学把这陷阱叫收藏者谬误。",
+      "en": "Mistaking saving for mastering: psychologists call this Collector's Fallacy."
+    },
+    {
+      "id": "B04",
+      "start": 20.972,
+      "end": 26.852,
+      "dur": 5.88,
+      "zh": "这就像花大价钱买满一整书架的精装专业书，却连塑封都懒得拆开。",
+      "en": "It's like buying a whole bookcase of hardcover books and never peeling off the plastic wrap."
+    },
+    {
+      "id": "B05",
+      "start": 27.102,
+      "end": 34.038,
+      "dur": 6.936,
+      "zh": "每天路过看着那满墙整齐的书脊，你心里就已经觉得自己满腹经纶、饱读诗书了。",
+      "en": "Just admiring the neat rows along your wall fools you into feeling well-read and accomplished."
+    },
+    {
+      "id": "B06",
+      "start": 34.288,
+      "end": 38.296,
+      "dur": 4.008,
+      "zh": "为什么按下小小的收藏键，就能骗过聪明的大脑？",
+      "en": "How does tapping one tiny 'Save' button fool an otherwise smart brain?"
+    },
+    {
+      "id": "B07",
+      "start": 38.546,
+      "end": 44.066,
+      "dur": 5.52,
+      "zh": "因为大脑的奖赏系统有时分不清“保存了资料”和“真正学完了任务”。",
+      "en": "Because your reward system struggles to tell 'storing files' apart from 'finishing real work.'"
+    },
+    {
+      "id": "B08",
+      "start": 44.316,
+      "end": 51.996,
+      "dur": 7.68,
+      "zh": "点击收藏的那一秒，微小的完成偏见就已经触发了一次成就感闭环，误以为自己已经变优秀了。",
+      "en": "The instant you bookmark it, premature completion bias fires a tiny dopamine win—tricking you into feeling improved."
+    },
+    {
+      "id": "B09",
+      "start": 52.246,
+      "end": 57.646,
+      "dur": 5.4,
+      "zh": "可往更深处挖，还有个不好意思承认的真相：预防性自我设限。",
+      "en": "Dig deeper and there's an ego trap hiding underneath: self-handicapping."
+    },
+    {
+      "id": "B10",
+      "start": 57.896,
+      "end": 65.024,
+      "dur": 7.128,
+      "zh": "真刀真枪去写文章、敲代码、做项目，上场后可能会写得烂、会失败、会很丢脸。",
+      "en": "Actually writing, coding, or shipping a project risks clumsy mistakes and public failure."
+    },
+    {
+      "id": "B11",
+      "start": 65.274,
+      "end": 71.994,
+      "dur": 6.72,
+      "zh": "而一直停在“收集干货、准备起跑”的阶段，你就可以永远做一个“还没真正发力的潜力股”。",
+      "en": "Staying forever in 'research mode' lets you remain an undefeated genius who simply hasn't started yet."
+    },
+    {
+      "id": "B12",
+      "start": 72.244,
+      "end": 78.412,
+      "dur": 6.168,
+      "zh": "所以请听清这句实话：囤积干货，其实是一种零风险的自我感动。",
+      "en": "Hoarding tutorials is risk-free self-flattery—if you never start, you can never fail."
+    },
+    {
+      "id": "B13",
+      "start": 78.662,
+      "end": 84.086,
+      "dur": 5.424,
+      "zh": "存进收藏夹里的从来不是知识，只是你用来缓解焦虑的数字止痛药。",
+      "en": "What sits inside your bookmarks isn't knowledge; it's just a digital painkiller for anxiety."
+    },
+    {
+      "id": "B14",
+      "start": 84.336,
+      "end": 91.488,
+      "dur": 7.152,
+      "zh": "真正拉开人与人差距的，从来不是你收藏了多少秘籍，而是你笨拙地练成了哪一招。",
+      "en": "What separates people isn't how many secrets they saved, but the one move they clumsily practiced."
+    },
+    {
+      "id": "B15",
+      "start": 91.738,
+      "end": 98.89,
+      "dur": 7.152,
+      "zh": "从今天起立一个硬闸门：“收藏夹上限十条法则”——不把旧的消化用出来，绝不存新的一条。",
+      "en": "Set a hard output gate today: cap bookmarks at ten—nothing new enters until one gets used in real life."
+    },
+    {
+      "id": "B16",
+      "start": 99.14,
+      "end": 105.572,
+      "dur": 6.432,
+      "zh": "现在就关掉收藏按钮，挑里面最旧的那一条，花十五分钟笨拙地动手练一遍。",
+      "en": "Stop saving right now—pick your oldest bookmark and spend fifteen messy minutes putting it into action."
+    }
+  ]
+}

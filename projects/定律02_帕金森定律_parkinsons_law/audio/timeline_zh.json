@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 109.51,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 5.678,
+      "dur": 5.328,
+      "zh": "同一份工作，给你五小时写完，给你五天也照样拖到第五天。",
+      "en": "Give yourself five hours for a report and it takes five hours; give five days and it takes five days."
+    },
+    {
+      "id": "B02",
+      "start": 5.928,
+      "end": 13.2,
+      "dur": 7.272,
+      "zh": "给你十分钟出门，你光速洗漱准时出发；给你两小时准备，反而磨蹭到最后依然迟到。",
+      "en": "Ten minutes to leave and you're on time; two hours to get ready and you still run late."
+    },
+    {
+      "id": "B03",
+      "start": 13.45,
+      "end": 19.714,
+      "dur": 6.264,
+      "zh": "工作就像气体，给它多大的容器，它就会膨胀到多大，这叫帕金森定律。",
+      "en": "Work expands like gas to fill whatever time container you give it: Parkinson's Law."
+    },
+    {
+      "id": "B04",
+      "start": 19.964,
+      "end": 25.172,
+      "dur": 5.208,
+      "zh": "每天从早忙到晚脚不沾地，晚上却发现正事一件没推动。",
+      "en": "Ever hustle nonstop from morning to night, only to finish zero real priorities?"
+    },
+    {
+      "id": "B05",
+      "start": 25.422,
+      "end": 32.358,
+      "dur": 6.936,
+      "zh": "对比一下死线前一小时的超神效率，和一整天悠闲周末的废柴感，反差极其荒诞。",
+      "en": "Compare your superhuman speed one hour before a deadline against a whole wasted weekend."
+    },
+    {
+      "id": "B06",
+      "start": 32.608,
+      "end": 38.656,
+      "dur": 6.048,
+      "zh": "一九五八年，英国学者帕金森研究政府部门时发现了更离谱的数据。",
+      "en": "In 1958, British historian Parkinson uncovered shocking numbers inside the Royal Navy."
+    },
+    {
+      "id": "B07",
+      "start": 38.906,
+      "end": 45.674,
+      "dur": 6.768,
+      "zh": "十几年间，英国海军主力战舰数量暴跌了百分之六十八，舰上官兵大幅裁减。",
+      "en": "Over fourteen years, capital warships plunged sixty-eight percent and sailors shrank."
+    },
+    {
+      "id": "B08",
+      "start": 45.924,
+      "end": 53.604,
+      "dur": 7.68,
+      "zh": "按理说行政文书该少一大半吧？可办公室里的行政官员人数反而逆势暴增了百分之七十八。",
+      "en": "Yet office bureaucrats guarding the paperwork somehow exploded by seventy-eight percent."
+    },
+    {
+      "id": "B09",
+      "start": 53.854,
+      "end": 60.814,
+      "dur": 6.96,
+      "zh": "原因很简单：一旦时间过分充裕，大脑会自动制造无数琐碎细节来填满空白。",
+      "en": "When time feels endless, the brain automatically invents trivial chores to pad the void."
+    },
+    {
+      "id": "B10",
+      "start": 61.064,
+      "end": 68.744,
+      "dur": 7.68,
+      "zh": "比如反复微调字体行距、先收拾半小时桌面、顺手刷一圈消息、过度纠结无关痛痒的开头。",
+      "en": "Tweaking fonts ten times, tidying the desk, checking chats, overthinking an opening line."
+    },
+    {
+      "id": "B11",
+      "start": 68.994,
+      "end": 72.666,
+      "dur": 3.672,
+      "zh": "你根本不是懒癌晚期，也不是意志力薄弱。",
+      "en": "You aren't lazy, and your willpower isn't broken."
+    },
+    {
+      "id": "B12",
+      "start": 72.916,
+      "end": 79.828,
+      "dur": 6.912,
+      "zh": "大脑天生厌恶高消耗的深度思考，所以总爱用低难度的“假性忙碌”来逃避核心难题。",
+      "en": "The brain dreads deep focus, so it hides behind easy busywork to delay real thinking."
+    },
+    {
+      "id": "B13",
+      "start": 80.078,
+      "end": 86.102,
+      "dur": 6.024,
+      "zh": "记住这句话：没有硬性截止日期的任务，永远排在人生清单的最后一名。",
+      "en": "A task without a hard deadline stays at the bottom of your to-do list forever."
+    },
+    {
+      "id": "B14",
+      "start": 86.352,
+      "end": 91.272,
+      "dur": 4.92,
+      "zh": "想治好时间注水，靠打鸡血没用，必须主动收紧容器。",
+      "en": "Pep talks won't shrink wasted hours—you have to deliberately compress the container."
+    },
+    {
+      "id": "B15",
+      "start": 91.522,
+      "end": 99.85,
+      "dur": 8.328,
+      "zh": "三招立刻见效：第一，把交差期限直接砍掉一半；第二，用二十五分钟倒计时锁定单任务。",
+      "en": "Three fixes: cut deadlines in half, box focus into strict 25-minute countdowns,"
+    },
+    {
+      "id": "B16",
+      "start": 100.1,
+      "end": 108.26,
+      "dur": 8.16,
+      "zh": "第三，先用最短时间写出粗糙初稿再打磨——限制时间，才能逼出大脑真正的最高配置。",
+      "en": "and ship an ugly draft first—constraining time unlocks your brain's highest gear."
+    }
+  ]
+}

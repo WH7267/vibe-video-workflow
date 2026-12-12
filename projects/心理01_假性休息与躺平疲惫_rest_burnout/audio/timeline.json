@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 103.726,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 4.598,
+      "dur": 4.248,
+      "zh": "为什么周末在床上躺了两天，周一却比上班还累？",
+      "en": "Why do you feel more exhausted on Monday after lying in bed all weekend?"
+    },
+    {
+      "id": "B02",
+      "start": 4.848,
+      "end": 11.424,
+      "dur": 6.576,
+      "zh": "什么活也没干，只是躺着刷了两天手机，结果眼睛发酸、脑子沉得像灌了铅。",
+      "en": "You did zero chores—just scrolled your phone in bed—yet your mind feels heavier than ever."
+    },
+    {
+      "id": "B03",
+      "start": 11.674,
+      "end": 17.53,
+      "dur": 5.856,
+      "zh": "身体躺平不等于大脑关机，这就是假性休息制造的“躺平式疲惫”。",
+      "en": "Physical stillness isn't mental shutdown: the hidden drain of Rest Burnout."
+    },
+    {
+      "id": "B04",
+      "start": 17.78,
+      "end": 22.412,
+      "dur": 4.632,
+      "zh": "现代人最常犯的错，就是把“换个姿势耗电”当成了休息。",
+      "en": "Modern minds constantly mistake draining the battery in a new posture for real rest."
+    },
+    {
+      "id": "B05",
+      "start": 22.662,
+      "end": 29.502,
+      "dur": 6.84,
+      "zh": "你躺在沙发上看似一动不动，其实手指每滑一次屏，大脑就在高频处理十几条新刺激。",
+      "en": "While your body lies motionless, every swipe forces your brain to process nonstop fragmented noise."
+    },
+    {
+      "id": "B06",
+      "start": 29.752,
+      "end": 35.152,
+      "dur": 5.4,
+      "zh": "更要命的耗电大户，藏在后台——心理学叫它蔡格尼克效应。",
+      "en": "Even worse is what runs invisibly in the background: The Zeigarnik Effect."
+    },
+    {
+      "id": "B07",
+      "start": 35.402,
+      "end": 41.738,
+      "dur": 6.336,
+      "zh": "一九二七年心理学家蔡格尼克发现：人对“还没做完的事”会产生持续的心理张力。",
+      "en": "In 1927, Bluma Zeigarnik showed that unfinished tasks keep firing persistent mental tension."
+    },
+    {
+      "id": "B08",
+      "start": 41.988,
+      "end": 49.548,
+      "dur": 7.56,
+      "zh": "没发完的邮件、没定下来的周一计划、模糊的焦虑，在脑海里就像一百个没关掉的后台窗口。",
+      "en": "Unanswered messages, Monday plans, and vague worries stay open like a hundred background tabs."
+    },
+    {
+      "id": "B09",
+      "start": 49.798,
+      "end": 56.71,
+      "dur": 6.912,
+      "zh": "表面上看手机屏幕已经息屏黑掉了，可机身还在隐隐发烫，电量百分比一格一格往下掉。",
+      "en": "Your screen looks dark and locked, yet the battery keeps overheating and draining underneath."
+    },
+    {
+      "id": "B10",
+      "start": 56.96,
+      "end": 62.888,
+      "dur": 5.928,
+      "zh": "再加上刷手机时隐约的负罪感，最后落得个“玩也没玩痛快，歇也没歇明白”。",
+      "en": "Add quiet guilt while scrolling, and you neither enjoyed the break nor recovered your energy."
+    },
+    {
+      "id": "B11",
+      "start": 63.138,
+      "end": 67.626,
+      "dur": 4.488,
+      "zh": "没有心理闭合的休息，只是换了个姿势在偷偷耗电。",
+      "en": "Rest without mental closure is simply draining your battery in a different posture."
+    },
+    {
+      "id": "B12",
+      "start": 67.876,
+      "end": 74.068,
+      "dur": 6.192,
+      "zh": "刷手机也从来不是在给自己充电，只是用别人的热闹麻痹自己的疲惫。",
+      "en": "Scrolling doesn't recharge you—it merely numbs your fatigue with other people's highlights."
+    },
+    {
+      "id": "B13",
+      "start": 74.318,
+      "end": 79.67,
+      "dur": 5.352,
+      "zh": "其实心理学家早就验证过一键关闭后台的办法：外部卸载。",
+      "en": "Psychologists found a remarkably simple way to force those background tabs closed: offloading."
+    },
+    {
+      "id": "B14",
+      "start": 79.92,
+      "end": 87.6,
+      "dur": 7.68,
+      "zh": "下班或周末开始前，花五分钟把脑子里所有悬着没干的事全写到一张纸上，写明下一步。",
+      "en": "Before resting, spend five minutes dumping every open loop and next step onto real paper."
+    },
+    {
+      "id": "B15",
+      "start": 87.85,
+      "end": 93.634,
+      "dur": 5.784,
+      "zh": "只要大脑确认“纸已经记好了、不会忘”，蔡格尼克张力就会立刻解除。",
+      "en": "Once your brain trusts the paper won't forget, those background alarms finally power down."
+    },
+    {
+      "id": "B16",
+      "start": 93.884,
+      "end": 102.476,
+      "dur": 8.592,
+      "zh": "然后把手机放进另一个房间，挑一件不用做决定的低刺激活动——散步、发呆、或者闭眼彻底失联半小时。",
+      "en": "Then leave your phone in another room and do one quiet low-decision activity—giving yourself permission to truly unplug."
+    }
+  ]
+}

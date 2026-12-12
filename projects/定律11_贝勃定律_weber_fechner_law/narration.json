@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "为什么一开始掏心掏肺给到一百分，最后反而最不被珍惜？",
+      "en": "Why does giving someone one hundred percent from day one make them take you for granted?"
+    },
+    {
+      "id": "B02",
+      "text": "天天秒回、有求必应，只要有一次太累只给八十分，对方就觉得你变心了。",
+      "en": "Reply in seconds every day, and the one time you drop to eighty percent, they feel betrayed."
+    },
+    {
+      "id": "B03",
+      "text": "人类的感受很容易被高起点麻痹，心理学叫这韦伯费希纳定律，也叫贝勃定律。",
+      "en": "High baselines numb human feeling: the Weber-Fechner Law, often called the contrast threshold."
+    },
+    {
+      "id": "B04",
+      "text": "先看一个消费里的怪现象：晚上点一份二十块钱的外卖，",
+      "en": "Notice a weird everyday contrast: you order a twenty-yuan meal delivery late at night,"
+    },
+    {
+      "id": "B05",
+      "text": "如果配送费从三块涨到五块，多出两块钱你气得直接关掉软件不买了。",
+      "en": "and if the fee jumps by two yuan, you get annoyed enough to close the app."
+    },
+    {
+      "id": "B06",
+      "text": "可换作买一套几百万的房子、或者几十万装修时，多加两千块手续费你连眼都不眨。",
+      "en": "Yet when buying a million-yuan home, an extra two-thousand-yuan fee barely makes you blink."
+    },
+    {
+      "id": "B07",
+      "text": "明明同样是真金白银，为什么两千块反而不如两块钱让你心疼？",
+      "en": "Same hard-earned cash—why does losing two thousand hurt way less than losing two?"
+    },
+    {
+      "id": "B08",
+      "text": "因为十九世纪心理学家韦伯和费希纳发现：大脑从不计算绝对数字，只对比相对比例。",
+      "en": "Weber and Fechner proved the brain ignores absolute size—it only measures relative change."
+    },
+    {
+      "id": "B09",
+      "text": "当你右手本来就拎着十公斤重物时，再往上加一公斤，手臂几乎感觉不到变化。",
+      "en": "Hold ten kilograms in your hand and add one more—your arm barely notices the extra weight."
+    },
+    {
+      "id": "B10",
+      "text": "强刺激会瞬间把大脑的感受基准线拉到天花板，往后所有小变化都会自动失去感觉。",
+      "en": "A massive initial shock pushes your baseline skyward, numbing every smaller shift afterward."
+    },
+    {
+      "id": "B11",
+      "text": "就像花五千块买手机时，顺手加五十块贴膜连眼都不眨；可转头去买菜，多花五块钱都要跟摊主讲半天——强刺激早就拉高了你的价格底线。",
+      "en": "Spend five thousand on a phone and fifty for a screen guard feels tiny—yet at a veggie stall, five extra yuan sparks a fierce bargain."
+    },
+    {
+      "id": "B12",
+      "text": "放在感情与职场上更要命：刚入职无条件背锅加班、谈恋爱第一天把所有惊喜放完，",
+      "en": "In love and work it hurts even worse: burning every favor upfront at a new job or relationship"
+    },
+    {
+      "id": "B13",
+      "text": "人性最隐秘的弱点，就是把你拼尽全力的“一百分”，当成理所当然的“起步价”。",
+      "en": "quietly turns your maximum one hundred percent into everyone's expected baseline."
+    },
+    {
+      "id": "B14",
+      "text": "最忌讳一上来就给满，因为往后哪怕退回八十五分，在对方眼里都是滑坡和敷衍。",
+      "en": "Starting at peak intensity leaves zero room upward—even eighty-five feels like a downgrade."
+    },
+    {
+      "id": "B15",
+      "text": "真正的长久相处之道，是阶梯式释放善意：永远保留三成余地，让付出呈缓慢上升曲线。",
+      "en": "Master gradual generosity: hold thirty percent back so warmth steadily trends upward over time."
+    },
+    {
+      "id": "B16",
+      "text": "留三分余地，既是为了保护不被透支的自己，也是给未来的关系留出升温空间。",
+      "en": "Keeping margin protects your energy—and leaves room for real delight to grow."
+    }
+  ]
+}

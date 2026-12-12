@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "为什么所有好机会，最后都只流向了那百分之一的人？",
+      "en": "Why do almost all big opportunities flow straight to the top one percent?"
+    },
+    {
+      "id": "B02",
+      "text": "同样发两条视频，一条刚出炉有十人点赞，系统就会狂推几百万；另一条没人点就石沉大海。",
+      "en": "Two identical videos go live: one gets ten early likes and explodes; the other vanishes."
+    },
+    {
+      "id": "B03",
+      "text": "强者愈强、弱者愈弱的冷酷算法，社会学叫这马太效应。",
+      "en": "The ruthless loop where winners keep winning: sociologists call it The Matthew Effect."
+    },
+    {
+      "id": "B04",
+      "text": "一九六八年，著名社会学家罗伯特·莫顿在科学界发现了这惊人一幕。",
+      "en": "In 1968, sociologist Robert Merton uncovered this exact bias inside the world of science."
+    },
+    {
+      "id": "B05",
+      "text": "当一位诺贝尔奖得主和一位普通学者共同署名发表了突破性论文，",
+      "en": "When a Nobel laureate and a lesser-known researcher co-author a breakthrough paper,"
+    },
+    {
+      "id": "B06",
+      "text": "哪怕主要工作是后者干的，读者、掌声和科研经费也会自动全归那位名气更大的学者。",
+      "en": "credit, applause, and future grants overwhelmingly flow to the already-famous name."
+    },
+    {
+      "id": "B07",
+      "text": "莫顿由此看穿：现实世界从不按“一分耕耘一分收获”的直线分配奖励。",
+      "en": "Merton realized the world doesn't hand out rewards linearly by equal sweat."
+    },
+    {
+      "id": "B08",
+      "text": "它遵循的是“优势累积”——最初哪怕只领先一丁点，也会立刻触发系统的正反馈循环。",
+      "en": "It runs on cumulative advantage: a tiny early edge triggers a runaway positive feedback loop."
+    },
+    {
+      "id": "B09",
+      "text": "山顶滚下的雪球越大，吸走的积雪就越快；散落路边的小雪花却在太阳下瞬间融化。",
+      "en": "A rolling snowball gathers speed and size while isolated snowflakes melt away."
+    },
+    {
+      "id": "B10",
+      "text": "所以普通人最容易掉进的坑，不是不够努力，而是陷入“全面平庸陷阱”。",
+      "en": "So the biggest trap for ordinary people isn't laziness—it's spreading effort too thin."
+    },
+    {
+      "id": "B11",
+      "text": "把有限精力平均分成十份去做十件事，结果没有一件事能跨过引爆正反馈的门槛。",
+      "en": "Divide limited energy evenly across ten tasks, and none ever crosses the tipping point."
+    },
+    {
+      "id": "B12",
+      "text": "记住这句扎心的真相：在马太效应面前，全面平庸几乎等于全面出局。",
+      "en": "Under the Matthew Effect, being average at everything means losing at everything."
+    },
+    {
+      "id": "B13",
+      "text": "这个世界奖励的从来不是你多苦劳，而是你手里已经拥有的筹码。",
+      "en": "The world doesn't reward sheer sweat—it rewards the leverage you've already built."
+    },
+    {
+      "id": "B14",
+      "text": "既然改不了规则，普通人唯一聪明的玩法，就是把所有阳光聚焦在一个放大镜下。",
+      "en": "Since you can't rewrite the rule, focus every beam through a single magnifying glass."
+    },
+    {
+      "id": "B15",
+      "text": "不要同时推十块重石，先集中八成资源打爆一个最小维度的长板，制造你的第一颗雪球。",
+      "en": "Stop pushing ten boulders at once: pour eighty percent into one sharp edge to start your snowball."
+    },
+    {
+      "id": "B16",
+      "text": "只要有一点能做到前十名，世界的正反馈就会开始倒过来为你滚雪球。",
+      "en": "Once one single strength breaks into the top tier, the system starts compounding for you."
+    }
+  ]
+}

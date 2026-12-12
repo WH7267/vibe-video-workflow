@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "为什么全公司卖货最牛的销冠，一升成销售总监业绩就崩？",
+      "en": "Why does the company's #1 salesperson crash the moment they become sales director?"
+    },
+    {
+      "id": "B02",
+      "text": "写代码最快的技术大神，当上主管后天天崩溃开会；连很多大领导看起来都平庸。",
+      "en": "Star coders burn out as managers—and many big bosses seem strangely bad at their jobs."
+    },
+    {
+      "id": "B03",
+      "text": "现代职场用你过去的本事推你去不擅长的坑，这残酷规律叫彼得定律。",
+      "en": "Workplaces promote you into roles you can't handle: this is The Peter Principle."
+    },
+    {
+      "id": "B04",
+      "text": "一九六九年，教育心理学家劳伦斯·彼得揭穿了这个层级制度的死穴。",
+      "en": "In 1969, psychologist Laurence Peter exposed this built-in flaw of corporate hierarchies."
+    },
+    {
+      "id": "B05",
+      "text": "在层级晋升里，只要你在当前岗位干得漂亮，系统唯一的奖励就是把你往上一级提。",
+      "en": "Whenever you shine in your current job, the system rewards you by pushing you one rung up."
+    },
+    {
+      "id": "B06",
+      "text": "干得好就继续升，直到某天你终于升到一个完全超出你能力范围的岗位。",
+      "en": "You keep rising until one day you land in a role that completely exceeds your skill set."
+    },
+    {
+      "id": "B07",
+      "text": "因为新岗位表现平庸，你再也升不动了，于是便被永久卡死在这个位子上。",
+      "en": "Since you struggle in that new seat, promotions stop—leaving you permanently stuck there."
+    },
+    {
+      "id": "B08",
+      "text": "残酷的数学结果就是：整个组织的高层，最终往往被“刚刚到达不胜任上限的人”占满。",
+      "en": "The ruthless math: upper management fills up with people who just hit their limit."
+    },
+    {
+      "id": "B09",
+      "text": "因为“自己能做好业务”和“能带团队管好人”，根本就是两套截然不同的技能。",
+      "en": "Doing the craft yourself and leading a team require two totally different skill sets."
+    },
+    {
+      "id": "B10",
+      "text": "把水里的游泳冠军强行拖上高空走钢丝，他摔下来不是不够努力，而是放错了地方。",
+      "en": "Putting a champion swimmer onto a tightrope doesn't fail from laziness—it's pure mismatch."
+    },
+    {
+      "id": "B11",
+      "text": "很多大公司为什么流程越来越僵化、每天开没完没了的会？",
+      "en": "Why do big corporations grow bloated with endless meetings and red tape?"
+    },
+    {
+      "id": "B12",
+      "text": "彼得把这叫做“彼得假象”——不胜任的管理者往往靠堆砌形式主义，掩盖拿不出结果的慌张。",
+      "en": "Peter called it pseudo-progress: struggling managers hide behind bureaucracy to mask weak results."
+    },
+    {
+      "id": "B13",
+      "text": "记住这句话：升职从来不是对过去的奖赏，而是对未来全新能力的残酷考验。",
+      "en": "A promotion isn't a trophy for yesterday—it's a brand-new test for tomorrow."
+    },
+    {
+      "id": "B14",
+      "text": "当所有人都在盲目往上爬时，最终停在顶端的，往往是刚好爬不动的人。",
+      "en": "When everyone climbs blindly, the top gets packed with people who hit their ceiling."
+    },
+    {
+      "id": "B15",
+      "text": "想打破彼得定律，千万别把“当领导”当成职场唯一的成功标准。",
+      "en": "To beat the Peter Principle, stop treating management titles as the only path to success."
+    },
+    {
+      "id": "B16",
+      "text": "分清管理通道与专家通道，呆在能让你持续发光的真本事区间，比虚荣头衔值钱一百倍。",
+      "en": "Separate specialist tracks from management—your zone of genius beats hollow titles every time."
+    }
+  ]
+}

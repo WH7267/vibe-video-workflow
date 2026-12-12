@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "为什么只要破例熬了一次夜，接下来一整周都会跟着失控？",
+      "en": "Why does staying up late just once make your entire week spiral out of control?"
+    },
+    {
+      "id": "B02",
+      "text": "房间只要有一个角落开始堆乱，不出三天，整个屋子就会顺理成章变成垃圾场。",
+      "en": "Leave one corner messy, and within three days the whole room turns into chaos."
+    },
+    {
+      "id": "B03",
+      "text": "放任一个小漏洞引爆全面崩溃，心理学把这连锁反应叫做破窗效应。",
+      "en": "Letting one small crack trigger total collapse: The Broken Windows Theory."
+    },
+    {
+      "id": "B04",
+      "text": "一九六九年，心理学家菲利普·津巴多做过一个极富震撼力的“无主汽车实验”。",
+      "en": "In 1969, psychologist Philip Zimbardo ran a striking abandoned-car experiment."
+    },
+    {
+      "id": "B05",
+      "text": "他在治安良好的高档社区街边停了一辆完好无损的轿车，整整七天居然连道划痕都没有。",
+      "en": "He parked an intact car on a safe Palo Alto street—for a full week, nobody touched it."
+    },
+    {
+      "id": "B06",
+      "text": "接着津巴多亲自拿起铁锤，把车窗玻璃砸碎了一个角，然后直接转身离开，故意留着不管也不修。",
+      "en": "Then Zimbardo smashed one corner of a window with a hammer and deliberately walked away without fixing it."
+    },
+    {
+      "id": "B07",
+      "text": "就因为这个没人理会的缺口，路人看成了一辆无主废车：几个小时后有人先拆走了电瓶，紧接着众人一拥而上，把整辆车拆成了空壳。",
+      "en": "Passersby read that unfixed crack as an abandoned car—hours later someone took the battery, then a crowd stripped the whole car bare."
+    },
+    {
+      "id": "B08",
+      "text": "犯罪学家威尔逊和凯林由此揭开了破窗效应：人类行为极度依赖环境给出的暗示。",
+      "en": "Wilson and Kelling named it Broken Windows: human behavior takes cues from its environment."
+    },
+    {
+      "id": "B09",
+      "text": "一面干净墙上如果没人擦掉第一块涂鸦，几天内就会被乱七八糟的喷漆彻底淹没。",
+      "en": "If nobody cleans the first graffiti mark on a white wall, the whole wall is soon covered."
+    },
+    {
+      "id": "B10",
+      "text": "因为那扇没修的破窗，正在无声地向所有人发送一条许可：“这里没人管，怎么搞都行。”",
+      "en": "That unfixed window silently broadcasts a clear permission slip: nobody cares here—anything goes."
+    },
+    {
+      "id": "B11",
+      "text": "放到自己身上也是同样道理：书桌堆的第一堆杂物、开会迟到的五分钟、一次“算了不叠被子”。",
+      "en": "Life works identically: a cluttered desk, tolerating five-minute tardiness, skipping the bed once."
+    },
+    {
+      "id": "B12",
+      "text": "所有的全面崩溃，最初都只是一次“算了，就这一次”的微小妥协。",
+      "en": "Every total collapse begins with a single 'whatever, just this once' compromise."
+    },
+    {
+      "id": "B13",
+      "text": "毁掉自律的从来不是什么大风大浪，而是你随手留下的那第一扇破窗。",
+      "en": "Discipline isn't destroyed by major crises, but by the first broken window you leave unfixed."
+    },
+    {
+      "id": "B14",
+      "text": "好消息是：混乱会传染，秩序同样会传染——关键就看你先守住哪一个。",
+      "en": "The good news: chaos is contagious, and so is order—it depends on which one you guard first."
+    },
+    {
+      "id": "B15",
+      "text": "建立“五分钟微修复”原则：水渍顺手擦、杂物立刻归位，绝不让第一块碎玻璃过夜。",
+      "en": "Use a five-minute repair rule: wipe spills right away and never let the first crack stay overnight."
+    },
+    {
+      "id": "B16",
+      "text": "哪怕只收拾好一张书桌，也是在向大脑宣告：我依然牢牢掌控着自己的生活。",
+      "en": "Even tidying a single desk tells your brain: I am still firmly in command of my life."
+    }
+  ]
+}

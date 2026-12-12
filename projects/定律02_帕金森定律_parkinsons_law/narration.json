@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "同一份工作，给你五小时写完，给你五天也照样拖到第五天。",
+      "en": "Give yourself five hours for a report and it takes five hours; give five days and it takes five days."
+    },
+    {
+      "id": "B02",
+      "text": "给你十分钟出门，你光速洗漱准时出发；给你两小时准备，反而磨蹭到最后依然迟到。",
+      "en": "Ten minutes to leave and you're on time; two hours to get ready and you still run late."
+    },
+    {
+      "id": "B03",
+      "text": "工作就像气体，给它多大的容器，它就会膨胀到多大，这叫帕金森定律。",
+      "en": "Work expands like gas to fill whatever time container you give it: Parkinson's Law."
+    },
+    {
+      "id": "B04",
+      "text": "每天从早忙到晚脚不沾地，晚上却发现正事一件没推动。",
+      "en": "Ever hustle nonstop from morning to night, only to finish zero real priorities?"
+    },
+    {
+      "id": "B05",
+      "text": "对比一下死线前一小时的超神效率，和一整天悠闲周末的废柴感，反差极其荒诞。",
+      "en": "Compare your superhuman speed one hour before a deadline against a whole wasted weekend."
+    },
+    {
+      "id": "B06",
+      "text": "一九五八年，英国学者帕金森研究政府部门时发现了更离谱的数据。",
+      "en": "In 1958, British historian Parkinson uncovered shocking numbers inside the Royal Navy."
+    },
+    {
+      "id": "B07",
+      "text": "十几年间，英国海军主力战舰数量暴跌了百分之六十八，舰上官兵大幅裁减。",
+      "en": "Over fourteen years, capital warships plunged sixty-eight percent and sailors shrank."
+    },
+    {
+      "id": "B08",
+      "text": "按理说行政文书该少一大半吧？可办公室里的行政官员人数反而逆势暴增了百分之七十八。",
+      "en": "Yet office bureaucrats guarding the paperwork somehow exploded by seventy-eight percent."
+    },
+    {
+      "id": "B09",
+      "text": "原因很简单：一旦时间过分充裕，大脑会自动制造无数琐碎细节来填满空白。",
+      "en": "When time feels endless, the brain automatically invents trivial chores to pad the void."
+    },
+    {
+      "id": "B10",
+      "text": "比如反复微调字体行距、先收拾半小时桌面、顺手刷一圈消息、过度纠结无关痛痒的开头。",
+      "en": "Tweaking fonts ten times, tidying the desk, checking chats, overthinking an opening line."
+    },
+    {
+      "id": "B11",
+      "text": "你根本不是懒癌晚期，也不是意志力薄弱。",
+      "en": "You aren't lazy, and your willpower isn't broken."
+    },
+    {
+      "id": "B12",
+      "text": "大脑天生厌恶高消耗的深度思考，所以总爱用低难度的“假性忙碌”来逃避核心难题。",
+      "en": "The brain dreads deep focus, so it hides behind easy busywork to delay real thinking."
+    },
+    {
+      "id": "B13",
+      "text": "记住这句话：没有硬性截止日期的任务，永远排在人生清单的最后一名。",
+      "en": "A task without a hard deadline stays at the bottom of your to-do list forever."
+    },
+    {
+      "id": "B14",
+      "text": "想治好时间注水，靠打鸡血没用，必须主动收紧容器。",
+      "en": "Pep talks won't shrink wasted hours—you have to deliberately compress the container."
+    },
+    {
+      "id": "B15",
+      "text": "三招立刻见效：第一，把交差期限直接砍掉一半；第二，用二十五分钟倒计时锁定单任务。",
+      "en": "Three fixes: cut deadlines in half, box focus into strict 25-minute countdowns,"
+    },
+    {
+      "id": "B16",
+      "text": "第三，先用最短时间写出粗糙初稿再打磨——限制时间，才能逼出大脑真正的最高配置。",
+      "en": "and ship an ugly draft first—constraining time unlocks your brain's highest gear."
+    }
+  ]
+}

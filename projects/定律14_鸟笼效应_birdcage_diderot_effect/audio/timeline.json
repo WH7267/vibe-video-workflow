@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 112.966,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 6.302,
+      "dur": 5.952,
+      "zh": "本来只是买了一件打折上衣，为什么最后把裤子、鞋子和包全换了一遍？",
+      "en": "You only bought one discounted shirt—why did you end up replacing your pants, shoes, and bag?"
+    },
+    {
+      "id": "B02",
+      "start": 6.552,
+      "end": 13.32,
+      "dur": 6.768,
+      "zh": "家里越买越满、工资月月光，消费雪球往往就始于一只看似无害的“空鸟笼”。",
+      "en": "Clutter piles up and paychecks vanish—all starting from one innocent 'empty birdcage.'"
+    },
+    {
+      "id": "B03",
+      "start": 13.57,
+      "end": 19.258,
+      "dur": 5.688,
+      "zh": "为了配齐一件小东西而背上一整套负担，心理学叫做鸟笼效应。",
+      "en": "Buying a whole lifestyle just to match one small item: The Birdcage Effect."
+    },
+    {
+      "id": "B04",
+      "start": 19.508,
+      "end": 24.044,
+      "dur": 4.536,
+      "zh": "心理学家詹姆斯·卡尔森曾跟朋友打过一个很有趣的赌。",
+      "en": "Psychologist James Carlson once made a clever bet with a friend."
+    },
+    {
+      "id": "B05",
+      "start": 24.294,
+      "end": 30.99,
+      "dur": 6.696,
+      "zh": "他精挑细选了一只非常漂亮的空鸟笼送给朋友，让朋友挂在客厅最显眼的正中央。",
+      "en": "He gifted the friend an ornate empty birdcage and asked him to hang it in the living room."
+    },
+    {
+      "id": "B06",
+      "start": 31.24,
+      "end": 38.944,
+      "dur": 7.704,
+      "zh": "结果不到一个月，朋友真的忍不住去买了一只鸟回来养，接着又买了鸟食、鸟架和清洁工具。",
+      "en": "Within a month, the friend bought a bird—followed by birdseed, perches, and cleaning gear."
+    },
+    {
+      "id": "B07",
+      "start": 39.194,
+      "end": 46.394,
+      "dur": 7.2,
+      "zh": "因为每次有客人来，都会好奇问一句：“你的鸟呢？”——空荡荡的笼子让人浑身别扭。",
+      "en": "Every guest asked 'Where's the bird?'—the empty cage created an itch only matching items could scratch."
+    },
+    {
+      "id": "B08",
+      "start": 46.644,
+      "end": 54.564,
+      "dur": 7.92,
+      "zh": "早在一七六九年，法国哲学家狄德罗就亲自踩过一模一样的坑，这在学界也叫狄德罗效应。",
+      "en": "Back in 1769, French philosopher Denis Diderot fell into the exact same trap—the Diderot Effect."
+    },
+    {
+      "id": "B09",
+      "start": 54.814,
+      "end": 62.614,
+      "dur": 7.8,
+      "zh": "有人送了狄德罗一件极其华丽的猩红色睡袍，他穿上一看，瞬间觉得脚下的旧地毯配不上它，",
+      "en": "Gifted a gorgeous scarlet dressing gown, Diderot suddenly felt his old rug looked shabby beside it,"
+    },
+    {
+      "id": "B10",
+      "start": 62.864,
+      "end": 70.928,
+      "dur": 8.064,
+      "zh": "换了新地毯又觉得旧书桌太寒酸，接着一路把椅子、挂画全换掉，最后居然换光积蓄陷入拮据。",
+      "en": "then replaced his desk, chairs, and art to match—until his savings were completely gone."
+    },
+    {
+      "id": "B11",
+      "start": 71.178,
+      "end": 78.618,
+      "dur": 7.44,
+      "zh": "现代商家最爱用这招“钩子产品”：极便宜卖你一台打印机，再靠天价墨盒把钱成倍赚回去。",
+      "en": "Modern brands use this daily: sell a dirt-cheap printer to lock you into sky-high ink refills."
+    },
+    {
+      "id": "B12",
+      "start": 78.868,
+      "end": 85.084,
+      "dur": 6.216,
+      "zh": "很多时候根本不是你需要那只鸟，而是你受不了看着心里那只“空鸟笼”。",
+      "en": "Most of the time you don't even want the bird—you just can't stand staring at an empty cage."
+    },
+    {
+      "id": "B13",
+      "start": 85.334,
+      "end": 91.91,
+      "dur": 6.576,
+      "zh": "警惕那些看起来“免费”或者“打折”的小礼物，它往往是你后面一连串账单的入场券。",
+      "en": "Beware of 'free' gifts or tiny bargains—they are often admission tickets to a long string of bills."
+    },
+    {
+      "id": "B14",
+      "start": 92.16,
+      "end": 97.896,
+      "dur": 5.736,
+      "zh": "真正的奢侈，不是拥有配套齐全的一切，而是不被物品反过来奴役。",
+      "en": "True luxury isn't owning matching sets of everything—it's refusing to serve your stuff."
+    },
+    {
+      "id": "B15",
+      "start": 98.146,
+      "end": 104.554,
+      "dur": 6.408,
+      "zh": "买东西或接新项目前，先算清背后的配套时间、金钱和维护精力。",
+      "en": "Before buying anything new or starting a project, price the hidden matching and maintenance costs."
+    },
+    {
+      "id": "B16",
+      "start": 104.804,
+      "end": 111.716,
+      "dur": 6.912,
+      "zh": "勇敢扔掉不合时宜的赠品与“空鸟笼”，你的时间和钱包才会真正重新属于自己。",
+      "en": "Toss out unnecessary empty cages—and watch your time and wallet return to your control."
+    }
+  ]
+}

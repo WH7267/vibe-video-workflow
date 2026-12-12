@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 114.022,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 6.35,
+      "dur": 6.0,
+      "zh": "“你外表看似坚强，其实夜深人静时常感到孤独”——是不是觉得太准了？",
+      "en": "'You look strong outside, yet feel lonely late at night'—eerily accurate, right?"
+    },
+    {
+      "id": "B02",
+      "start": 6.6,
+      "end": 14.52,
+      "dur": 7.92,
+      "zh": "每次刷到星座运势和性格测试，简直像有人在你脑子里装了监控，可其实套在九成的人身上全中。",
+      "en": "Horoscopes and tests feel like someone read your diary—yet that exact line fits ninety percent of us."
+    },
+    {
+      "id": "B03",
+      "start": 14.77,
+      "end": 20.554,
+      "dur": 5.784,
+      "zh": "大脑爱对模糊话术自动对号入座，心理学管这叫巴纳姆效应。",
+      "en": "Your brain projects itself onto vague praise: this is The Barnum Effect."
+    },
+    {
+      "id": "B04",
+      "start": 20.804,
+      "end": 28.34,
+      "dur": 7.536,
+      "zh": "一九四八年，心理学家伯特伦·福勒在大学课堂上做了一次极其扎心的恶作剧实验。",
+      "en": "In 1948, psychologist Bertram Forer pulled an eye-opening prank in his college classroom."
+    },
+    {
+      "id": "B05",
+      "start": 28.59,
+      "end": 35.934,
+      "dur": 7.344,
+      "zh": "他先让三十九名学生认真填完一份“专属人格测试”，声称会给每个人寄回独一无二的分析报告。",
+      "en": "Thirty-nine students took a 'custom personality test,' promised an individual analysis."
+    },
+    {
+      "id": "B06",
+      "start": 36.184,
+      "end": 43.504,
+      "dur": 7.32,
+      "zh": "一周后福勒把报告发下去，其实全班每个人手里拿的，是完完全全一模一样的一张纸。",
+      "en": "A week later, Forer handed out reports—every single student received the exact same sheet."
+    },
+    {
+      "id": "B07",
+      "start": 43.754,
+      "end": 50.834,
+      "dur": 7.08,
+      "zh": "上面的内容，全是他随手从街头报纸的星座运势专栏里东拼西凑剪出来的废话。",
+      "en": "Every line was simply copy-pasted straight out of a cheap newspaper horoscope column."
+    },
+    {
+      "id": "B08",
+      "start": 51.084,
+      "end": 57.756,
+      "dur": 6.672,
+      "zh": "结果让学生给报告准确度打五分制评分，全班平均竟然打出了高达四点二六分！",
+      "en": "Asked to rate accuracy out of five, the class gave that generic sheet a stunning 4.26."
+    },
+    {
+      "id": "B09",
+      "start": 58.006,
+      "end": 64.87,
+      "dur": 6.864,
+      "zh": "福勒由此拆穿了“巴纳姆语句”的万能三配方：第一正反两面全包，外向有时也内向；",
+      "en": "Forer cracked the formula: first, cover both extremes—outgoing yet sometimes shy;"
+    },
+    {
+      "id": "B10",
+      "start": 65.12,
+      "end": 72.68,
+      "dur": 7.56,
+      "zh": "第二夸奖为主、顺带捎上一点无伤大雅的小缺点；第三尽量绝对模糊，留白让你自己填故事。",
+      "en": "second, mostly flattering with mild flaws; third, stay vague so you fill in your own story."
+    },
+    {
+      "id": "B11",
+      "start": 72.93,
+      "end": 79.194,
+      "dur": 6.264,
+      "zh": "就像一把形状模糊的万能钥匙，插进十把完全不同的门锁里居然全都能转开。",
+      "en": "Like one master skeleton key sliding smoothly into ten completely different locks."
+    },
+    {
+      "id": "B12",
+      "start": 79.444,
+      "end": 86.116,
+      "dur": 6.672,
+      "zh": "不是算命先生和大数据看穿了你，而是你主动拿自己的亲身经历填满了他的空白。",
+      "en": "The fortune teller didn't read your mind—you eagerly filled their blanks with your own life."
+    },
+    {
+      "id": "B13",
+      "start": 86.366,
+      "end": 92.846,
+      "dur": 6.48,
+      "zh": "真正危险的不是测试本身，而是我们太容易拿几个模糊标签去“自我设限”。",
+      "en": "The real danger isn't the quiz—it's letting vague labels shrink your future choices."
+    },
+    {
+      "id": "B14",
+      "start": 93.096,
+      "end": 99.48,
+      "dur": 6.384,
+      "zh": "用“我本来就是内向人格”逃避表达，用“水逆期”安慰工作失误，不知不觉活成剧本。",
+      "en": "Hiding behind 'I'm just an introvert' or blaming star signs slowly turns you into a script."
+    },
+    {
+      "id": "B15",
+      "start": 99.73,
+      "end": 105.826,
+      "dur": 6.096,
+      "zh": "记住这句话：当一句话能同时形容所有人时，它其实谁也没有真正形容。",
+      "en": "When one sentence describes everybody at once, it actually describes nobody at all."
+    },
+    {
+      "id": "B16",
+      "start": 106.076,
+      "end": 112.772,
+      "dur": 6.696,
+      "zh": "星座和测试图一乐就行；标签是理解自己的参考工具，绝不是用来关住自己的牢笼。",
+      "en": "Treat quizzes as fun mirrors, not cages—define yourself through actions, never four letters."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 112.582,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 5.174,
+      "dur": 4.824,
+      "zh": "为什么平时天天带伞不下雨，偏偏没带就暴雨倾盆？",
+      "en": "Why is it sunny every day you carry an umbrella, and pouring the day you forget?"
+    },
+    {
+      "id": "B02",
+      "start": 5.424,
+      "end": 12.072,
+      "dur": 6.648,
+      "zh": "手机戴着壳怎么摔都不坏，刚摘下来一秒屏幕就碎了——这真不是你天生倒霉。",
+      "en": "Drop your phone in a case and it survives; take the case off once and it shatters—it isn't bad luck."
+    },
+    {
+      "id": "B03",
+      "start": 12.322,
+      "end": 18.322,
+      "dur": 6.0,
+      "zh": "只要漏洞客观存在，时间总会把它变成必然，这就是著名的墨菲定律。",
+      "en": "Whenever a flaw exists, time turns it into certainty: this is Murphy's Law."
+    },
+    {
+      "id": "B04",
+      "start": 18.572,
+      "end": 25.604,
+      "dur": 7.032,
+      "zh": "一九四九年，美国空军工程师爱德华·墨菲正在做一项火箭雪橇减速实验。",
+      "en": "In 1949, Air Force engineer Edward Murphy ran a high-speed rocket-sled deceleration test."
+    },
+    {
+      "id": "B05",
+      "start": 25.854,
+      "end": 32.982,
+      "dur": 7.128,
+      "zh": "实验人员需要把十六个测量传感器装在安全带上，每个传感器都有正反两种接法。",
+      "en": "Technicians had to wire sixteen sensors onto a harness, each with two possible ways."
+    },
+    {
+      "id": "B06",
+      "start": 33.232,
+      "end": 40.192,
+      "dur": 6.96,
+      "zh": "结果测试结束一看仪器，读数居然全是零——因为技术员把十六个传感器全部装反了。",
+      "en": "After the run, every gauge read zero—all sixteen sensors had been wired backward."
+    },
+    {
+      "id": "B07",
+      "start": 40.442,
+      "end": 47.282,
+      "dur": 6.84,
+      "zh": "墨菲震惊之下说了一句大实话：如果有一种可能把事做错，就迟早有人会这么做。",
+      "en": "Stunned, Murphy stated the truth: if something can be wired wrong, someone eventually will."
+    },
+    {
+      "id": "B08",
+      "start": 47.532,
+      "end": 53.964,
+      "dur": 6.432,
+      "zh": "这根本不是玄学诅咒，背后是冷冰冰的概率与大脑记忆筛选在联手起作用。",
+      "en": "This isn't a mystical curse—it's cold probability teamed up with selective memory."
+    },
+    {
+      "id": "B09",
+      "start": 54.214,
+      "end": 61.774,
+      "dur": 7.56,
+      "zh": "哪怕一次失误的概率只有百分之一，只要你重复做两百次，至少出一次事的概率就飙升到八成六。",
+      "en": "Even a one-percent failure chance repeated two hundred times jumps to an eighty-six percent certainty."
+    },
+    {
+      "id": "B10",
+      "start": 62.024,
+      "end": 69.704,
+      "dur": 7.68,
+      "zh": "加上人类大脑天然更容易记住倒霉狼狈的瞬间，忘掉九十九次风平浪静，就成了“越怕越来”。",
+      "en": "Plus, our brains remember disasters vividly while forgetting ninety-nine calm days."
+    },
+    {
+      "id": "B11",
+      "start": 69.954,
+      "end": 76.626,
+      "dur": 6.672,
+      "zh": "更要命的是，人在重要时刻越害怕出错，焦虑就会让手脚越僵硬变形。",
+      "en": "Worse still, fearing mistakes during big moments triggers anxiety that makes your hands shake."
+    },
+    {
+      "id": "B12",
+      "start": 76.876,
+      "end": 84.436,
+      "dur": 7.56,
+      "zh": "越怕发言卡壳就越结巴，越怕端水洒出来手就越抖，心理暗示直接加速了失误。",
+      "en": "Worrying about stumbling makes you stammer; fearing a spill makes you drop the glass."
+    },
+    {
+      "id": "B13",
+      "start": 84.686,
+      "end": 91.07,
+      "dur": 6.384,
+      "zh": "记住这句话：墨菲定律从不诅咒任何人，它只是在惩罚你的侥幸心理。",
+      "en": "Remember: Murphy's Law curses nobody—it simply punishes wishful thinking."
+    },
+    {
+      "id": "B14",
+      "start": 91.32,
+      "end": 97.608,
+      "dur": 6.288,
+      "zh": "真正的安全感，从来不是祈祷风平浪静，而是提前在船底备好救生艇。",
+      "en": "True peace of mind isn't praying for calm seas—it is packing a lifeboat beforehand."
+    },
+    {
+      "id": "B15",
+      "start": 97.858,
+      "end": 104.986,
+      "dur": 7.128,
+      "zh": "像顶级工程师一样做防御性设计：重要文件留双备份、关键流程列检查清单。",
+      "en": "Think like a top engineer: keep double backups, use checklists, and design error-proof steps."
+    },
+    {
+      "id": "B16",
+      "start": 105.236,
+      "end": 111.332,
+      "dur": 6.096,
+      "zh": "把“应该不会这么巧吧”换成“万一出事怎么接住”，你就能把倒霉扼杀在摇篮里。",
+      "en": "Trade 'it won't happen to me' for a solid backup plan—and stop bad luck before it starts."
+    }
+  ]
+}

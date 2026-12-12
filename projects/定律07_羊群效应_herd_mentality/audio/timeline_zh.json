@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 110.662,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 5.486,
+      "dur": 5.136,
+      "zh": "两条完全一样的面馆并排开着，为什么大家偏爱挤进排队那一家？",
+      "en": "Two identical noodle shops sit side by side—why does everyone crowd the one with a line?"
+    },
+    {
+      "id": "B02",
+      "start": 5.736,
+      "end": 12.288,
+      "dur": 6.552,
+      "zh": "就算根本不知道里面卖什么、味道好不好，只要前面站了五个人，路人就跟着往里挤。",
+      "en": "Even without knowing the menu, five strangers waiting in line pull every passerby inside."
+    },
+    {
+      "id": "B03",
+      "start": 12.538,
+      "end": 18.106,
+      "dur": 5.568,
+      "zh": "大脑自动关掉思考、只管抄别人作业，心理学叫这羊群效应。",
+      "en": "Shutting off thought to copy the crowd: psychologists call this Herd Mentality."
+    },
+    {
+      "id": "B04",
+      "start": 18.356,
+      "end": 26.108,
+      "dur": 7.752,
+      "zh": "从抢购网红店、盲目跟风买热点，到网上随大流站队，我们以为那是自己选的，其实不是。",
+      "en": "From viral lines to market hype and online mobs, we think it's free choice—it isn't."
+    },
+    {
+      "id": "B05",
+      "start": 26.358,
+      "end": 32.838,
+      "dur": 6.48,
+      "zh": "一九五一年，心理学家所罗门·阿希做过一个震惊世界的“线段长度实验”。",
+      "en": "In 1951, psychologist Solomon Asch ran a famous line-length conformity experiment."
+    },
+    {
+      "id": "B06",
+      "start": 33.088,
+      "end": 40.72,
+      "dur": 7.632,
+      "zh": "实验人员拿出一张卡片，左边一条线段长，右边几条明显短了一大截，三岁小孩都不会认错。",
+      "en": "He showed lines where the match was dead obvious—even a young child couldn't miss it."
+    },
+    {
+      "id": "B07",
+      "start": 40.97,
+      "end": 48.242,
+      "dur": 7.272,
+      "zh": "但阿希提前安排了几个假装成受试者的演员，故意全部齐声指着错误的那条说“一样长”。",
+      "en": "Yet Asch planted actors in the room who all confidently named the wrong line out loud."
+    },
+    {
+      "id": "B08",
+      "start": 48.492,
+      "end": 56.988,
+      "dur": 8.496,
+      "zh": "结果让人背脊发凉：超过七成五的真实参与者，在群体压力下居然违背亲眼所见，跟着说出了错答案。",
+      "en": "The chilling result: seventy-five percent denied their own eyes and echoed the wrong answer."
+    },
+    {
+      "id": "B09",
+      "start": 57.238,
+      "end": 62.062,
+      "dur": 4.824,
+      "zh": "这不是因为人笨，而是刻在基因里的远古生存程序在作祟。",
+      "en": "It isn't stupidity—it's an ancient survival program wired deep into our genes."
+    },
+    {
+      "id": "B10",
+      "start": 62.312,
+      "end": 69.584,
+      "dur": 7.272,
+      "zh": "几十万年前在荒野里，脱离部落几乎就等于被猛兽吃掉，大脑早就把“合群”等同于“安全”。",
+      "en": "On the ancient savanna, leaving the tribe meant death—so our brain equates fitting in with safety."
+    },
+    {
+      "id": "B11",
+      "start": 69.834,
+      "end": 77.874,
+      "dur": 8.04,
+      "zh": "可到了现代社会，商家花点小钱就能雇人排队、刷出满屏虚假好评，精准收割你的从众本能。",
+      "en": "Today, marketers easily hire fake queues and buy reviews to harvest that exact instinct."
+    },
+    {
+      "id": "B12",
+      "start": 78.124,
+      "end": 84.268,
+      "dur": 6.144,
+      "zh": "请记住这句话：从众是大脑最省力的偷懒方式，往往也是最昂贵的一种。",
+      "en": "Following the herd is the brain's laziest shortcut—and usually its most expensive one."
+    },
+    {
+      "id": "B13",
+      "start": 84.518,
+      "end": 90.902,
+      "dur": 6.384,
+      "zh": "当所有羊群都蒙着眼睛朝同一个方向狂奔时，悬崖往往就在前方不远处。",
+      "en": "When blindfolded sheep sprint in the exact same direction, a cliff is waiting ahead."
+    },
+    {
+      "id": "B14",
+      "start": 91.152,
+      "end": 96.528,
+      "dur": 5.376,
+      "zh": "你可以和人群走在同一条路上，但绝对不能把人生的方向盘交给人群。",
+      "en": "You can walk beside the crowd, just never hand them your steering wheel."
+    },
+    {
+      "id": "B15",
+      "start": 96.778,
+      "end": 103.066,
+      "dur": 6.288,
+      "zh": "下次掏钱跟风、情绪站队前，强制自己按下十秒冷却键，只问一句：",
+      "en": "Before chasing the next hype or joining a pile-on, pause ten seconds and ask:"
+    },
+    {
+      "id": "B16",
+      "start": 103.316,
+      "end": 109.412,
+      "dur": 6.096,
+      "zh": "如果这件事全天下没有任何人知道、也没有人点赞，我还会选它吗？",
+      "en": "If nobody else ever knew or applauded this choice, would I still make it?"
+    }
+  ]
+}

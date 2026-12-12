@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "早上多按五分钟贪睡闹钟，真的能改写整个人生吗？",
+      "en": "Can hitting snooze for five extra minutes really rewrite your entire destiny?"
+    },
+    {
+      "id": "B02",
+      "text": "你以为微不足道的日常小偷懒，正在时间复利下暗中掀起一场风暴。",
+      "en": "Tiny casual habits you barely notice quietly grow into storms over time."
+    },
+    {
+      "id": "B03",
+      "text": "微小偏差经过时间无限放大，科学把这叫蝴蝶效应。",
+      "en": "Tiny differences amplified into massive shifts: science calls this The Butterfly Effect."
+    },
+    {
+      "id": "B04",
+      "text": "一九六一年冬天，麻省理工气象学家爱德华·洛伦兹正在用电脑跑天气预报。",
+      "en": "In winter 1961, MIT meteorologist Edward Lorenz ran a weather simulation on his computer."
+    },
+    {
+      "id": "B05",
+      "text": "有一次为了省点打印时间，他把初始数据零点五零六一二七，偷懒简写成零点五零六。",
+      "en": "To save time, he rounded the starting input 0.506127 down to simply 0.506."
+    },
+    {
+      "id": "B06",
+      "text": "两个数字仅仅差了万分之一点二七，相当于一阵微风轻轻拂过。",
+      "en": "The two numbers differed by barely one ten-thousandth—like a whisper of breeze."
+    },
+    {
+      "id": "B07",
+      "text": "可当两条预测曲线跑出去一段时间后，洛伦兹盯着屏幕惊呆了。",
+      "en": "Yet as the two forecast lines marched forward, Lorenz stared at his screen in shock."
+    },
+    {
+      "id": "B08",
+      "text": "两条起初几乎完全重叠的曲线，越往后偏得越狠，最后预测出的天气居然彻底面目全非。",
+      "en": "Nearly identical at the start, the trajectories diverged wildly until the skies looked unrecognizable."
+    },
+    {
+      "id": "B09",
+      "text": "人类习惯用直线思维预测未来，总以为小原因只会带来小结果。",
+      "en": "Humans think linearly, assuming small causes can only produce small results."
+    },
+    {
+      "id": "B10",
+      "text": "但真实人生就像铁道岔口：起点仅仅偏开一毫米，十公里后两列火车就会驶向完全相反的城市。",
+      "en": "Yet life works like a rail switch: a millimeter shift sends two trains to opposite cities."
+    },
+    {
+      "id": "B11",
+      "text": "每天少睡半小时，半年后精力崩盘、情绪失控；每天多读十页书、多发一条勇敢问候，一年后推开新世界。",
+      "en": "Thirty minutes less sleep daily triggers burnout; ten extra pages daily unlocks new worlds."
+    },
+    {
+      "id": "B12",
+      "text": "命运的转折点从来不是惊天动地的巨响，而是你今天随手拨动的一颗齿轮。",
+      "en": "Destiny rarely turns with thunder—it shifts with one tiny gear you nudge today."
+    },
+    {
+      "id": "B13",
+      "text": "今天随口说出的每一次“算了吧”，都会在未来连本带利地找上门来。",
+      "en": "Every casual 'whatever' you shrug off today returns tomorrow with compound interest."
+    },
+    {
+      "id": "B14",
+      "text": "决定你五年后站在哪里的，从来不是某一次豪赌，而是每天百分之一的微小偏航。",
+      "en": "Where you stand in five years isn't decided by one gamble, but a one-percent daily drift."
+    },
+    {
+      "id": "B15",
+      "text": "别再等到所谓大机会降临才开始认真。",
+      "en": "Stop waiting for some massive turning point before you take life seriously."
+    },
+    {
+      "id": "B16",
+      "text": "敬畏当下的每一个微习惯，在源头做出百分之一的正向微调，时间会替你掀起风暴。",
+      "en": "Respect your smallest daily choices—shift one percent upward today, and let time compound it."
+    }
+  ]
+}

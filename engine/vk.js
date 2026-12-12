@@ -70,6 +70,7 @@
   const LORA_STACK = '"VK Lora", "Lora", "Georgia", ' + SERIF_STACK;
   const MONO_STACK = '"VK Mono", "JetBrains Mono", "Consolas", "Courier New", ' + SANS_STACK;
   const TYPE_STACK = '"VK Type", "Courier Prime", "Consolas", "Courier New", monospace';
+  const PIXEL_STACK = '"VK Pixel", "Fusion Pixel 12px Proportional zh_hans", "Ark Pixel 12px Proportional zh_hans", "VK Sans", monospace';
 
   const FONTS = {
     serif:   ['700', SERIF_STACK],
@@ -94,6 +95,8 @@
     mono:    ['400', MONO_STACK],
     monob:   ['700', MONO_STACK],
     type:    ['400', TYPE_STACK],
+    pixel:   ['400', PIXEL_STACK],
+    pixelb:  ['700', PIXEL_STACK],
   };
   const fontOf = (key, size) => {
     const f = FONTS[key] || FONTS.serif;
@@ -505,13 +508,16 @@
       x.fillStyle = '#060403';
       x.fillRect(0, 0, W, H);
       const cy = o.cy == null ? 0.44 : o.cy;
-      const g = x.createRadialGradient(W * 0.5, H * cy, 0, W * 0.5, H * cy, W * 0.56);
-      g.addColorStop(0, rgba('#1F150C', 0.78 * (o.pool == null ? 1 : o.pool)));
-      g.addColorStop(0.55, rgba('#140D07', 0.28 * (o.pool == null ? 1 : o.pool)));
+      const gx = W * (0.5 + 0.035 * Math.sin(t * 0.75));
+      const gy = H * (cy + 0.025 * Math.cos(t * 0.60));
+      const poolMul = (o.pool == null ? 1 : o.pool) * (1 + 0.14 * Math.sin(t * 2.1));
+      const g = x.createRadialGradient(gx, gy, 0, gx, gy, W * 0.58);
+      g.addColorStop(0, rgba('#1F150C', Math.min(0.95, 0.80 * poolMul)));
+      g.addColorStop(0.55, rgba('#140D07', 0.30 * poolMul));
       g.addColorStop(1, rgba('#060403', 0));
       x.fillStyle = g;
       x.fillRect(0, 0, W, H);
-      dust(x, t, 28, o.dustColor || '#DFC79A', o.dust == null ? 0.65 : o.dust);
+      dust(x, t, 42, o.dustColor || '#DFC79A', o.dust == null ? 0.78 : o.dust);
       vignette(x, 0.68);
     },
     gilt(x, t, o = {}) {

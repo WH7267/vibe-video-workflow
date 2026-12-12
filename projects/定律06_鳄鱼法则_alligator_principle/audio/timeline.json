@@ -1,0 +1,127 @@
+{
+  "lang": "zh",
+  "total_dur": 101.052,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 5.246,
+      "dur": 4.896,
+      "zh": "被鳄鱼死死咬住一只脚时，越用手救为什么死得越快？",
+      "en": "When an alligator clamps your foot, why does prying with your hands kill you faster?"
+    },
+    {
+      "id": "B02",
+      "start": 5.496,
+      "end": 12.432,
+      "dur": 6.936,
+      "zh": "你一伸手去掰它的嘴，它就会一口把你的手也咬住；越挣扎，被拖进水里吞掉的就越多。",
+      "en": "Reach in to pry its jaws open, and it grabs your hands too—the harder you fight, the more you lose."
+    },
+    {
+      "id": "B03",
+      "start": 12.682,
+      "end": 17.074,
+      "dur": 4.392,
+      "zh": "交易界把这唯一保命的止损铁律，叫做鳄鱼法则。",
+      "en": "Traders call this survival rule of cutting losses The Alligator Principle."
+    },
+    {
+      "id": "B04",
+      "start": 17.324,
+      "end": 25.268,
+      "dur": 7.944,
+      "zh": "现实中无数人炒股套牢硬扛、烂生意不断加码砸钱，甚至在痛苦关系里耗尽青春，",
+      "en": "Every day, people hold crashing stocks, pour cash into failing bets, or stay in toxic ties,"
+    },
+    {
+      "id": "B05",
+      "start": 25.518,
+      "end": 30.27,
+      "dur": 4.752,
+      "zh": "全都是因为舍不得放弃那只已经被死死咬住的“脚”。",
+      "en": "all because they refuse to let go of the one foot already trapped in the jaws."
+    },
+    {
+      "id": "B06",
+      "start": 30.52,
+      "end": 37.48,
+      "dur": 6.96,
+      "zh": "看一组冷酷的数学比例：如果一笔投资亏掉百分之五十，你得赚回百分之一百才能回本。",
+      "en": "Look at the ruthless math: lose fifty percent, and you need a one-hundred percent gain to break even."
+    },
+    {
+      "id": "B07",
+      "start": 37.73,
+      "end": 44.786,
+      "dur": 7.056,
+      "zh": "如果还不砍掉、继续死扛到亏百分之八十，接下来要暴涨百分之四百才能回到起点。",
+      "en": "Hold until an eighty-percent drop, and you need a four-hundred percent miracle just to recover."
+    },
+    {
+      "id": "B08",
+      "start": 45.036,
+      "end": 50.196,
+      "dur": 5.16,
+      "zh": "明明越拖越绝望，为什么大脑偏偏死活不肯按下止损键？",
+      "en": "If waiting makes recovery way harder, why does the brain refuse to hit sell?"
+    },
+    {
+      "id": "B09",
+      "start": 50.446,
+      "end": 58.078,
+      "dur": 7.632,
+      "zh": "诺贝尔奖心理学家卡尼曼揭开了大脑本能：人对亏损两倍半的痛苦，远超盈利带来的快乐。",
+      "en": "Nobel laureate Daniel Kahneman showed why: losses hurt two and a half times more than gains feel good."
+    },
+    {
+      "id": "B10",
+      "start": 58.328,
+      "end": 65.408,
+      "dur": 7.08,
+      "zh": "只要一天不认赔卖出，账面亏损就好像“还没发生”，大脑就能逃避承认自己看走眼了。",
+      "en": "As long as you never close the losing bet, your ego hides from admitting you made a bad call."
+    },
+    {
+      "id": "B11",
+      "start": 65.658,
+      "end": 72.81,
+      "dur": 7.152,
+      "zh": "所以请听清这句话：不肯放手往往不是重情重义或有毅力，只是在逃避认错的刺痛。",
+      "en": "So refusing to quit isn't loyalty or grit—it's your ego dodging the sting of admitting a mistake."
+    },
+    {
+      "id": "B12",
+      "start": 73.06,
+      "end": 78.988,
+      "dur": 5.928,
+      "zh": "记住，止损的本质不是认输，而是拼命保住你下一次翻盘的本金。",
+      "en": "Cutting losses isn't defeat—it's protecting the capital you need to win your next fight."
+    },
+    {
+      "id": "B13",
+      "start": 79.238,
+      "end": 85.742,
+      "dur": 6.504,
+      "zh": "成年人最高级的自律，是发现方向错了的那一刻，二话不说立刻掉头。",
+      "en": "The highest adult discipline is turning around the instant you realize you're on the wrong road."
+    },
+    {
+      "id": "B14",
+      "start": 85.992,
+      "end": 92.328,
+      "dur": 6.336,
+      "zh": "真正防住鳄鱼咬死你的唯一办法，是在下水之前就画死“事前止损红线”。",
+      "en": "The only way to beat the jaws is drawing an unbreakable stop-loss line before you ever enter."
+    },
+    {
+      "id": "B15",
+      "start": 92.578,
+      "end": 99.802,
+      "dur": 7.224,
+      "zh": "提前写死金钱、时间和情绪的亏损上限，一旦触及红线，像脱掉靴子一样果断撤离。",
+      "en": "Lock your money, time, and emotional limits upfront—hit the line, slip out of the boot, and walk."
+    }
+  ]
+}

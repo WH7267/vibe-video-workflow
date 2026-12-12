@@ -1,0 +1,90 @@
+{
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "en_voice": "en-US-AndrewNeural",
+  "en_rate": "+6%",
+  "lead": 0.35,
+  "gap": 0.25,
+  "beats": [
+    {
+      "id": "B01",
+      "text": "打开外卖软件滑了整整一小时，最后怎么饿着肚子睡着了？",
+      "en": "You scrolled food apps for a full hour—why did you still go to bed hungry?"
+    },
+    {
+      "id": "B02",
+      "text": "看哪家都还不错、每家都想点开比比，滑着滑着突然精疲力竭，直接把手机关了。",
+      "en": "Everything looks decent, you keep comparing menus, until exhaustion hits and you lock your phone."
+    },
+    {
+      "id": "B03",
+      "text": "不是你太挑食，而是无限选项让大脑直接卡死，甚至提前花光了快乐。",
+      "en": "You aren't picky—infinite options freeze your brain and burn through joy upfront."
+    },
+    {
+      "id": "B04",
+      "text": "心理学家艾扬格在超市做过一个颠覆常识的“果酱实验”。",
+      "en": "Psychologist Sheena Iyengar tested this inside a grocery store with her famous Jam Study."
+    },
+    {
+      "id": "B05",
+      "text": "第一天，她在试吃台一口气摆了二十四种口味的果酱，场面极其壮观，六成顾客都停下来围观。",
+      "en": "On day one, she displayed twenty-four jam flavors—sixty percent of shoppers stopped to look."
+    },
+    {
+      "id": "B06",
+      "text": "可一算账，真正掏钱买下一瓶果酱的人，居然只有可怜的百分之三。",
+      "en": "Yet when it came time to pay, a tiny three percent actually bought a single jar."
+    },
+    {
+      "id": "B07",
+      "text": "第二天，她把果酱砍到只剩六种；结果真正买单的比例瞬间暴涨到百分之三十，整整十倍。",
+      "en": "Next day, she cut the display down to six jams—and sales jumped tenfold to thirty percent."
+    },
+    {
+      "id": "B08",
+      "text": "更扎心的秘密藏在脑科学里：算法时代的“寻找奖赏”正在劫持“体验奖赏”。",
+      "en": "Brain science adds a sharper twist: hunting for rewards hijacks enjoying the reward itself."
+    },
+    {
+      "id": "B09",
+      "text": "大脑里的快乐信号多巴胺，主要在“期待下一个会更好”的滑动瞬间疯狂分泌。",
+      "en": "Dopamine spikes loudest while swiping in anticipation that the very next option will be better."
+    },
+    {
+      "id": "B10",
+      "text": "每往下划一屏，你的快乐沙漏就提前漏掉一截；等你终于咬牙按下下单键时，沙漏早见底了。",
+      "en": "Every swipe drains your excitement hourglass—so when you finally tap 'Order,' joy is already empty."
+    },
+    {
+      "id": "B11",
+      "text": "而且选项越多，机会成本就越大。",
+      "en": "And the more choices sitting on your screen, the heavier the opportunity cost feels."
+    },
+    {
+      "id": "B12",
+      "text": "当你面前有一百个选项时，无论最后选了哪一个，大脑都会在心里觉得自己亏了九十九次。",
+      "en": "With a hundred options, whichever one you pick feels like losing ninety-nine others."
+    },
+    {
+      "id": "B13",
+      "text": "好不容易端起手头这碗面，身后仿佛站着九十九个没选的美食幽灵盯着你，吃得索然无味。",
+      "en": "Even eating your noodles feels dull while ninety-nine unchosen meals stare behind you like ghosts."
+    },
+    {
+      "id": "B14",
+      "text": "算法把快乐绑在了“刷下一个”的指尖动作上，却偷走了你享受“手头这一个”的能力。",
+      "en": "Algorithms tie pleasure to swiping to the next item, stealing your joy in the one you chose."
+    },
+    {
+      "id": "B15",
+      "text": "想重启真实满足感，答案不是拥有无限选择，而是有魄力主动关掉九成噪音。",
+      "en": "To feel real satisfaction again, don't chase infinite choice—cut ninety percent of the noise."
+    },
+    {
+      "id": "B16",
+      "text": "立下“三选一规则”：点餐选片只看前三个备选立刻拍板，把精力还给体验本身。",
+      "en": "Set a Rule of Three: compare only your top three picks, decide fast, and savor the experience."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 108.814,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 5.966,
+      "dur": 5.616,
+      "zh": "手机里装了几十个软件，为什么每天真正打开的永远只有那两三个？",
+      "en": "Your phone holds dozens of apps, yet you open the same three or four every single day."
+    },
+    {
+      "id": "B02",
+      "start": 6.216,
+      "end": 13.8,
+      "dur": 7.584,
+      "zh": "衣柜挂满二十件衣服，常穿的永远是四件；努力也是如此，八成汗水其实几乎白费。",
+      "en": "Closets hold twenty outfits, yet you wear four—just like eighty percent of your hustle barely counts."
+    },
+    {
+      "id": "B03",
+      "start": 14.05,
+      "end": 19.33,
+      "dur": 5.28,
+      "zh": "八成的结果只来自两成的关键动作，这铁律叫二八定律。",
+      "en": "Eighty percent of results come from twenty percent of key moves: The Pareto Principle."
+    },
+    {
+      "id": "B04",
+      "start": 19.58,
+      "end": 25.748,
+      "dur": 6.168,
+      "zh": "一八九六年，意大利经济学家帕累托先在自家花园注意到一个奇特规律。",
+      "en": "In 1896, Italian economist Vilfredo Pareto noticed a curious pattern right in his garden."
+    },
+    {
+      "id": "B05",
+      "start": 25.998,
+      "end": 35.982,
+      "dur": 9.984,
+      "zh": "他发现院子里大约八成的豌豆粒，竟然都是从少数两成最饱满的豆荚里剥出来的；剩下八成瘦瘪豆荚加起来只结出两成。",
+      "en": "About eighty percent of all peas came from the top twenty percent of plump pods, while eighty percent of skinny pods yielded little."
+    },
+    {
+      "id": "B06",
+      "start": 36.232,
+      "end": 47.032,
+      "dur": 10.8,
+      "zh": "受此启发，他又顺着这条线索去查全国税收与土地账本，结果同样惊人：全意大利两成的人口，稳稳握着八成以上的土地和财富。",
+      "en": "Checking national tax and land ledgers revealed the same curve: twenty percent of Italians held over eighty percent of the wealth."
+    },
+    {
+      "id": "B07",
+      "start": 47.282,
+      "end": 52.394,
+      "dur": 5.112,
+      "zh": "世界从来不是平均分布的，它被一条冷酷的不等式死死统治着。",
+      "en": "Nothing in nature or life is evenly spread—it obeys one ruthless power-law curve."
+    },
+    {
+      "id": "B08",
+      "start": 52.644,
+      "end": 58.308,
+      "dur": 5.664,
+      "zh": "看看多少人的日常：整天从早忙到晚，却全是“低水平勤奋”。",
+      "en": "Look at how most days go: frantic motion from dawn to night, yet pure low-value hustle."
+    },
+    {
+      "id": "B09",
+      "start": 58.558,
+      "end": 64.318,
+      "dur": 5.76,
+      "zh": "花八成精力去排版笔记、回复无关痛痒的群消息、死抠边角细节，",
+      "en": "Spending eighty percent of your day formatting notes, answering trivial pings, and polishing details,"
+    },
+    {
+      "id": "B10",
+      "start": 64.568,
+      "end": 71.048,
+      "dur": 6.48,
+      "zh": "却只给真正决定收入和突破的那两成核心大事，留下疲惫的残羹剩饭。",
+      "en": "leaving only exhausted scraps for the twenty percent of work that actually moves the needle."
+    },
+    {
+      "id": "B11",
+      "start": 71.298,
+      "end": 77.13,
+      "dur": 5.832,
+      "zh": "记住这句清醒的话：别用战术上的疯狂忙碌，去掩盖战略上的懒惰。",
+      "en": "Never use frantic daily busyness to cover up strategic laziness."
+    },
+    {
+      "id": "B12",
+      "start": 77.38,
+      "end": 83.596,
+      "dur": 6.216,
+      "zh": "真正的效率，从来不是把清单上的所有事做完，而是只做最值钱的那两成。",
+      "en": "True productivity isn't checking every box—it's finishing the twenty percent that pays off."
+    },
+    {
+      "id": "B13",
+      "start": 83.846,
+      "end": 89.078,
+      "dur": 5.232,
+      "zh": "当你什么都想抓在手里时，其实正在亲手放弃真正重要的东西。",
+      "en": "When you try to chase everything, you end up sacrificing the few things that truly matter."
+    },
+    {
+      "id": "B14",
+      "start": 89.328,
+      "end": 93.744,
+      "dur": 4.416,
+      "zh": "从今天开始，试着做一回人生的“减法大师”。",
+      "en": "Starting today, practice becoming a master of ruthless subtraction."
+    },
+    {
+      "id": "B15",
+      "start": 93.994,
+      "end": 100.762,
+      "dur": 6.768,
+      "zh": "每天早上睁眼先圈出最关键的一两件事，在精力最巅峰的那两小时优先攻克。",
+      "en": "Every morning, circle just one or two highest-leverage tasks and hit them at peak energy."
+    },
+    {
+      "id": "B16",
+      "start": 101.012,
+      "end": 107.564,
+      "dur": 6.552,
+      "zh": "学会理直气壮地放过剩下的八成杂事，你的核心竞争力才会真正浮出水面。",
+      "en": "Cut eighty percent of the noise guiltlessly, and your real edge finally shines."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 104.422,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 5.462,
+      "dur": 5.112,
+      "zh": "困到眼皮直打架、手机砸脸上了，为什么还是舍不得睡？",
+      "en": "Your eyes are burning and your phone drops on your face—why do you still refuse to sleep?"
+    },
+    {
+      "id": "B02",
+      "start": 5.712,
+      "end": 13.368,
+      "dur": 7.656,
+      "zh": "明明知道明天要早起、熬夜伤身，一到深夜却涌起一股强烈的不甘心，非得再刷会儿。",
+      "en": "You know morning comes fast, yet midnight triggers a stubborn refusal to close your eyes."
+    },
+    {
+      "id": "B03",
+      "start": 13.618,
+      "end": 19.786,
+      "dur": 6.168,
+      "zh": "你舍不得的不是手机，而是白天被偷走的自由——心理学叫这报复性熬夜。",
+      "en": "You aren't clinging to your phone, but stolen freedom: Revenge Bedtime Procrastination."
+    },
+    {
+      "id": "B04",
+      "start": 20.036,
+      "end": 23.516,
+      "dur": 3.48,
+      "zh": "把你白天的时钟摊开看一眼就全懂了。",
+      "en": "Lay out your daytime clock and everything suddenly makes sense."
+    },
+    {
+      "id": "B05",
+      "start": 23.766,
+      "end": 30.654,
+      "dur": 6.888,
+      "zh": "早起挤地铁、整天听老板安排、随时秒回客户消息、晚上还得应付琐碎家务。",
+      "en": "Morning commute, boss demands, nonstop messages, evening chores—nearly every slice is claimed."
+    },
+    {
+      "id": "B06",
+      "start": 30.904,
+      "end": 38.056,
+      "dur": 7.152,
+      "zh": "整个白天的时间蛋糕被别人切走了九成，只有凌晨一点到三点那块黑夜完全没人管你。",
+      "en": "Ninety percent of your day belongs to others—only one to three AM belongs purely to you."
+    },
+    {
+      "id": "B07",
+      "start": 38.306,
+      "end": 44.546,
+      "dur": 6.24,
+      "zh": "在这里，没有人要求你情绪稳定、礼貌得体，也不用随时待命回复“好的收到”。",
+      "en": "In the dark, nobody demands you stay polite, calm, or instantly available."
+    },
+    {
+      "id": "B08",
+      "start": 44.796,
+      "end": 50.028,
+      "dur": 5.232,
+      "zh": "心理学家布雷姆早就揭示了这股反弹力量：心理抗拒理论。",
+      "en": "Psychologist Jack Brehm explained this rebellion decades ago: Psychological Reactance."
+    },
+    {
+      "id": "B09",
+      "start": 50.278,
+      "end": 57.526,
+      "dur": 7.248,
+      "zh": "当一个人的自主掌控感在白天被长期剥夺时，大脑一定会用一种近乎报复的方式抢回主权。",
+      "en": "When your sense of control gets stripped away all day, the brain rebels to reclaim ownership."
+    },
+    {
+      "id": "B10",
+      "start": 57.776,
+      "end": 63.968,
+      "dur": 6.192,
+      "zh": "可悲的是，深夜抢回主权的方式，其实是向“明天的自己”借一笔高利贷。",
+      "en": "The catch: reclaiming midnight means borrowing high-interest energy from tomorrow's self."
+    },
+    {
+      "id": "B11",
+      "start": 64.218,
+      "end": 72.018,
+      "dur": 7.8,
+      "zh": "于是形成致命死循环：白天越身不由己，晚上越报复熬夜，第二天精力越差、白天更失控。",
+      "en": "Creating a vicious loop: less control by day, later scrolling at night, worse exhaustion tomorrow."
+    },
+    {
+      "id": "B12",
+      "start": 72.268,
+      "end": 78.532,
+      "dur": 6.264,
+      "zh": "记住这句话：报复性熬夜，是成年人用明天的健康，赎回今天的自由。",
+      "en": "Revenge bedtime procrastination is adults trading tomorrow's health to buy today's freedom."
+    },
+    {
+      "id": "B13",
+      "start": 78.782,
+      "end": 84.47,
+      "dur": 5.688,
+      "zh": "所以靠早睡闹钟、靠骂自己“不自律”，永远治不好报复性熬夜。",
+      "en": "So early-bedtime alarms and blaming your discipline will never cure late-night scrolling."
+    },
+    {
+      "id": "B14",
+      "start": 84.72,
+      "end": 89.472,
+      "dur": 4.752,
+      "zh": "唯一的解药，是在白天硬生生切出一块“绝对领地”。",
+      "en": "The real cure is carving out one untouchable piece of territory during the daytime."
+    },
+    {
+      "id": "B15",
+      "start": 89.722,
+      "end": 96.562,
+      "dur": 6.84,
+      "zh": "哪怕只有下班后三十分钟，谁也别想找你、不用做任何有意义的事，纯纯只对自己负责。",
+      "en": "Even thirty minutes after work—unreachable, zero chores, answering to nobody but yourself."
+    },
+    {
+      "id": "B16",
+      "start": 96.812,
+      "end": 103.172,
+      "dur": 6.36,
+      "zh": "当你在白天重新拿回人生的方向盘，深夜那块发亮的手机屏幕自然就没那么迷人了。",
+      "en": "Once you reclaim the steering wheel in daylight, 2 AM loses its grip on you."
+    }
+  ]
+}

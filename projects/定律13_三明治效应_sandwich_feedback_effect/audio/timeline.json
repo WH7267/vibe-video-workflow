@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 124.942,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 6.182,
+      "dur": 5.832,
+      "zh": "先夸一顿再委婉批评、最后再鼓励两句，为什么对方下次照样犯错？",
+      "en": "Praise, criticize softly, then praise again—why do people still repeat the exact same mistake?"
+    },
+    {
+      "id": "B02",
+      "start": 6.432,
+      "end": 14.832,
+      "dur": 8.4,
+      "zh": "“你这次幻灯片做得太漂亮了，不过核心数据算错了，但你态度真好，继续加油！”——听完对方只记住了夸奖。",
+      "en": "'Great slides, though the numbers are wrong, but love your effort!'—they walk away remembering only praise."
+    },
+    {
+      "id": "B03",
+      "start": 15.082,
+      "end": 21.082,
+      "dur": 6.0,
+      "zh": "这种两头甜中间苦却往往失灵的沟通套路，心理学叫三明治效应。",
+      "en": "Sweet bread hiding bitter feedback often fails: The Sandwich Feedback Effect."
+    },
+    {
+      "id": "B04",
+      "start": 21.332,
+      "end": 29.276,
+      "dur": 7.944,
+      "zh": "很多人深信不疑：提意见嘛，先给颗糖、中间塞批评、结尾再抱一下，这才叫高情商。",
+      "en": "Many believe wrapping criticism between two compliments is the peak of emotional intelligence."
+    },
+    {
+      "id": "B05",
+      "start": 29.526,
+      "end": 38.142,
+      "dur": 8.616,
+      "zh": "但管理心理学做过大量实证研究，结果非常打脸：三明治法确实让人心里舒服，但改进效果极差。",
+      "en": "Yet organizational psychology studies show the truth: it feels polite, yet barely changes behavior."
+    },
+    {
+      "id": "B06",
+      "start": 38.392,
+      "end": 43.384,
+      "dur": 4.992,
+      "zh": "背后的大脑规律，是心理学著名的“首因效应”与“近因效应”。",
+      "en": "Two classic memory laws explain why: the primacy effect and the recency effect."
+    },
+    {
+      "id": "B07",
+      "start": 43.634,
+      "end": 51.554,
+      "dur": 7.92,
+      "zh": "人的大脑在听一段话时，对最开头和最结尾的信息记忆最深，夹在中间的那句几乎自动模糊。",
+      "en": "Your brain remembers the opening and closing lines best, blurring whatever gets buried in the middle."
+    },
+    {
+      "id": "B08",
+      "start": 51.804,
+      "end": 59.796,
+      "dur": 7.992,
+      "zh": "加上前后的夸奖太甜、太用力，对方大脑直接得出结论：“既然整体不错，那点小错无所谓吧。”",
+      "en": "Plus, heavy praise at both ends lulls the listener into thinking the flaw isn't serious."
+    },
+    {
+      "id": "B09",
+      "start": 60.046,
+      "end": 66.934,
+      "dur": 6.888,
+      "zh": "就像一颗裹了厚厚糖衣的苦药丸，糖衣被快快乐乐舔完了，里面的药效却根本没咽下去。",
+      "en": "Like a bitter pill buried in thick sugar: they lick off the sweet coating and spit out the medicine."
+    },
+    {
+      "id": "B10",
+      "start": 67.184,
+      "end": 72.896,
+      "dur": 5.712,
+      "zh": "更糟糕的副作用还在后头：一旦下属或伴侣摸清了你的说话套路，",
+      "en": "Worse still comes the side effect: once teammates or partners catch onto your formula,"
+    },
+    {
+      "id": "B11",
+      "start": 73.146,
+      "end": 81.978,
+      "dur": 8.832,
+      "zh": "以后只要一听到你开口夸奖，对方就会立刻条件反射全身紧绷：“完蛋，后面肯定要转折说‘但是’了！”",
+      "en": "every single compliment triggers instant panic: 'Uh oh, here comes the big but!'"
+    },
+    {
+      "id": "B12",
+      "start": 82.228,
+      "end": 89.308,
+      "dur": 7.08,
+      "zh": "当每一次赞美都变成了批评的警报器，连你发自内心的真诚夸奖，也彻底失去了信任度。",
+      "en": "When every compliment turns into a warning siren, even genuine praise loses all power."
+    },
+    {
+      "id": "B13",
+      "start": 89.558,
+      "end": 96.734,
+      "dur": 7.176,
+      "zh": "记住这句话：真正的尊重不是拿假夸奖哄着对方，而是坦诚地帮对方看见真问题。",
+      "en": "True respect isn't flattering someone to soften a blow—it's helping them clearly see the issue."
+    },
+    {
+      "id": "B14",
+      "start": 96.984,
+      "end": 104.232,
+      "dur": 7.248,
+      "zh": "真正高情商的沟通，从不靠把真话藏在面包夹心里，而是不带攻击性地把真话说清楚。",
+      "en": "High-EQ communication never hides truth inside bread—it states facts clearly without hostility."
+    },
+    {
+      "id": "B15",
+      "start": 104.482,
+      "end": 112.474,
+      "dur": 7.992,
+      "zh": "学会“分离式真诚反馈”：不要拿赞美给批评打掩护，该表扬就纯粹肯定“这次排版很扎实，辛苦了”；",
+      "en": "Separate praise from critique: celebrate pure wins honestly—'Your layout was super clean, thank you'—with zero hidden bait;"
+    },
+    {
+      "id": "B16",
+      "start": 112.724,
+      "end": 123.692,
+      "dur": 10.968,
+      "zh": "需要改错时就心平气和放第一句直说：“不过第3页核心数据算错了，下午我们一起核对改完。”——不拐弯抹角，反而最有安全感。",
+      "en": "then state fixes calmly upfront: 'Page 3's numbers are off—let's double-check and fix them together this afternoon.'"
+    }
+  ]
+}

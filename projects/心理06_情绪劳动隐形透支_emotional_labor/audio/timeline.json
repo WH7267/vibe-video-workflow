@@ -1,0 +1,135 @@
+{
+  "lang": "zh",
+  "total_dur": 107.662,
+  "voice": "zh-CN-YunxiNeural",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.35,
+      "end": 4.958,
+      "dur": 4.608,
+      "zh": "每天坐办公室吹空调回消息，为什么下班比搬砖还累？",
+      "en": "Sitting in air-conditioned comfort all day—why do you feel more drained than hauling bricks?"
+    },
+    {
+      "id": "B02",
+      "start": 5.208,
+      "end": 12.0,
+      "dur": 6.792,
+      "zh": "明明没干任何体力重活，一回到家却累到一句话都不想说——因为你演了一整天好脾气。",
+      "en": "Zero physical labor, yet too wiped out to speak at home—because you acted polite all day."
+    },
+    {
+      "id": "B03",
+      "start": 12.25,
+      "end": 19.162,
+      "dur": 6.912,
+      "zh": "强迫自己永远得体稳定，背后消耗的是隐形巨款，社会学叫这情绪劳动。",
+      "en": "Forcing a calm exterior drains massive hidden fuel: sociologists call this Emotional Labor."
+    },
+    {
+      "id": "B04",
+      "start": 19.412,
+      "end": 22.196,
+      "dur": 2.784,
+      "zh": "看看你今天工作群里的日常切片：",
+      "en": "Take a look at an ordinary afternoon in your work chat:"
+    },
+    {
+      "id": "B05",
+      "start": 22.446,
+      "end": 30.822,
+      "dur": 8.376,
+      "zh": "心里明明已经对着离谱需求翻了一万个白眼，对话框里手指却依然敲出：“好的收到，辛苦啦！”",
+      "en": "Inside you're screaming at an unreasonable request, yet your fingers still type 'Got it, thanks!'"
+    },
+    {
+      "id": "B06",
+      "start": 31.072,
+      "end": 38.368,
+      "dur": 7.296,
+      "zh": "一九八三年，社会学家阿莉·霍赫希尔德在经典著作心灵的整饰里专门拆解过这种损耗。",
+      "en": "In 1983, sociologist Arlie Hochschild unpacked this exact exhaustion in The Managed Heart."
+    },
+    {
+      "id": "B07",
+      "start": 38.618,
+      "end": 43.97,
+      "dur": 5.352,
+      "zh": "她把这种“心里翻江倒海、脸上微笑配合”的状态，叫做表层扮演。",
+      "en": "She named this gap—boiling inside while smiling outside—'surface acting.'"
+    },
+    {
+      "id": "B08",
+      "start": 44.22,
+      "end": 51.636,
+      "dur": 7.416,
+      "zh": "大脑的高级控制中枢就像汽车，同时把真实愤怒的油门和礼貌克制的刹车一脚踩到底。",
+      "en": "Your brain becomes a car slamming both the gas of frustration and the brake of politeness to the floor."
+    },
+    {
+      "id": "B09",
+      "start": 51.886,
+      "end": 56.902,
+      "dur": 5.016,
+      "zh": "车子一步没动，可发动机早就在剧烈内耗里滚烫冒烟了。",
+      "en": "The car hasn't moved an inch, yet the engine is already overheating and pouring smoke."
+    },
+    {
+      "id": "B10",
+      "start": 57.152,
+      "end": 63.824,
+      "dur": 6.672,
+      "zh": "体力劳动消耗的是肌肉，睡一觉就能缓解；情绪劳动消耗的，是你的前额叶生命力。",
+      "en": "Physical labor tires muscles, fixed by sleep; emotional labor drains your core mental life force."
+    },
+    {
+      "id": "B11",
+      "start": 64.074,
+      "end": 70.77,
+      "dur": 6.696,
+      "zh": "累死成年人的，往往从来不是工作量本身，而是一整天都在假装自己情绪稳定。",
+      "en": "What exhausts adults isn't the workload—it's spending ten hours pretending to be unshakeable."
+    },
+    {
+      "id": "B12",
+      "start": 71.02,
+      "end": 77.212,
+      "dur": 6.192,
+      "zh": "每回复一句克制的“明白没问题”，背后都是大脑耗费大量血糖在硬踩刹车。",
+      "en": "Behind every polite 'No problem at all' is a brain burning glucose slamming on its brakes."
+    },
+    {
+      "id": "B13",
+      "start": 77.462,
+      "end": 82.526,
+      "dur": 5.064,
+      "zh": "最伤人的，是很多人把职场那套“微笑面具”一路戴着回了家。",
+      "en": "What hurts worst is carrying that polite workplace mask straight through your front door."
+    },
+    {
+      "id": "B14",
+      "start": 82.776,
+      "end": 89.856,
+      "dur": 7.08,
+      "zh": "成年人最奢侈的自由，是每天至少有半小时，不需要对任何人微笑、不用照顾谁的情绪。",
+      "en": "The greatest adult luxury is thirty minutes a day where you don't have to smile for anyone."
+    },
+    {
+      "id": "B15",
+      "start": 90.106,
+      "end": 98.626,
+      "dur": 8.52,
+      "zh": "给自己建一条下班后的“去面具缓冲带”：进家门前先在车里、公园长椅或安静房间独处十五分钟。",
+      "en": "Build an unmasked buffer zone after work: sit alone for fifteen quiet minutes before facing home."
+    },
+    {
+      "id": "B16",
+      "start": 98.876,
+      "end": 106.412,
+      "dur": 7.536,
+      "zh": "允许自己这十五分钟不积极、不礼貌、只做真实的自己——情绪卸了压，生命力才能回流。",
+      "en": "Give yourself fifteen minutes with zero forced positivity—drop the mask, and your energy returns."
+    }
+  ]
+}
